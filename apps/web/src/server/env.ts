@@ -1,0 +1,18 @@
+import 'server-only';
+import { z } from 'zod';
+
+// Read on demand, so that a build only needs what it actually renders.
+const read = <Shape extends z.ZodRawShape>(shape: Shape) => z.object(shape).parse(process.env);
+
+const text = z.string().min(1);
+
+export const databaseEnv = () => read({ DATABASE_URL: text });
+
+export const rateLimitEnv = () =>
+  read({ UPSTASH_REDIS_REST_URL: z.url(), UPSTASH_REDIS_REST_TOKEN: text });
+
+export const hashingEnv = () => read({ IP_HASH_SECRET: z.string().min(16) });
+
+export const contactEnv = () => read({ CONTACT_EMAIL: z.email(), CONTACT_PHONE: text });
+
+export const mailEnv = () => read({ RESEND_API_KEY: z.string().optional() });

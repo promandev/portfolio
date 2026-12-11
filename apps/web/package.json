@@ -9,16 +9,24 @@
     "start": "next start",
     "lint": "next typegen && eslint . --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test": "vitest run"
   },
   "dependencies": {
+    "@portfolio/db": "workspace:*",
     "@portfolio/i18n": "workspace:*",
     "@portfolio/shared-ui": "workspace:*",
+    "@upstash/ratelimit": "catalog:",
+    "@upstash/redis": "catalog:",
+    "@vercel/functions": "catalog:",
     "next": "catalog:",
     "next-intl": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "tailwind-variants": "catalog:"
+    "resend": "catalog:",
+    "server-only": "catalog:",
+    "tailwind-variants": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@axe-core/playwright": "catalog:",
@@ -30,6 +38,7 @@
     "@types/react-dom": "catalog:",
     "eslint": "catalog:",
     "tailwindcss": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }

@@ -1,1 +1,0 @@
-export { SectionPlate } from './SectionPlate';

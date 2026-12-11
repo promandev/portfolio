@@ -1,6 +1,7 @@
 import { Text } from '@portfolio/shared-ui';
 import { getTranslations } from 'next-intl/server';
-import { footerStyles } from './FooterStyles';
+import { Link } from '@/i18n/navigation';
+import { footerLinkStyles, footerStyles } from './FooterStyles';
 
 export const Footer = async () => {
   const brand = await getTranslations('Brand');
@@ -9,6 +10,9 @@ export const Footer = async () => {
   return (
     <footer className={footerStyles()}>
       <Text variant="meta">{t('rights', { name: brand('name') })}</Text>
+      <Link href="/privacidad" className={footerLinkStyles()}>
+        {t('privacy')}
+      </Link>
     </footer>
   );
 };
