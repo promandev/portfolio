@@ -4,10 +4,14 @@ import { detectQuality } from './useRenderQuality';
 type Device = {
   reducedMotion?: boolean;
   touch?: boolean;
+  screen?: { width: number; height: number };
   cores?: number;
 };
 
-const detectOn = ({ reducedMotion, touch, cores = 8 }: Device) => {
+const desktop = { width: 1920, height: 1080 };
+
+const detectOn = ({ reducedMotion, touch, screen = desktop, cores = 8 }: Device) => {
+  vi.stubGlobal('screen', screen);
   vi.stubGlobal('matchMedia', (query: string) => ({
     matches: Boolean(query.includes('reduced-motion') ? reducedMotion : touch),
   }));
@@ -24,9 +28,14 @@ describe('detectQuality', () => {
     expect(detectOn({})).toBe('high');
   });
 
-  it('lowers the quality on touch devices and with few cores', () => {
-    expect(detectOn({ touch: true })).toBe('low');
+  it('lowers the quality on tablets and with few cores', () => {
+    expect(detectOn({ touch: true, screen: { width: 768, height: 1024 } })).toBe('low');
     expect(detectOn({ cores: 4 })).toBe('low');
+  });
+
+  it('draws nothing on phones, whichever way they are held', () => {
+    expect(detectOn({ touch: true, screen: { width: 390, height: 844 } })).toBe('off');
+    expect(detectOn({ touch: true, screen: { width: 844, height: 390 } })).toBe('off');
   });
 
   it('draws nothing with reduced motion or without WebGL 2', () => {

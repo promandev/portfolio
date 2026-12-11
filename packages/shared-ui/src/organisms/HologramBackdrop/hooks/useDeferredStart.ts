@@ -30,7 +30,7 @@ const onceLoadedAndIdle = (start: () => void) => {
   };
 };
 
-// The 3D never competes with the first paint. Phones and modest machines also keep their data and
+// The 3D never competes with the first paint. Tablets and modest machines also keep their data and
 // processor until the visitor shows they are staying, by touching, scrolling or typing.
 export const useDeferredStart = (quality: RenderQuality) => {
   const [started, setStarted] = useState(false);

@@ -1,10 +1,8 @@
 import { expect, test } from '@playwright/test';
+import { collectScripts } from './support';
 
 test('shows no boot sequence, 3D or scramble, and never downloads three.js', async ({ page }) => {
-  const scripts: Promise<string>[] = [];
-  page.on('response', (response) => {
-    if (response.url().endsWith('.js')) scripts.push(response.text());
-  });
+  const scripts = collectScripts(page);
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/es', { waitUntil: 'networkidle' });
@@ -20,5 +18,5 @@ test('shows no boot sequence, 3D or scramble, and never downloads three.js', asy
   await page.keyboard.press('Shift');
   await page.waitForTimeout(2500);
   await expect(page.locator('canvas')).toHaveCount(0);
-  for (const script of await Promise.all(scripts)) expect(script).not.toContain('WebGLRenderer');
+  for (const script of await scripts()) expect(script).not.toContain('WebGLRenderer');
 });

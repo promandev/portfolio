@@ -10,7 +10,7 @@ const meta = {
       story: { inline: false, iframeHeight: 480 },
       description: {
         component:
-          'Fixed background behind the page: a static SVG sky, with a live scene (see Three/HologramCanvas) loaded over it on capable devices without reduced motion; on touch screens and modest machines it waits for the first interaction. The scene pauses once the first screen is scrolled away or the tab is hidden.',
+          'Fixed background behind the page: a static SVG sky, with a live scene (see Three/HologramCanvas) loaded over it on capable devices without reduced motion. Phones keep the static sky; tablets and modest machines wait for the first interaction. The scene pauses once the first screen is scrolled away or the tab is hidden.',
       },
     },
   },

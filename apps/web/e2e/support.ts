@@ -6,6 +6,15 @@ export const skipBoot = (page: Page) =>
     sessionStorage.setItem(key, '1');
   }, BOOT_STORAGE_KEY);
 
+// Gathers every script the page downloads; call the returned function to read them.
+export const collectScripts = (page: Page) => {
+  const scripts: Promise<string>[] = [];
+  page.on('response', (response) => {
+    if (response.url().endsWith('.js')) scripts.push(response.text());
+  });
+  return () => Promise.all(scripts);
+};
+
 // Counts WebGL draw calls from outside the app, so the production build carries no test code.
 export const countDrawCalls = (page: Page) =>
   page.addInitScript(() => {
@@ -32,7 +41,7 @@ export const drawCallsDuring = async (page: Page, milliseconds: number) => {
   return (await read()) - before;
 };
 
-// Touch screens only start the 3D after an interaction; the key press may land before hydration.
+// Tablets only start the 3D after an interaction; the key press may land before hydration.
 export const startScene = (page: Page) =>
   expect(async () => {
     await page.keyboard.press('Shift');

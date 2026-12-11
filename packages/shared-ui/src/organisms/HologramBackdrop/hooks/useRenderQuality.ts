@@ -16,10 +16,12 @@ export const detectQuality = (): RenderQuality => {
   // Only the cheap check here: creating a context to probe it can block the page for a second.
   if (unwanted || !('WebGL2RenderingContext' in window)) return 'off';
 
-  const modest =
-    window.matchMedia('(pointer: coarse)').matches ||
-    navigator.hardwareConcurrency <= 4 ||
-    (hints.deviceMemory ?? 8) <= 4;
+  const touch = window.matchMedia('(pointer: coarse)').matches;
+  // On a phone the plates cover the sky, so the scene is not worth its download. The shorter side of
+  // the screen tells phones from tablets whichever way they are held.
+  if (touch && Math.min(window.screen.width, window.screen.height) < 600) return 'off';
+
+  const modest = touch || navigator.hardwareConcurrency <= 4 || (hints.deviceMemory ?? 8) <= 4;
 
   return modest ? 'low' : 'high';
 };
