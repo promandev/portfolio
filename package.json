@@ -2,12 +2,37 @@
   "name": "portfolio",
   "version": "0.0.0",
   "private": true,
-  "packageManager": "pnpm@11.1.0",
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26.15.0",
+      "onFail": "download"
+    }
+  },
   "scripts": {
     "prepare": "husky",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint && eslint . --max-warnings=0",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "storybook": "turbo run storybook",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "check:secrets": "node scripts/check-staged.mjs --all"
   },
+  "lint-staged": {
+    "*.{ts,tsx,js,mjs}": "eslint --flag v10_config_lookup_from_file --max-warnings=0",
+    "*.{ts,tsx,js,mjs,json,css,md,yml,yaml}": "prettier --write"
+  },
   "devDependencies": {
-    "husky": "9.1.7"
+    "@portfolio/config": "workspace:*",
+    "eslint": "catalog:",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.0",
+    "prettier": "3.10.2",
+    "turbo": "2.11.14"
   }
 }

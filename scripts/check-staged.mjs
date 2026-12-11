@@ -80,7 +80,9 @@ function runGitleaks() {
   const result = spawnSync('gitleaks', [...args, '--redact', '--no-banner'], { stdio: 'inherit' });
 
   if (result.error?.code === 'ENOENT') {
-    return ['gitleaks is not installed: winget install Gitleaks.Gitleaks, then reopen the terminal'];
+    return [
+      'gitleaks is not installed: winget install Gitleaks.Gitleaks, then reopen the terminal',
+    ];
   }
 
   return result.status === 0 ? [] : ['gitleaks found possible secrets (see above)'];

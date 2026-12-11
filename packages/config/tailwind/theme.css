@@ -1,0 +1,11 @@
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 48rem;
+  --breakpoint-laptop: 64rem;
+  --breakpoint-desktop: 90rem;
+
+  --color-void: #05080d;
+  --color-surface: #0d1520;
+  --color-cyan: #00f0ff;
+  --color-amber: #ff9e00;
+}

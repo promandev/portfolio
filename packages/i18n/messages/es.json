@@ -1,0 +1,14 @@
+{
+  "Metadata": {
+    "title": "Pablo Román Lorente · Senior Full Stack Engineer",
+    "description": "Ingeniero full stack con 8 años de experiencia construyendo productos web y móviles con React, Next.js y TypeScript."
+  },
+  "Home": {
+    "name": "Pablo Román Lorente",
+    "role": "Senior Full Stack Engineer"
+  },
+  "NotFound": {
+    "title": "Página no encontrada",
+    "backHome": "Volver al inicio"
+  }
+}
