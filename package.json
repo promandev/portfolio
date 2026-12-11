@@ -18,7 +18,9 @@
     "lint": "turbo run lint && eslint . --max-warnings=0",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
+    "test:storybook": "turbo run test:storybook",
     "storybook": "turbo run storybook",
+    "build-storybook": "turbo run build-storybook",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check:secrets": "node scripts/check-staged.mjs --all"
