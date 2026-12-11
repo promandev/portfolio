@@ -3,9 +3,45 @@
     "title": "Pablo Román Lorente · Senior Full Stack Engineer",
     "description": "Full stack engineer with 8 years building web and mobile products with React, Next.js and TypeScript."
   },
+  "Brand": {
+    "short": "PRL",
+    "name": "Pablo Román Lorente"
+  },
+  "Layout": {
+    "skipToContent": "Skip to content"
+  },
+  "Navigation": {
+    "label": "Sections",
+    "menu": "Menu",
+    "serviceRecord": "Career",
+    "projects": "Projects",
+    "arsenal": "Arsenal",
+    "contact": "Contact"
+  },
+  "LanguageSwitcher": {
+    "label": "Language",
+    "es": "Español",
+    "en": "English"
+  },
   "Home": {
     "name": "Pablo Román Lorente",
-    "role": "Senior Full Stack Engineer"
+    "role": "Senior Full Stack Engineer",
+    "stack": "React\u00a0· Next.js\u00a0· Node.js\u00a0· TypeScript",
+    "summary": "Full stack engineer with 8 years building web and mobile products with React, Next.js and TypeScript.",
+    "current": "Currently Senior Full Stack Engineer at hiberus on a commercial real estate analysis platform for Colliers (React, Node.js, geospatial data, background workers).",
+    "location": "Madrid, Spain",
+    "viewProjects": "View projects",
+    "serviceRecord": "Service record"
+  },
+  "Sections": {
+    "projects": "Project sectors",
+    "serviceRecord": "Service record",
+    "arsenal": "Arsenal",
+    "contact": "Contact",
+    "pending": "In preparation."
+  },
+  "Footer": {
+    "rights": "© {name}"
   },
   "NotFound": {
     "title": "Page not found",

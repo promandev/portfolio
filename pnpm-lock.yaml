@@ -368,6 +368,9 @@ importers:
       '@portfolio/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
+      '@portfolio/shared-ui':
+        specifier: workspace:*
+        version: link:../../packages/shared-ui
       next:
         specifier: 'catalog:'
         version: 16.5.1(@babel/core@7.29.17(supports-color@7.2.0))(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -380,6 +383,9 @@ importers:
       react-dom:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
+      tailwind-variants:
+        specifier: 'catalog:'
+        version: 4.1.0
     devDependencies:
       '@portfolio/config':
         specifier: workspace:*

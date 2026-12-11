@@ -1,2 +1,2 @@
 @import 'tailwindcss';
-@import '@portfolio/config/tailwind/theme.css';
+@import '@portfolio/shared-ui/styles.css';

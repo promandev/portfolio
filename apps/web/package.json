@@ -12,10 +12,12 @@
   },
   "dependencies": {
     "@portfolio/i18n": "workspace:*",
+    "@portfolio/shared-ui": "workspace:*",
     "next": "catalog:",
     "next-intl": "catalog:",
     "react": "catalog:",
-    "react-dom": "catalog:"
+    "react-dom": "catalog:",
+    "tailwind-variants": "catalog:"
   },
   "devDependencies": {
     "@portfolio/config": "workspace:*",

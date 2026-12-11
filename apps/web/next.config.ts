@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   experimental: { agentUpgrade: false },
   poweredByHeader: false,
-  transpilePackages: ['@portfolio/i18n'],
+  transpilePackages: ['@portfolio/i18n', '@portfolio/shared-ui'],
 };
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
