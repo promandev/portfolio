@@ -23,5 +23,19 @@ export const sector = {
   client: colliers.client,
   role: colliers.role,
   years: colliers.years,
+  technology: 'Mapbox GL',
   brief: required(colliers.bullets[0]).text_es.replaceAll('**', ''),
 };
+
+const hiberus = required(profile.experience.find(({ id }) => id === 'hiberus'));
+
+export const employer = {
+  company: hiberus.company,
+  jobTitle: hiberus.role,
+  location: required(hiberus.location_es),
+  period: hiberus.dates,
+};
+
+const maps = required(profile.skillGroups.find(({ id }) => id === 'maps'));
+
+export const skillGroup = { title: maps.label_es, items: maps.items };

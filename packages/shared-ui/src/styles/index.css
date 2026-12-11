@@ -55,6 +55,19 @@
       opacity: 0;
     }
   }
+
+  --animate-calibrate: calibrate 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes calibrate {
+    from {
+      background-color: var(--color-surface-lit);
+      transform: scaleY(0.4);
+    }
+
+    60% {
+      background-color: var(--color-cyan);
+    }
+  }
 }
 
 /* The boot list brings its systems online one after another. */
