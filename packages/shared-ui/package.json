@@ -8,6 +8,8 @@
   ],
   "exports": {
     ".": "./src/index.ts",
+    "./three": "./src/three/index.ts",
+    "./boot-session": "./src/organisms/BootSequence/utils/bootSession.ts",
     "./styles.css": "./src/styles/index.css"
   },
   "scripts": {
@@ -20,9 +22,13 @@
   },
   "dependencies": {
     "@portfolio/config": "workspace:*",
+    "@react-three/fiber": "catalog:",
+    "@react-three/postprocessing": "catalog:",
+    "postprocessing": "catalog:",
     "tailwind-merge": "catalog:",
     "tailwind-variants": "catalog:",
-    "tailwindcss": "catalog:"
+    "tailwindcss": "catalog:",
+    "three": "catalog:"
   },
   "peerDependencies": {
     "react": "^19.3.0",
@@ -44,6 +50,7 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "@types/three": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "@vitest/browser": "catalog:",
     "@vitest/browser-playwright": "catalog:",

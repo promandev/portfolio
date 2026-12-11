@@ -7,16 +7,17 @@ import { HudFrame } from './HudFrame';
 const meta = {
   title: 'Organisms/HudFrame',
   component: HudFrame,
-  args: { tone: 'idle', code: 'SEC-01', as: 'article' },
+  args: { tone: 'idle', material: 'steel', code: 'SEC-01', as: 'article' },
   argTypes: {
     tone: { control: 'inline-radio', options: ['idle', 'active'] },
+    material: { control: 'inline-radio', options: ['steel', 'glass'] },
     as: { control: 'select', options: ['section', 'article', 'aside', 'div'] },
   },
   parameters: {
     docs: {
       description: {
         component:
-          'Bevelled steel plate. The corner screws and the code are decoration and stay hidden from screen readers.',
+          'Bevelled plate in solid steel, or in glass to let the backdrop show through. The corner screws and the code are decoration and stay hidden from screen readers.',
       },
     },
   },
@@ -38,3 +39,5 @@ type Story = StoryObj<typeof meta>;
 export const Idle: Story = {};
 
 export const Active: Story = { args: { tone: 'active' } };
+
+export const Glass: Story = { args: { material: 'glass' } };

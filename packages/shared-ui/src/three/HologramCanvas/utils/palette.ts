@@ -1,0 +1,12 @@
+const token = (name: string) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+// The scene takes its colours from the theme, so a token change reaches the 3D too.
+export const readPalette = () => ({
+  void: token('--color-void'),
+  star: token('--color-ink-soft'),
+  line: token('--color-line-strong'),
+  accent: token('--color-cyan'),
+});
+
+export type Palette = ReturnType<typeof readPalette>;

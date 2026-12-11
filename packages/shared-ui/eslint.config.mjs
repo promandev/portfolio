@@ -13,6 +13,11 @@ export default defineConfig(
     files: ['.storybook/main.ts'],
     rules: { 'storybook/no-uninstalled-addons': ['error', { packageJsonLocation }] },
   },
+  {
+    // React Three Fiber elements take three.js properties, which TypeScript already checks.
+    files: ['src/three/**/*.tsx'],
+    rules: { 'react/no-unknown-property': 'off' },
+  },
   forbidImports(
     [
       'next',

@@ -15,6 +15,79 @@
   );
 }
 
+@utility bevel-ring {
+  clip-path: polygon(
+    evenodd,
+    var(--bevel) 0,
+    calc(100% - var(--bevel)) 0,
+    100% var(--bevel),
+    100% calc(100% - var(--bevel)),
+    calc(100% - var(--bevel)) 100%,
+    var(--bevel) 100%,
+    0 calc(100% - var(--bevel)),
+    0 var(--bevel),
+    var(--bevel) 0,
+    calc(var(--bevel) + 0.4px) 1px,
+    calc(100% - var(--bevel) - 0.4px) 1px,
+    calc(100% - 1px) calc(var(--bevel) + 0.4px),
+    calc(100% - 1px) calc(100% - var(--bevel) - 0.4px),
+    calc(100% - var(--bevel) - 0.4px) calc(100% - 1px),
+    calc(var(--bevel) + 0.4px) calc(100% - 1px),
+    1px calc(100% - var(--bevel) - 0.4px),
+    1px calc(var(--bevel) + 0.4px),
+    calc(var(--bevel) + 0.4px) 1px
+  );
+}
+
+@theme {
+  --animate-boot-out: boot-out 300ms cubic-bezier(0.7, 0, 0.84, 0) 1.2s forwards;
+  --animate-fade-in: fade-in 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes boot-out {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* The boot list brings its systems online one after another. */
+@utility boot-steps {
+  & > li [data-status] {
+    animation: boot-online 220ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both;
+  }
+
+  & > li:nth-child(2) [data-status] {
+    animation-delay: 380ms;
+  }
+
+  & > li:nth-child(3) [data-status] {
+    animation-delay: 610ms;
+  }
+
+  & > li:nth-child(4) [data-status] {
+    animation-delay: 840ms;
+  }
+}
+
+/* Before React hydrates nothing listens yet: keyboard focus elsewhere must not sit under the overlay. */
+html:has(:focus-visible):not(:has(#boot-sequence :focus-visible)) #boot-sequence {
+  visibility: hidden;
+}
+
+@keyframes boot-online {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+}
+
 @layer base {
   :root {
     color-scheme: dark;

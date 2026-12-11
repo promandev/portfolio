@@ -6,12 +6,13 @@ import { Screw } from './Screw';
 export const HudFrame = ({
   as: Element = 'section',
   tone,
+  material,
   code,
   className,
   children,
   ...props
 }: HudFrameProps) => {
-  const styles = hudFrameStyles({ tone });
+  const styles = hudFrameStyles({ tone, material });
 
   return (
     <Element className={styles.frame({ className })} {...props}>

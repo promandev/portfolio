@@ -25,7 +25,8 @@ export default defineConfig({
           browser: {
             enabled: true,
             headless: true,
-            provider: playwright(),
+            // Headless Chromium needs this to run WebGL, which the 3D stories draw with.
+            provider: playwright({ launchOptions: { args: ['--enable-unsafe-swiftshader'] } }),
             instances: [{ browser: 'chromium' }],
           },
         },
