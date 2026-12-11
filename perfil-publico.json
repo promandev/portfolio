@@ -1,0 +1,634 @@
+{
+  "meta": {
+    "name": "Pablo Román Lorente",
+    "location": "Madrid, Spain",
+    "location_es": "Madrid, España",
+    "linkedin": "https://www.linkedin.com/in/pablo-roman-lorente/",
+    "github": "https://github.com/promandev"
+  },
+  "headlineVariants": {
+    "default": "Senior Full Stack Engineer | React · Next.js · Node.js · TypeScript",
+    "fullstack": "Senior Full Stack Engineer | React · Node.js · TypeScript | Geospatial & Data-heavy Apps",
+    "leadership": "Frontend Tech Lead | React · Next.js | Architecture & Team Coordination",
+    "ic": "Senior Frontend Engineer | React · Next.js · TypeScript"
+  },
+  "summaryVariants": {
+    "default": "Full stack engineer with 8 years building web and mobile products with React, Next.js and TypeScript. Currently Senior Full Stack Engineer at hiberus on a commercial real estate analysis platform for Colliers (React, Node.js, geospatial data, background workers). Previously Tech Lead on Almirall's international corporate web platform (headless Drupal + Next.js), leading the architecture and a multi-country rollout. Strong in modular architectures, decoupled CMS, performance and production support.",
+    "fullstack": "Senior Full Stack Engineer with 8 years in React, Next.js and TypeScript. Currently building a commercial real estate analysis and presentation platform for Colliers end to end: interactive geospatial maps in React, a Node.js (Koa) API, BullMQ background workers for PDF reports, and unit and end-to-end tests. Previously Tech Lead on Almirall's headless Drupal + Next.js platform.",
+    "leadership": "Frontend Tech Lead with 8 years in React, Next.js and TypeScript. I led the migration of Almirall's international corporate websites onto a single headless Drupal + Next.js platform, defining the technical architecture, coding standards and review process, and acting as the main technical contact for business stakeholders. I'm comfortable owning a product end to end, from technical definition to production support.",
+    "ic": "Frontend engineer with 8 years of hands-on experience in React, Next.js and TypeScript, across corporate websites, high-traffic eCommerce and real-time dashboards. Comfortable with modular architectures, decoupled CMS integration (Drupal/JSON:API) and production support, with working knowledge of Node.js, Docker and CI/CD."
+  },
+  "headlineVariants_es": {
+    "default": "Senior Full Stack Engineer | React · Next.js · Node.js · TypeScript",
+    "fullstack": "Senior Full Stack Engineer | React · Node.js · TypeScript | Apps geoespaciales y de datos complejos",
+    "leadership": "Frontend Tech Lead | React · Next.js | Arquitectura y coordinación de equipos",
+    "ic": "Senior Frontend Engineer | React · Next.js · TypeScript"
+  },
+  "summaryVariants_es": {
+    "default": "Ingeniero full stack con 8 años de experiencia construyendo productos web y móviles con React, Next.js y TypeScript. Actualmente Senior Full Stack Engineer en hiberus, en una plataforma de análisis inmobiliario comercial para Colliers (React, Node.js, datos geoespaciales, workers en segundo plano). Antes, Tech Lead de la plataforma web corporativa internacional de Almirall (headless Drupal + Next.js), donde lideré la arquitectura y el despliegue en varios países. Fuerte en arquitecturas modulares, CMS desacoplados, rendimiento y soporte en producción.",
+    "fullstack": "Senior Full Stack Engineer con 8 años de experiencia en React, Next.js y TypeScript. Actualmente desarrollo de punta a punta una plataforma de análisis y presentación de inmuebles comerciales para Colliers: mapas geoespaciales interactivos en React, una API en Node.js (Koa), workers en segundo plano con BullMQ para informes PDF y tests unitarios y end-to-end. Antes, Tech Lead de la plataforma headless Drupal + Next.js de Almirall.",
+    "leadership": "Frontend Tech Lead con 8 años de experiencia en React, Next.js y TypeScript. Lideré la migración de las webs corporativas internacionales de Almirall a una única plataforma headless Drupal + Next.js: definí la arquitectura técnica, los estándares de código y el proceso de revisión, y fui el interlocutor técnico principal con los responsables de negocio. Me siento cómodo asumiendo un producto de principio a fin, desde la definición técnica hasta el soporte en producción.",
+    "ic": "Ingeniero frontend con 8 años de experiencia práctica en React, Next.js y TypeScript, en webs corporativas, eCommerce de alto tráfico y dashboards en tiempo real. Cómodo con arquitecturas modulares, integración con CMS desacoplados (Drupal/JSON:API) y soporte en producción, con conocimientos de Node.js, Docker y CI/CD."
+  },
+  "experience": [
+    {
+      "id": "hiberus",
+      "company": "hiberus",
+      "role": "Senior Full Stack Engineer",
+      "dates": "Aug 2024 -- Present",
+      "location": "Madrid, Spain · Remote",
+      "location_es": "Madrid, España · Remoto",
+      "projects": [
+        {
+          "id": "colliers",
+          "client": "Colliers",
+          "role": "Senior Full Stack Engineer",
+          "years": "Sep 2026 -- Present",
+          "bullets": [
+            {
+              "id": "colliers-1",
+              "text": "Full stack development of a **commercial real estate analysis and presentation platform**: property comparison, location and commute analysis, and printable reports for real estate professionals and their clients.",
+              "text_es": "Desarrollo full stack de una **plataforma de análisis y presentación de inmuebles comerciales**: comparativa de inmuebles, análisis de ubicación y desplazamientos, e informes imprimibles para profesionales inmobiliarios y sus clientes.",
+              "tags": [
+                "fullstack",
+                "react",
+                "nodejs",
+                "typescript",
+                "real-estate"
+              ]
+            },
+            {
+              "id": "colliers-2",
+              "text": "Built interactive **geospatial visualisations** with Mapbox GL, deck.gl, Turf.js and H3, coordinating map and panel state with Zustand and TanStack Query.",
+              "text_es": "Desarrollé **visualizaciones geoespaciales** interactivas con Mapbox GL, deck.gl, Turf.js y H3, coordinando el estado del mapa y de los paneles con Zustand y TanStack Query.",
+              "tags": [
+                "react",
+                "maps",
+                "mapbox",
+                "deckgl",
+                "geospatial",
+                "zustand",
+                "tanstack-query",
+                "data-visualization"
+              ]
+            },
+            {
+              "id": "colliers-3",
+              "text": "Developed **Node.js (Koa) API endpoints** and **BullMQ background workers** for long-running tasks such as PDF report generation (React PDF, pdf-lib).",
+              "text_es": "Desarrollé **endpoints de API en Node.js (Koa)** y **workers en segundo plano con BullMQ** para tareas de larga duración, como la generación de informes PDF (React PDF, pdf-lib).",
+              "tags": [
+                "nodejs",
+                "koa",
+                "bullmq",
+                "backend",
+                "queues",
+                "pdf",
+                "api",
+                "redis"
+              ]
+            },
+            {
+              "id": "colliers-4",
+              "text": "Wrote unit and **end-to-end tests** with Vitest, Testing Library and Playwright, in a pnpm monorepo migrated from a legacy codebase.",
+              "text_es": "Escribí tests unitarios y **end-to-end** con Vitest, Testing Library y Playwright, en un monorepo pnpm migrado desde un código legacy.",
+              "tags": [
+                "testing",
+                "vitest",
+                "playwright",
+                "monorepo",
+                "pnpm",
+                "legacy"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "almirall",
+          "client": "Almirall",
+          "role": "Tech Lead",
+          "years": "2025 -- 2026",
+          "bullets": [
+            {
+              "id": "almirall-1",
+              "text": "Led the migration and consolidation of Almirall's **international corporate websites** onto a single headless Drupal + Next.js platform, rolled out across multiple countries.",
+              "text_es": "Lideré la migración y consolidación de las **webs corporativas internacionales** de Almirall en una única plataforma headless Drupal + Next.js, desplegada en varios países.",
+              "tags": [
+                "leadership",
+                "drupal",
+                "nextjs",
+                "migration",
+                "architecture",
+                "i18n",
+                "multisite"
+              ]
+            },
+            {
+              "id": "almirall-2",
+              "text": "Defined the technical architecture, coding standards and review process, and supervised the code quality of the development team.",
+              "text_es": "Definí la arquitectura técnica, los estándares de código y el proceso de revisión, y supervisé la calidad del código del equipo de desarrollo.",
+              "tags": [
+                "leadership",
+                "architecture",
+                "code-review",
+                "standards"
+              ]
+            },
+            {
+              "id": "almirall-3",
+              "text": "Main technical contact for business stakeholders, keeping the migration consistent, scalable and aligned with business goals.",
+              "text_es": "Interlocutor técnico principal con los responsables de negocio, manteniendo la migración coherente, escalable y alineada con los objetivos del negocio.",
+              "tags": [
+                "leadership",
+                "stakeholders",
+                "communication"
+              ]
+            },
+            {
+              "id": "almirall-4",
+              "text": "Led the frontend team in reworking the Next.js architecture two months before go-live, when the planned multisite (one frontend per site) changed to a **single shared frontend** for the remaining languages; worked in parallel with the Drupal and infrastructure teams, tested on a separate branch and temporary environment, and the platform still went live.",
+              "text_es": "Lideré al equipo de frontend para rehacer la arquitectura de Next.js dos meses antes de la salida a producción, cuando el multisite previsto (un frontal por sitio) pasó a ser un **único frontal compartido** para el resto de idiomas; trabajamos en paralelo con los equipos de Drupal e infraestructura, lo probamos en una rama aparte con un entorno temporal y la plataforma salió a producción igualmente.",
+              "tags": [
+                "leadership",
+                "architecture",
+                "adaptability",
+                "change-management",
+                "client-facing",
+                "coordination",
+                "nextjs",
+                "drupal",
+                "multisite",
+                "i18n",
+                "go-live"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "southeurope",
+          "client": "South Europe",
+          "role": "Frontend Engineer",
+          "years": "2025 -- 2026",
+          "bullets": [
+            {
+              "id": "southeurope-1",
+              "text": "Designed modular architectures and **reusable packages with Next.js and Node.js** shared across applications, improving performance and long-term maintainability.",
+              "text_es": "Diseñé arquitecturas modulares y **paquetes reutilizables con Next.js y Node.js** compartidos entre aplicaciones, mejorando el rendimiento y la mantenibilidad a largo plazo.",
+              "tags": [
+                "nextjs",
+                "nodejs",
+                "architecture",
+                "modular",
+                "performance"
+              ]
+            },
+            {
+              "id": "southeurope-2",
+              "text": "Improved stability, performance and user experience of employee-facing applications, coordinating with other teams.",
+              "text_es": "Mejoré la estabilidad, el rendimiento y la experiencia de usuario de aplicaciones para empleados, en coordinación con otros equipos.",
+              "tags": [
+                "performance",
+                "stability",
+                "coordination"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "trasmed",
+          "client": "Naviera Armas Trasmediterránea",
+          "role": "Frontend Engineer",
+          "years": "2024 -- 2025",
+          "bullets": [
+            {
+              "id": "trasmed-1",
+              "text": "Built and maintained the decoupled **Next.js frontend of a high-traffic booking and eCommerce platform** on Drupal (JSON:API).",
+              "text_es": "Desarrollé y mantuve el **frontend desacoplado en Next.js de una plataforma de reservas y eCommerce de alto tráfico** sobre Drupal (JSON:API).",
+              "tags": [
+                "nextjs",
+                "drupal",
+                "ecommerce",
+                "json-api",
+                "high-traffic",
+                "i18n"
+              ]
+            },
+            {
+              "id": "trasmed-2",
+              "text": "Owned production stability: fast incident response to minimise impact on customers.",
+              "text_es": "Responsable de la estabilidad en producción: respuesta rápida ante incidencias para minimizar el impacto en los clientes.",
+              "tags": [
+                "production",
+                "incident-response",
+                "reliability"
+              ]
+            },
+            {
+              "id": "trasmed-3",
+              "text": "Delivered new features focused on usability and performance, working closely with backend, design and QA.",
+              "text_es": "Entregué nuevas funcionalidades centradas en la usabilidad y el rendimiento, en estrecha colaboración con backend, diseño y QA.",
+              "tags": [
+                "collaboration",
+                "usability",
+                "performance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sade",
+      "company": "Grupo SADE",
+      "role": "Frontend Analyst Developer (React & React Native)",
+      "role_es": "Analista Programador Frontend (React y React Native)",
+      "dates": "Apr 2021 -- Aug 2024",
+      "location": "Madrid, Spain",
+      "location_es": "Madrid, España",
+      "projects": [
+        {
+          "id": "aliseda",
+          "client": "Aliseda Real Estate",
+          "role": "Frontend Analyst Developer",
+          "role_es": "Analista Programador Frontend",
+          "years": "2023 -- 2024",
+          "bullets": [
+            {
+              "id": "aliseda-1",
+              "text": "Built the new real-estate portal and management dashboard used by both internal staff and end clients, turning complex business rules into maintainable frontend logic.",
+              "text_es": "Desarrollé el nuevo portal inmobiliario y el panel de gestión que usan tanto el personal interno como los clientes finales, trasladando reglas de negocio complejas a lógica frontend mantenible.",
+              "tags": [
+                "react",
+                "dashboard",
+                "business-logic"
+              ]
+            },
+            {
+              "id": "aliseda-2",
+              "text": "Worked on a **microfrontend** architecture for the PWA: each module was an independent frontend, consumed as a package by a host application.",
+              "text_es": "Trabajé en una arquitectura de **microfrontends** para la PWA: cada módulo era un frontal independiente que se consumía como package desde un frontal principal.",
+              "tags": [
+                "microfrontends",
+                "pwa",
+                "architecture",
+                "modular",
+                "react"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "axpo",
+          "client": "AXPO",
+          "role": "Frontend Lead",
+          "years": "2023 -- 2024",
+          "bullets": [
+            {
+              "id": "axpo-1",
+              "text": "Led the frontend of a **real-time energy dashboard** with KPIs streamed over WebSockets, in close collaboration with UX.",
+              "text_es": "Lideré el frontend de un **dashboard energético en tiempo real** con KPIs transmitidos por WebSockets, en estrecha colaboración con UX.",
+              "tags": [
+                "leadership",
+                "websockets",
+                "real-time",
+                "dashboard"
+              ]
+            },
+            {
+              "id": "axpo-2",
+              "text": "Built an in-app **canvas editor** so users could draw single-line electrical diagrams inside the application.",
+              "text_es": "Desarrollé un **editor sobre canvas** integrado en la aplicación para que los usuarios dibujaran esquemas eléctricos unifilares.",
+              "tags": [
+                "canvas",
+                "custom-ui",
+                "react"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inday",
+          "client": "In-Day",
+          "role": "Frontend Lead",
+          "years": "2022 -- 2023",
+          "bullets": [
+            {
+              "id": "inday-1",
+              "text": "Led the frontend of the company intranet: time tracking, holidays, staff and project management, with role-based views for employees and HR.",
+              "text_es": "Lideré el frontend de la intranet de la empresa: control horario, vacaciones, gestión de personal y de proyectos, con vistas por rol para empleados y RR. HH.",
+              "tags": [
+                "leadership",
+                "react",
+                "internal-tools"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "studyon",
+          "client": "Universidad Europea · Study On app",
+          "client_es": "Universidad Europea · app Study On",
+          "role": "React Native Developer",
+          "role_es": "Desarrollador React Native",
+          "years": "2021 -- 2023",
+          "bullets": [
+            {
+              "id": "studyon-1",
+              "text": "Took over a third-party codebase and shipped the mobile app to the **App Store and Google Play**; then maintained and evolved it.",
+              "text_es": "Asumí un código heredado de un tercero y publiqué la app móvil en **App Store y Google Play**; después la mantuve y la evolucioné.",
+              "tags": [
+                "react-native",
+                "mobile",
+                "app-store",
+                "google-play",
+                "legacy"
+              ]
+            }
+          ]
+        }
+      ],
+      "crossProjectNote": {
+        "id": "sade-note",
+        "text": "Across projects: PWAs and microfrontends, Redux / MobX / Context API, Storybook component library, unit testing with Jest and React Testing Library, SOLID principles, Scrum.",
+        "text_es": "En varios proyectos: PWAs y microfrontends, Redux / MobX / Context API, librería de componentes con Storybook, tests unitarios con Jest y React Testing Library, principios SOLID, Scrum.",
+        "tags": [
+          "pwa",
+          "microfrontends",
+          "redux",
+          "mobx",
+          "storybook",
+          "jest",
+          "rtl",
+          "solid",
+          "scrum"
+        ]
+      }
+    },
+    {
+      "id": "plainconcepts",
+      "company": "Plain Concepts",
+      "role": "Software Development Engineer",
+      "dates": "Mar 2019 -- Nov 2019",
+      "location": "Madrid, Spain",
+      "location_es": "Madrid, España",
+      "projects": [
+        {
+          "id": "annefrank",
+          "client": "Anne Frank knowledge platform",
+          "client_es": "Plataforma de conocimiento sobre Anne Frank",
+          "role": "",
+          "years": "2019",
+          "bullets": [
+            {
+              "id": "annefrank-1",
+              "text": "React frontend for a platform that links people, images, videos and writings related to Anne Frank through AI-detected relationships, for a Dutch client.",
+              "text_es": "Frontend en React de una plataforma que conecta personas, imágenes, vídeos y escritos relacionados con Anne Frank mediante relaciones detectadas por IA, para un cliente neerlandés.",
+              "tags": [
+                "react",
+                "ai",
+                "international-client"
+              ]
+            },
+            {
+              "id": "annefrank-2",
+              "text": "Started as an intern (Mar -- May 2019, vocational training placement) and was hired as a developer.",
+              "text_es": "Empecé como becario (mar. -- may. 2019, prácticas de FP) y me contrataron como desarrollador.",
+              "tags": [
+                "intern-to-hire",
+                "career-growth"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "personalProject": {
+    "name": "Avyra",
+    "subtitle": "Self-hosted smart-home platform",
+    "subtitle_es": "Plataforma domótica autoalojada",
+    "dates": "2026 -- Present",
+    "bullets": [
+      {
+        "id": "avyra-1",
+        "text": "Full-stack **Next.js 16** (App Router) + TypeScript monorepo with **PostgreSQL** and Drizzle ORM, running in Docker on a Raspberry Pi; CI/CD with GitHub Actions (ARM64 images) and automatic deploys.",
+        "text_es": "Monorepo full stack con **Next.js 16** (App Router) y TypeScript, con **PostgreSQL** y Drizzle ORM, ejecutándose en Docker sobre una Raspberry Pi; CI/CD con GitHub Actions (imágenes ARM64) y despliegues automáticos.",
+        "tags": [
+          "nextjs",
+          "typescript",
+          "postgresql",
+          "docker",
+          "cicd",
+          "fullstack"
+        ]
+      },
+      {
+        "id": "avyra-2",
+        "text": "Live security-camera streaming (WebRTC / HLS), Home Assistant integration (A/C, lights, robot vacuum), web push notifications and i18n (ES / EN / FR).",
+        "text_es": "Streaming en directo de cámaras de seguridad (WebRTC / HLS), integración con Home Assistant (aire acondicionado, luces, robot aspirador), notificaciones web push e i18n (ES / EN / FR).",
+        "tags": [
+          "webrtc",
+          "hls",
+          "home-assistant",
+          "i18n",
+          "push-notifications"
+        ]
+      },
+      {
+        "id": "avyra-3",
+        "text": "Security by design: passkeys (WebAuthn), TOTP 2FA, argon2id hashing and AES-256-GCM encryption of sensitive fields; end-to-end tests with Playwright.",
+        "text_es": "Seguridad desde el diseño: passkeys (WebAuthn), 2FA con TOTP, hashing con argon2id y cifrado AES-256-GCM de los campos sensibles; tests end-to-end con Playwright.",
+        "tags": [
+          "security",
+          "webauthn",
+          "2fa",
+          "encryption",
+          "testing",
+          "playwright"
+        ]
+      },
+      {
+        "id": "avyra-4",
+        "text": "Built a read-only **MCP server** in TypeScript that lets an AI assistant inspect the platform (camera failures, deployment status, container health) over SSH with fixed commands, schema-validated inputs and secret redaction on every output; unit-tested.",
+        "text_es": "Desarrollé un **servidor MCP** de solo lectura en TypeScript que permite a un asistente de IA inspeccionar la plataforma (fallos de cámaras, estado de los despliegues, salud de los contenedores) por SSH con comandos fijos, entradas validadas con esquemas y ocultación de secretos en todas las salidas; con tests unitarios.",
+        "tags": [
+          "mcp",
+          "ai",
+          "agents",
+          "llm-tooling",
+          "typescript",
+          "security",
+          "ssh",
+          "testing"
+        ]
+      }
+    ]
+  },
+  "skillGroups": [
+    {
+      "id": "languages",
+      "label": "Languages",
+      "label_es": "Lenguajes",
+      "items": [
+        "TypeScript",
+        "JavaScript (ES6+)",
+        "HTML5",
+        "CSS3"
+      ]
+    },
+    {
+      "id": "frameworks",
+      "label": "Frameworks",
+      "label_es": "Frameworks",
+      "items": [
+        "React",
+        "Next.js (App Router, SSR/ISR)",
+        "React Native",
+        "Node.js",
+        "Koa",
+        "Vite",
+        "next-intl"
+      ]
+    },
+    {
+      "id": "state-data",
+      "label": "State & data",
+      "label_es": "Estado y datos",
+      "items": [
+        "Redux",
+        "MobX",
+        "Zustand",
+        "Context API",
+        "TanStack Query",
+        "REST",
+        "JSON:API",
+        "WebSockets",
+        "PostgreSQL",
+        "Redis",
+        "BullMQ",
+        "SQL",
+        "React Hook Form",
+        "Zod"
+      ]
+    },
+    {
+      "id": "maps",
+      "label": "Maps & geospatial",
+      "label_es": "Mapas y geoespacial",
+      "items": [
+        "Mapbox GL",
+        "deck.gl",
+        "Turf.js",
+        "H3"
+      ]
+    },
+    {
+      "id": "styling-ui",
+      "label": "Styling & UI",
+      "label_es": "Estilos y UI",
+      "items": [
+        "Tailwind CSS",
+        "SASS (BEM)",
+        "Styled Components",
+        "Storybook",
+        "Radix UI",
+        "Framer Motion",
+        "responsive design",
+        "accessibility"
+      ],
+      "itemLabels_es": {
+        "responsive design": "diseño responsive",
+        "accessibility": "accesibilidad"
+      }
+    },
+    {
+      "id": "architecture",
+      "label": "Architecture",
+      "label_es": "Arquitectura",
+      "items": [
+        "Headless CMS (Drupal)",
+        "modular architectures",
+        "microfrontends",
+        "PWA",
+        "clean / hexagonal architecture",
+        "caching and revalidation strategies"
+      ],
+      "itemLabels_es": {
+        "Headless CMS (Drupal)": "CMS headless (Drupal)",
+        "modular architectures": "arquitecturas modulares",
+        "clean / hexagonal architecture": "arquitectura limpia / hexagonal",
+        "caching and revalidation strategies": "estrategias de caché y revalidación"
+      }
+    },
+    {
+      "id": "testing",
+      "label": "Testing",
+      "label_es": "Testing",
+      "items": [
+        "Jest",
+        "Vitest",
+        "React Testing Library",
+        "Playwright"
+      ]
+    },
+    {
+      "id": "tooling-devops",
+      "label": "Tooling & DevOps",
+      "label_es": "Herramientas",
+      "items": [
+        "Git",
+        "GitLab CI/CD",
+        "GitHub Actions",
+        "Docker",
+        "Azure DevOps",
+        "Jira",
+        "Scrum",
+        "Turborepo",
+        "pnpm workspaces",
+        "ESLint",
+        "Prettier",
+        "Husky"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "ilerna",
+      "title": "Higher Technical Degree in Web Application Development (CFGS DAW)",
+      "title_es": "Técnico Superior en Desarrollo de Aplicaciones Web (CFGS DAW)",
+      "place": "Ilerna",
+      "dates": "2017 -- 2020"
+    },
+    {
+      "id": "ucm",
+      "title": "English Philology (coursework)",
+      "title_es": "Filología Inglesa (estudios parciales)",
+      "place": "Universidad Complutense de Madrid",
+      "dates": "2008 -- 2010"
+    }
+  ],
+  "languages": [
+    {
+      "name": "Spanish",
+      "name_es": "Español",
+      "level": "native",
+      "level_es": "nativo"
+    },
+    {
+      "name": "English",
+      "name_es": "Inglés",
+      "level": "C1"
+    },
+    {
+      "name": "French",
+      "name_es": "Francés",
+      "level": "A2"
+    }
+  ],
+  "previousExperience": {
+    "id": "previous-experience",
+    "label": "Earlier Experience",
+    "label_es": "Experiencia anterior",
+    "text": "2008 -- 2019: customer service, back office and team leadership roles in Spain and the UK, including nearly 2 years working in English in Sheffield (customer service and kitchen team lead).",
+    "text_es": "2008 -- 2019: puestos de atención al cliente, back office y liderazgo de equipos en España y Reino Unido, incluidos casi 2 años trabajando en inglés en Sheffield (atención al cliente y jefe de equipo de cocina)."
+  }
+}

@@ -1,0 +1,24 @@
+title = "portfolio"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "es-phone-number"
+description = "Spanish phone number"
+regex = '''(?:(?:\+34|\b0034)[ .\-]?[6789]\d{2}[ .\-]?\d{3}[ .\-]?\d{3}\b|\b[6789]\d{2}[ .\-]\d{3}[ .\-]\d{3}\b|\b[6789]\d{2}(?:[ .\-]\d{2}){3}\b)'''
+
+[[rules]]
+id = "labelled-phone-number"
+description = "Number assigned to a phone field"
+regex = '''(?i)(?:phone|tel[eé]fono|m[oó]vil|whatsapp|\btel)["'`]?\s*[:=]\s*["'`]?\+?\d[\d ().\-]{7,}\d'''
+
+[[rules]]
+id = "content-bank-file"
+description = "content-bank.json must never be committed"
+path = '''(^|/)content-bank\.json$'''
+
+[[allowlists]]
+description = "Lockfile hashes and versions are not phone numbers"
+targetRules = ["es-phone-number", "labelled-phone-number"]
+paths = ['''(^|/)pnpm-lock\.yaml$''']

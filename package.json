@@ -1,0 +1,13 @@
+{
+  "name": "portfolio",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.1.0",
+  "scripts": {
+    "prepare": "husky",
+    "check:secrets": "node scripts/check-staged.mjs --all"
+  },
+  "devDependencies": {
+    "husky": "9.1.7"
+  }
+}
