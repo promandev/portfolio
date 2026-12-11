@@ -15,10 +15,11 @@ concurrency:
 env:
   NEXT_TELEMETRY_DISABLED: '1'
   TURBO_TELEMETRY_DISABLED: '1'
+  STORYBOOK_DISABLE_TELEMETRY: '1'
 
 jobs:
   verify:
-    name: Format, lint, types, tests and build
+    name: Format, lint, types, tests and builds
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -33,7 +34,11 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
+      - name: Install Chromium for the Storybook tests
+        run: pnpm --filter @portfolio/shared-ui exec playwright install --with-deps chromium
+      - run: pnpm test:storybook
       - run: pnpm build
+      - run: pnpm build-storybook
       - run: pnpm audit --audit-level high
 
   secrets:
