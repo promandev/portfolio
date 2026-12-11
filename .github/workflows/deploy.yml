@@ -1,0 +1,85 @@
+name: Deploy preview
+
+# Publishes a preview of every pull request on Vercel, against a throwaway Neon branch.
+# Nothing is deployed from the Git integration: this workflow is the only way in. It does
+# nothing until the secrets below exist, so the repository works without any account.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
+  TURBO_TELEMETRY_DISABLED: '1'
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+jobs:
+  preview:
+    name: Preview
+    runs-on: ubuntu-latest
+    # Pull requests from forks never receive secrets.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - name: Look for the deployment secrets
+        id: secrets
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          PREVIEW_DATABASE_URL: ${{ secrets.PREVIEW_DATABASE_URL }}
+        run: |
+          if [ -n "$VERCEL_TOKEN" ] && [ -n "$PREVIEW_DATABASE_URL" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No deployment secrets: skipping the preview."
+          fi
+
+      - if: steps.secrets.outputs.ready == 'true'
+        uses: actions/checkout@v7
+      - if: steps.secrets.outputs.ready == 'true'
+        uses: pnpm/action-setup@v6
+        with:
+          cache: true
+      - if: steps.secrets.outputs.ready == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26.15.0
+      - if: steps.secrets.outputs.ready == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Migrate and fill the preview database
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          DATABASE_URL: ${{ secrets.PREVIEW_DATABASE_URL }}
+        run: |
+          pnpm db:migrate
+          pnpm db:seed
+
+      - name: Build for Vercel
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          DATABASE_URL: ${{ secrets.PREVIEW_DATABASE_URL }}
+        run: |
+          pnpm dlx vercel@69.0.0 pull --yes --environment=preview --token="$VERCEL_TOKEN"
+          pnpm dlx vercel@69.0.0 build --token="$VERCEL_TOKEN"
+
+      - name: Check that the build holds no contact details
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+          CONTACT_PHONE: ${{ secrets.CONTACT_PHONE }}
+        run: node scripts/check-contact-leak.mjs apps/web/.next .vercel/output
+
+      - name: Deploy the preview
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          url=$(pnpm dlx vercel@69.0.0 deploy --prebuilt --token="$VERCEL_TOKEN")
+          echo "Preview: $url" >> "$GITHUB_STEP_SUMMARY"
