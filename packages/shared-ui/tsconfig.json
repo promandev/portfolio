@@ -1,0 +1,7 @@
+{
+  "extends": "@portfolio/config/tsconfig/library.json",
+  "compilerOptions": {
+    "types": ["vite/client", "node"]
+  },
+  "include": ["src", ".storybook/**/*.ts", ".storybook/**/*.tsx", "*.config.ts", "vitest.setup.ts"]
+}

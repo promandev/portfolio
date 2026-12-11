@@ -1,0 +1,25 @@
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 48rem;
+  --breakpoint-laptop: 64rem;
+  --breakpoint-desktop: 90rem;
+
+  --color-void: #05080d;
+  --color-surface: #0d1520;
+  --color-surface-raised: #101b29;
+  --color-surface-lit: #12304a;
+  --color-line: #34495f;
+  --color-line-strong: #6c829a;
+  --color-ink: #eaf0f4;
+  --color-ink-soft: #c3d0dc;
+  --color-ink-meta: #a9b8c6;
+  --color-cyan: #00f0ff;
+  --color-amber: #ff9e00;
+  --color-amber-ink: #ffd591;
+}
+
+@theme inline {
+  --font-display: var(--font-rajdhani, 'Rajdhani'), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-barlow, 'Barlow'), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono, 'JetBrains Mono'), ui-monospace, monospace;
+}

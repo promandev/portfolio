@@ -1,0 +1,6 @@
+pnpm-lock.yaml
+perfil-publico.json
+next-env.d.ts
+.*/
+!.github/
+!.storybook/
