@@ -24,8 +24,11 @@ test('closes with Escape', async ({ page }) => {
   await page.goto('/es');
   await expect(page.getByRole('button', skipButton)).toBeVisible();
 
-  await page.keyboard.press('Escape');
-  await expect(page.getByRole('button', skipButton)).toBeHidden();
+  // The overlay comes with the page; the key only works once the page has hydrated.
+  await expect(async () => {
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('button', skipButton)).toBeHidden({ timeout: 500 });
+  }).toPass({ timeout: 15_000 });
 });
 
 test('does not trap the focus', async ({ page }) => {

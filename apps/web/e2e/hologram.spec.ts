@@ -37,7 +37,7 @@ test.describe('with the scene', () => {
   test('waits for the visitor on tablets before loading', async ({ page, hasTouch }) => {
     test.skip(!hasTouch, 'Computers load it on their own.');
 
-    await page.reload({ waitUntil: 'networkidle' });
+    await page.reload();
     // Longer than the idle wait that starts the scene on a capable computer.
     await page.waitForTimeout(2500);
     await expect(page.locator('canvas')).toHaveCount(0);
