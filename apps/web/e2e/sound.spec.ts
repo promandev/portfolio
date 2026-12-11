@@ -24,7 +24,7 @@ test('is off until the visitor turns it on, and then survives a language change'
   const toggle = page.getByRole('button', { name: 'Sonido' });
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
 
-  await page.getByRole('link', { name: 'Ver proyectos' }).click();
+  await page.getByRole('link', { name: 'Hoja de servicio' }).click();
   expect(await page.evaluate(audioContexts)).toBe(0);
 
   await toggle.click();

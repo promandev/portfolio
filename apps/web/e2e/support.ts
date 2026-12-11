@@ -53,3 +53,19 @@ export const freezeAnimations = async (page: Page) => {
   await session.send('Animation.enable');
   await session.send('Animation.setPlaybackRate', { playbackRate: 0 });
 };
+
+// Each test is a different visitor to the rate limits, which tell visitors apart by address.
+export const asNewVisitor = (page: Page) => {
+  const address = `10.${[1, 2, 3].map(() => String(Math.floor(Math.random() * 256))).join('.')}`;
+  return page.context().setExtraHTTPHeaders({ 'x-real-ip': address });
+};
+
+// Every text the page downloads: documents, scripts and the data React Server Components stream.
+export const collectBodies = (page: Page) => {
+  const bodies: Promise<string>[] = [];
+  page.on('response', (response) => {
+    const type = response.headers()['content-type'] ?? '';
+    if (/html|javascript|x-component|json/.test(type)) bodies.push(response.text());
+  });
+  return () => Promise.all(bodies);
+};

@@ -1,0 +1,47 @@
+import { HudFrame, Legend, SectorCard } from '@portfolio/shared-ui';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { formatPeriod, sectorNumber } from '@/content/format';
+import { Link } from '@/i18n/navigation';
+import { sectionIds } from '@/sections';
+import { getSiteContent } from '@/server/content';
+import { projectBankStyles } from './ProjectBankStyles';
+
+export const ProjectBank = async () => {
+  const locale = await getLocale();
+  const sections = await getTranslations('Sections');
+  const t = await getTranslations('Projects');
+  const { projects } = await getSiteContent();
+  const styles = projectBankStyles();
+  const titleId = `${sectionIds.projects}-title`;
+
+  return (
+    <HudFrame
+      id={sectionIds.projects}
+      aria-labelledby={titleId}
+      material="glass"
+      className={styles.plate()}
+    >
+      <Legend id={titleId}>{sections('projects')}</Legend>
+      <ol className={styles.grid()}>
+        {projects.map((project, index) => (
+          <li key={project.slug}>
+            <SectorCard
+              as={Link}
+              href={`/proyectos/${project.slug}`}
+              scroll={false}
+              prefetch={false}
+              name={project.client[locale]}
+              detail={[
+                project.role?.[locale] ?? t('personalRole'),
+                project.employer ?? t('personalEmployer'),
+              ].join(' · ')}
+              period={formatPeriod(project.period, locale, t('present'))}
+              number={sectorNumber(index)}
+              lit={index === 0}
+            />
+          </li>
+        ))}
+      </ol>
+    </HudFrame>
+  );
+};

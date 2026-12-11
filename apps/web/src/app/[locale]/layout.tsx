@@ -6,8 +6,11 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { Backdrop } from '@/components/Backdrop';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
+import { sentences } from '@/content/format';
 import { routing } from '@/i18n/routing';
 import { navigationOrder } from '@/sections';
+import { getSiteContent } from '@/server/content';
+import { siteUrl } from '@/site';
 import '../globals.css';
 import { layoutStyles } from './layoutStyles';
 
@@ -19,8 +22,6 @@ const rajdhani = Rajdhani({
 const barlow = Barlow({ subsets: ['latin'], weight: ['400', '600'], variable: '--font-barlow' });
 const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains-mono' });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
-
 export const viewport: Viewport = { themeColor: '#05080d', colorScheme: 'dark' };
 
 export function generateStaticParams() {
@@ -29,12 +30,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
-  const t = await getTranslations('Metadata');
+  const { profile, headline, summary } = await getSiteContent();
 
   return {
     metadataBase: new URL(siteUrl),
-    title: t('title'),
-    description: t('description'),
+    title: `${profile.name} · ${headline[locale].split(' | ')[0] ?? ''}`,
+    description: sentences(summary[locale], 1)[0],
     alternates: {
       canonical: `/${locale}`,
       languages: Object.fromEntries(routing.locales.map((other) => [other, `/${other}`])),
@@ -42,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function LocaleLayout({ children }: LayoutProps<'/[locale]'>) {
+export default async function LocaleLayout({ children, panel }: LayoutProps<'/[locale]'>) {
   const locale = await getLocale();
   const t = await getTranslations('Layout');
   const boot = await getTranslations('Boot');
@@ -71,6 +72,7 @@ export default async function LocaleLayout({ children }: LayoutProps<'/[locale]'
             </main>
             <Footer />
           </div>
+          {panel}
         </NextIntlClientProvider>
       </body>
     </html>

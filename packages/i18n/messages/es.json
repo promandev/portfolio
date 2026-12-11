@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Pablo Román Lorente · Senior Full Stack Engineer",
-    "description": "Ingeniero full stack con 8 años de experiencia construyendo productos web y móviles con React, Next.js y TypeScript."
+    "privacyTitle": "Privacidad",
+    "privacyDescription": "Qué datos recoge este sitio y para qué."
   },
   "Brand": {
     "short": "PRL",
@@ -32,24 +32,101 @@
     "en": "English"
   },
   "Home": {
-    "name": "Pablo Román Lorente",
-    "role": "Senior Full Stack Engineer",
-    "stack": "React · Next.js · Node.js · TypeScript",
-    "summary": "Ingeniero full stack con 8 años de experiencia construyendo productos web y móviles con React, Next.js y TypeScript.",
-    "current": "Actualmente Senior Full Stack Engineer en hiberus, en una plataforma de análisis inmobiliario comercial para Colliers (React, Node.js, datos geoespaciales, workers en segundo plano).",
-    "location": "Madrid, España",
-    "viewProjects": "Ver proyectos",
+    "identification": "Identificación",
+    "available": "Disponible para proyectos",
+    "unavailable": "Sin disponibilidad ahora mismo",
+    "openProject": "Abrir plano · {client}",
     "serviceRecord": "Hoja de servicio"
+  },
+  "Talkback": {
+    "now": "Ahora",
+    "experience": "Experiencia",
+    "years": "{count} años",
+    "languages": "Idiomas"
   },
   "Sections": {
     "projects": "Sectores de proyecto",
     "serviceRecord": "Hoja de servicio",
+    "education": "Formación",
+    "languages": "Idiomas",
     "arsenal": "Arsenal",
-    "contact": "Contacto",
-    "pending": "En preparación."
+    "contact": "Contacto"
+  },
+  "Projects": {
+    "personalRole": "Proyecto personal",
+    "personalEmployer": "Personal",
+    "present": "actualidad",
+    "mission": "Misión",
+    "layers": "Capas del sistema",
+    "note": "En varios proyectos",
+    "demo": "Ver demo",
+    "repository": "Ver código",
+    "close": "Cerrar · Esc",
+    "back": "Volver a los sectores",
+    "code": "SYS.VER.2.6 // SEC-{number}"
+  },
+  "Layers": {
+    "interface": "Interfaz",
+    "api": "API",
+    "background": "Segundo plano",
+    "data": "Datos",
+    "security": "Seguridad",
+    "platform": "Plataforma",
+    "quality": "Calidad"
+  },
+  "Contact": {
+    "intro": "Pide mi email y mi teléfono, o escríbeme desde aquí.",
+    "reveal": "Mostrar email y teléfono",
+    "revealing": "Consultando…",
+    "email": "Email",
+    "phone": "Teléfono",
+    "revealLimited": "Demasiadas peticiones. Inténtalo de nuevo más tarde.",
+    "revealFailed": "No se han podido obtener los datos. Inténtalo de nuevo.",
+    "formTitle": "Enviar un mensaje",
+    "name": "Nombre",
+    "yourEmail": "Tu email",
+    "message": "Mensaje",
+    "website": "Web (déjalo vacío)",
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "sent": "Transmisión enviada. Gracias, lo leeré y te responderé por email.",
+    "privacy": "Cómo se tratan tus datos",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "noScript": "Para ver los datos de contacto o enviar un mensaje hace falta JavaScript. También puedes escribirme por LinkedIn.",
+    "errors": {
+      "required": "Rellena este campo.",
+      "email": "Escribe un email válido, como nombre@dominio.com.",
+      "tooLong": "Es demasiado largo. Acórtalo.",
+      "tooFast": "El formulario aún no estaba listo. Espera unos segundos y vuelve a enviarlo.",
+      "limited": "Has enviado varios mensajes seguidos. Inténtalo de nuevo más tarde.",
+      "failed": "No se ha podido enviar. Inténtalo de nuevo."
+    }
+  },
+  "Notification": {
+    "subject": "Nuevo mensaje desde el portfolio"
+  },
+  "Privacy": {
+    "title": "Privacidad",
+    "back": "Volver al inicio",
+    "controllerTitle": "Quién es responsable",
+    "controller": "{name}, autor de este sitio. Para cualquier cuestión sobre tus datos, usa el formulario o el botón de contacto de la página principal.",
+    "dataTitle": "Qué se recoge",
+    "data": "Si envías el formulario, tu nombre, tu email y el mensaje. Para frenar abusos, al enviarlo o al pedir los datos de contacto se calcula a partir de tu dirección IP un código irreversible; la dirección en sí no se guarda. El proveedor de alojamiento conserva sus propios registros técnicos.",
+    "purposeTitle": "Para qué y con qué base",
+    "purpose": "Solo para responderte, porque tú lo pides al escribir, y para proteger el sitio, por interés legítimo. No se usa para publicidad ni se cede a nadie.",
+    "processorsTitle": "Quién lo trata por encargo",
+    "processors": "Vercel (alojamiento), Neon (base de datos), Upstash (límite de peticiones) y Resend (aviso por email de los mensajes nuevos).",
+    "retentionTitle": "Cuánto tiempo",
+    "retention": "Los mensajes se conservan mientras sirvan para la conversación y se borran cuando lo pidas. Los contadores del límite de peticiones caducan en un día.",
+    "rightsTitle": "Tus derechos",
+    "rights": "Puedes pedir acceder a tus datos, corregirlos, borrarlos u oponerte a su tratamiento. Si no quedas conforme, puedes reclamar ante la Agencia Española de Protección de Datos.",
+    "storageTitle": "Cookies y almacenamiento",
+    "storage": "Sin analítica ni publicidad. El navegador puede guardar una cookie para recordar el idioma y, mientras dure la pestaña, si ya viste el arranque y si activaste el sonido."
   },
   "Footer": {
-    "rights": "© {name}"
+    "rights": "© {name}",
+    "privacy": "Privacidad"
   },
   "NotFound": {
     "title": "Página no encontrada",

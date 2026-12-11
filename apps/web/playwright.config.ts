@@ -1,4 +1,10 @@
+import { existsSync } from 'node:fs';
 import { defineConfig } from '@playwright/test';
+import { testContact } from './e2e/contactValues';
+
+// The local services (Postgres, Redis) have fixed throwaway credentials in this file.
+const localEnvironment = '../../docker/local.env';
+if (existsSync(localEnvironment)) process.loadEnvFile(localEnvironment);
 
 const port = 3100;
 const baseURL = `http://localhost:${String(port)}`;
@@ -7,6 +13,7 @@ const ci = Boolean(process.env.CI);
 // Runs against the production build: `pnpm build` has to come first (turbo does it).
 export default defineConfig({
   testDir: './e2e',
+  globalSetup: './e2e/globalSetup.ts',
   fullyParallel: true,
   // Without a GPU the scene is drawn on the CPU: more pages at once starve each other.
   workers: 2,
@@ -33,5 +40,6 @@ export default defineConfig({
     command: `pnpm exec next start --port ${String(port)}`,
     url: `${baseURL}/es`,
     reuseExistingServer: !ci,
+    env: { CONTACT_EMAIL: testContact.email, CONTACT_PHONE: testContact.phone },
   },
 });

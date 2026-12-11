@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Pablo Román Lorente · Senior Full Stack Engineer",
-    "description": "Full stack engineer with 8 years building web and mobile products with React, Next.js and TypeScript."
+    "privacyTitle": "Privacy",
+    "privacyDescription": "What data this site collects and what for."
   },
   "Brand": {
     "short": "PRL",
@@ -32,24 +32,101 @@
     "en": "English"
   },
   "Home": {
-    "name": "Pablo Román Lorente",
-    "role": "Senior Full Stack Engineer",
-    "stack": "React · Next.js · Node.js · TypeScript",
-    "summary": "Full stack engineer with 8 years building web and mobile products with React, Next.js and TypeScript.",
-    "current": "Currently Senior Full Stack Engineer at hiberus on a commercial real estate analysis platform for Colliers (React, Node.js, geospatial data, background workers).",
-    "location": "Madrid, Spain",
-    "viewProjects": "View projects",
+    "identification": "Identification",
+    "available": "Available for projects",
+    "unavailable": "Not available right now",
+    "openProject": "Open blueprint · {client}",
     "serviceRecord": "Service record"
+  },
+  "Talkback": {
+    "now": "Now",
+    "experience": "Experience",
+    "years": "{count} years",
+    "languages": "Languages"
   },
   "Sections": {
     "projects": "Project sectors",
     "serviceRecord": "Service record",
+    "education": "Education",
+    "languages": "Languages",
     "arsenal": "Arsenal",
-    "contact": "Contact",
-    "pending": "In preparation."
+    "contact": "Contact"
+  },
+  "Projects": {
+    "personalRole": "Personal project",
+    "personalEmployer": "Personal",
+    "present": "present",
+    "mission": "Mission",
+    "layers": "System layers",
+    "note": "Across projects",
+    "demo": "View demo",
+    "repository": "View code",
+    "close": "Close · Esc",
+    "back": "Back to the sectors",
+    "code": "SYS.VER.2.6 // SEC-{number}"
+  },
+  "Layers": {
+    "interface": "Interface",
+    "api": "API",
+    "background": "Background",
+    "data": "Data",
+    "security": "Security",
+    "platform": "Platform",
+    "quality": "Quality"
+  },
+  "Contact": {
+    "intro": "Ask for my email and phone number, or write to me from here.",
+    "reveal": "Show email and phone",
+    "revealing": "Asking…",
+    "email": "Email",
+    "phone": "Phone",
+    "revealLimited": "Too many requests. Try again later.",
+    "revealFailed": "The details could not be fetched. Try again.",
+    "formTitle": "Send a message",
+    "name": "Name",
+    "yourEmail": "Your email",
+    "message": "Message",
+    "website": "Website (leave empty)",
+    "send": "Send",
+    "sending": "Sending…",
+    "sent": "Transmission sent. Thank you, I will read it and reply by email.",
+    "privacy": "How your data is handled",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "noScript": "Showing the contact details or sending a message needs JavaScript. You can also reach me on LinkedIn.",
+    "errors": {
+      "required": "Fill in this field.",
+      "email": "Enter a valid email, like name@domain.com.",
+      "tooLong": "This is too long. Shorten it.",
+      "tooFast": "The form was not ready yet. Wait a few seconds and send it again.",
+      "limited": "Too many messages in a row. Try again later.",
+      "failed": "The message could not be sent. Try again."
+    }
+  },
+  "Notification": {
+    "subject": "New message from the portfolio"
+  },
+  "Privacy": {
+    "title": "Privacy",
+    "back": "Back to the start",
+    "controllerTitle": "Who is responsible",
+    "controller": "{name}, the author of this site. For any question about your data, use the form or the contact button on the home page.",
+    "dataTitle": "What is collected",
+    "data": "If you send the form, your name, your email and the message. To stop abuse, sending it or asking for the contact details turns your IP address into an irreversible code; the address itself is not stored. The hosting provider keeps its own technical logs.",
+    "purposeTitle": "What for, and on what basis",
+    "purpose": "Only to reply to you, because you ask for it by writing, and to protect the site, as a legitimate interest. It is not used for advertising or shared with anyone.",
+    "processorsTitle": "Who processes it on my behalf",
+    "processors": "Vercel (hosting), Neon (database), Upstash (request limits) and Resend (email notice of new messages).",
+    "retentionTitle": "For how long",
+    "retention": "Messages are kept while they serve the conversation and deleted when you ask. The request limit counters expire within a day.",
+    "rightsTitle": "Your rights",
+    "rights": "You can ask to see your data, correct it, delete it or object to its use. If you are not satisfied, you can complain to the Spanish Data Protection Agency.",
+    "storageTitle": "Cookies and storage",
+    "storage": "No analytics or advertising. Your browser may keep a cookie to remember the language and, while the tab lasts, whether you have seen the boot sequence and turned the sound on."
   },
   "Footer": {
-    "rights": "© {name}"
+    "rights": "© {name}",
+    "privacy": "Privacy"
   },
   "NotFound": {
     "title": "Page not found",

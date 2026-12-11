@@ -16,3 +16,8 @@ content-bank.json
 PRODUCT.md
 PROMPT.md
 **/.env*
+
+# Local services and their throwaway settings never go into the image
+docker
+docker-compose.yml
+Dockerfile
