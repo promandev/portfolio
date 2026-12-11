@@ -1,0 +1,37 @@
+import { defineConfig } from '@playwright/test';
+
+const port = 3100;
+const baseURL = `http://localhost:${String(port)}`;
+const ci = Boolean(process.env.CI);
+
+// Runs against the production build: `pnpm build` has to come first (turbo does it).
+export default defineConfig({
+  testDir: './e2e',
+  fullyParallel: true,
+  // Without a GPU the scene is drawn on the CPU: more pages at once starve each other.
+  workers: 2,
+  forbidOnly: ci,
+  retries: ci ? 1 : 0,
+  reporter: ci ? [['github'], ['list']] : 'list',
+  use: {
+    baseURL,
+    locale: 'es-ES',
+    trace: 'retain-on-failure',
+    // Headless Chromium needs this to run WebGL.
+    launchOptions: { args: ['--enable-unsafe-swiftshader'] },
+  },
+  projects: [
+    {
+      name: 'mobile',
+      use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
+    },
+    { name: 'tablet', use: { viewport: { width: 768, height: 1024 }, hasTouch: true } },
+    { name: 'laptop', use: { viewport: { width: 1024, height: 768 } } },
+    { name: 'desktop', use: { viewport: { width: 1440, height: 900 } } },
+  ],
+  webServer: {
+    command: `pnpm exec next start --port ${String(port)}`,
+    url: `${baseURL}/es`,
+    reuseExistingServer: !ci,
+  },
+});
