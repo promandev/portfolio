@@ -3,6 +3,9 @@ export type Journey = {
   setProgress: (value: number) => void;
   isLocked: () => boolean;
   setLocked: (value: boolean) => void;
+  // Where the end of the trench sits on screen, as a fraction of the height from the top.
+  getHorizon: () => number;
+  setHorizon: (value: number) => void;
   fire: () => void;
   getShots: () => number;
   subscribe: (listener: () => void) => () => void;
@@ -10,11 +13,14 @@ export type Journey = {
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
+export const horizonRange = { min: 0.08, max: 0.5, resting: 0.5 } as const;
+
 // A small store the scroll writes to and the scene and the HUD read from, so that nothing in
 // React re-renders on every frame of a scroll.
 export const createJourney = (): Journey => {
   let progress = 0;
   let locked = false;
+  let horizon: number = horizonRange.resting;
   let shots = 0;
   const listeners = new Set<() => void>();
   const notify = () => {
@@ -33,6 +39,13 @@ export const createJourney = (): Journey => {
     setLocked: (value) => {
       if (value === locked) return;
       locked = value;
+      notify();
+    },
+    getHorizon: () => horizon,
+    setHorizon: (value) => {
+      const next = Math.min(horizonRange.max, Math.max(horizonRange.min, value));
+      if (next === horizon) return;
+      horizon = next;
       notify();
     },
     fire: () => {

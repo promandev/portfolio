@@ -37,9 +37,13 @@ describe('cameraPose', () => {
 
 describe('viewLift', () => {
   it('only lifts the picture near the end', () => {
-    expect(viewLift(0)).toBe(0);
-    expect(viewLift(0.5)).toBe(0);
-    expect(viewLift(1)).toBeCloseTo(0.19);
+    expect(viewLift(0, 0.27)).toBe(0);
+    expect(viewLift(0.5, 0.27)).toBe(0);
+    expect(viewLift(1, 0.27)).toBeCloseTo(0.23);
+  });
+
+  it('does not lift at all when the end already sits at the middle', () => {
+    expect(viewLift(1, 0.5)).toBe(0);
   });
 });
 

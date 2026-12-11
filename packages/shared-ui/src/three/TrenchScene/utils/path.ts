@@ -1,3 +1,4 @@
+import { horizonRange } from '../../../utils/journey';
 import { trench } from './trench';
 
 export type CameraPose = {
@@ -16,7 +17,7 @@ const smoothstep = (from: number, to: number, value: number) => {
 // on the clock, so a page at rest never asks for another frame.
 export const cameraPose = (progress: number): CameraPose => {
   const p = Math.min(1, Math.max(0, progress));
-  const z = -p * (trench.length - 2);
+  const z = -p * (trench.length - 14);
   const x = Math.sin(p * Math.PI * 7) * 0.35;
   const y = 0.2 + Math.sin(p * Math.PI * 5) * 0.12;
 
@@ -28,5 +29,7 @@ export const cameraPose = (progress: number): CameraPose => {
 };
 
 // How far the picture is pushed up, as a fraction of the height, so that the end of the trench
-// rises into the gap above the contact plate instead of hiding behind it.
-export const viewLift = (progress: number) => smoothstep(0.78, 1, progress) * 0.19;
+// rises into the gap above the contact plate instead of hiding behind it. The horizon is where
+// the end should sit; the camera looks at the middle of the screen when it is not pushed.
+export const viewLift = (progress: number, horizon: number) =>
+  smoothstep(0.78, 1, progress) * (horizonRange.resting - horizon);

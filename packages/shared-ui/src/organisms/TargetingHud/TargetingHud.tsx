@@ -16,6 +16,7 @@ export const TargetingHud = ({
   advanceLabel,
   lockedLabel,
 }: TargetingHudProps) => {
+  const root = useRef<HTMLDivElement>(null);
   const stageText = useRef<HTMLSpanElement>(null);
   const advanceText = useRef<HTMLSpanElement>(null);
   const lock = useRef<HTMLParagraphElement>(null);
@@ -30,6 +31,7 @@ export const TargetingHud = ({
       }
       if (advanceText.current) advanceText.current.textContent = pad(Math.round(progress * 100), 3);
       lock.current?.setAttribute('data-locked', String(journey.isLocked()));
+      root.current?.style.setProperty('--horizon', `${String(journey.getHorizon() * 100)}%`);
     };
 
     show();
@@ -37,7 +39,7 @@ export const TargetingHud = ({
   }, [journey, stages, stageLabel]);
 
   return (
-    <div aria-hidden="true" className={styles.root()}>
+    <div ref={root} aria-hidden="true" className={styles.root()}>
       <i className={styles.corner({ place: 'topLeft' })} />
       <i className={styles.corner({ place: 'topRight' })} />
       <i className={styles.corner({ place: 'bottomLeft' })} />

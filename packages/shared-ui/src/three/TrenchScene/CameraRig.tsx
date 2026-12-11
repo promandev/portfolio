@@ -30,7 +30,7 @@ export const CameraRig = ({ journey, paused }: CameraRigProps) => {
     camera.up.set(Math.sin(pose.roll), Math.cos(pose.roll), 0);
     camera.lookAt(...pose.lookAt);
 
-    const lift = viewLift(smooth.current);
+    const lift = viewLift(smooth.current, journey.getHorizon());
     if (lift > 0 && 'setViewOffset' in camera) {
       camera.setViewOffset(size.width, size.height, 0, lift * size.height, size.width, size.height);
     } else if ('clearViewOffset' in camera) {

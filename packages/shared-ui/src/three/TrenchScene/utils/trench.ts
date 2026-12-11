@@ -13,7 +13,7 @@ export const trench = {
 } as const;
 
 // The end wall, where the target hangs.
-export const targetDepth = trench.length + 6;
+export const targetDepth = trench.length + 0.5;
 
 const segment = (
   out: Segments,

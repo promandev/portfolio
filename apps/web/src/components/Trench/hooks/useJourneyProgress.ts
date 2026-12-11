@@ -25,6 +25,15 @@ const anchors = () => {
   return [0, ...starts, end];
 };
 
+// Where the end of the trench has to sit: in the middle of what is left above the contact plate
+// once the page is scrolled to the end.
+const horizon = () => {
+  const top = topOf(sectionIds.contact);
+  if (top === undefined) return undefined;
+  const end = document.documentElement.scrollHeight - window.innerHeight;
+  return (top - end) / (2 * window.innerHeight);
+};
+
 // Turns the scroll position into progress. It listens passively and never takes over the wheel,
 // the keyboard or the anchors: the page scrolls as it always did.
 export const useJourneyProgress = (journey: Journey) => {
@@ -43,6 +52,8 @@ export const useJourneyProgress = (journey: Journey) => {
     };
     const measure = () => {
       stretches = anchors();
+      const next = horizon();
+      if (next !== undefined) journey.setHorizon(next);
       schedule();
     };
 
@@ -50,7 +61,7 @@ export const useJourneyProgress = (journey: Journey) => {
     observer.observe(document.body);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', measure);
-    update();
+    measure();
 
     return () => {
       observer.disconnect();

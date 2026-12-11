@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createJourney } from './journey';
+import { createJourney, horizonRange } from './journey';
 import { progressAt, stretchAt } from './progress';
 
 describe('createJourney', () => {
@@ -26,6 +26,19 @@ describe('createJourney', () => {
     journey.fire();
     expect(journey.getShots()).toBe(2);
     expect(listener).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the horizon on the screen and tells listeners when it moves', () => {
+    const journey = createJourney();
+    const listener = vi.fn();
+    journey.subscribe(listener);
+
+    journey.setHorizon(0.2);
+    journey.setHorizon(0.2);
+    expect(journey.getHorizon()).toBe(0.2);
+    journey.setHorizon(-1);
+    expect(journey.getHorizon()).toBe(horizonRange.min);
+    expect(listener).toHaveBeenCalledTimes(2);
   });
 
   it('remembers whether the target is locked', () => {
