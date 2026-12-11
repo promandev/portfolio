@@ -12,7 +12,12 @@ export default async function HomePage() {
     <div className={styles.page()}>
       <div className={styles.firstView()}>
         <Hero />
-        <SectionPlate id={sectionIds.projects} title={t('projects')} note={t('pending')} />
+        <SectionPlate
+          id={sectionIds.projects}
+          title={t('projects')}
+          note={t('pending')}
+          material="glass"
+        />
       </div>
       <SectionPlate id={sectionIds.serviceRecord} title={t('serviceRecord')} note={t('pending')} />
       <SectionPlate id={sectionIds.arsenal} title={t('arsenal')} note={t('pending')} />
