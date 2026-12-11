@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next typegen && eslint . --max-warnings=0",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@portfolio/i18n": "workspace:*",
@@ -20,6 +21,8 @@
     "tailwind-variants": "catalog:"
   },
   "devDependencies": {
+    "@axe-core/playwright": "catalog:",
+    "@playwright/test": "catalog:",
     "@portfolio/config": "workspace:*",
     "@tailwindcss/postcss": "catalog:",
     "@types/node": "catalog:",

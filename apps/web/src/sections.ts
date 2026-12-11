@@ -4,3 +4,5 @@ export const sectionIds = {
   arsenal: 'arsenal',
   contact: 'contact',
 } as const;
+
+export const navigationOrder = ['serviceRecord', 'projects', 'arsenal', 'contact'] as const;

@@ -10,6 +10,14 @@
   "Layout": {
     "skipToContent": "Skip to content"
   },
+  "Boot": {
+    "title": "Starting systems",
+    "online": "Online",
+    "skip": "Skip"
+  },
+  "Sound": {
+    "label": "Sound"
+  },
   "Navigation": {
     "label": "Sections",
     "menu": "Menu",
@@ -26,7 +34,7 @@
   "Home": {
     "name": "Pablo Román Lorente",
     "role": "Senior Full Stack Engineer",
-    "stack": "React\u00a0· Next.js\u00a0· Node.js\u00a0· TypeScript",
+    "stack": "React · Next.js · Node.js · TypeScript",
     "summary": "Full stack engineer with 8 years building web and mobile products with React, Next.js and TypeScript.",
     "current": "Currently Senior Full Stack Engineer at hiberus on a commercial real estate analysis platform for Colliers (React, Node.js, geospatial data, background workers).",
     "location": "Madrid, Spain",

@@ -1,11 +1,13 @@
-import { SkipLink } from '@portfolio/shared-ui';
+import { BootSequence, SkipLink } from '@portfolio/shared-ui';
 import type { Metadata, Viewport } from 'next';
 import { Barlow, JetBrains_Mono, Rajdhani } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { Backdrop } from '@/components/Backdrop';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { routing } from '@/i18n/routing';
+import { navigationOrder } from '@/sections';
 import '../globals.css';
 import { layoutStyles } from './layoutStyles';
 
@@ -43,6 +45,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function LocaleLayout({ children }: LayoutProps<'/[locale]'>) {
   const locale = await getLocale();
   const t = await getTranslations('Layout');
+  const boot = await getTranslations('Boot');
+  const navigation = await getTranslations('Navigation');
   const styles = layoutStyles();
 
   return (
@@ -52,7 +56,14 @@ export default async function LocaleLayout({ children }: LayoutProps<'/[locale]'
     >
       <body>
         <NextIntlClientProvider>
+          <BootSequence
+            title={boot('title')}
+            onlineLabel={boot('online')}
+            skipLabel={boot('skip')}
+            systems={navigationOrder.map((key) => ({ key, label: navigation(key) }))}
+          />
           <SkipLink>{t('skipToContent')}</SkipLink>
+          <Backdrop />
           <div className={styles.shell()}>
             <Header />
             <main id="content" tabIndex={-1} className={styles.main()}>

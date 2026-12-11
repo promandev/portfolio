@@ -1,16 +1,15 @@
-import { SectionNav, SiteHeader } from '@portfolio/shared-ui';
+import { SectionNav, SiteHeader, SoundToggle } from '@portfolio/shared-ui';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 import { LanguageLinks, LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { getPathname } from '@/i18n/navigation';
-import { sectionIds } from '@/sections';
-
-const navigationOrder = ['serviceRecord', 'projects', 'arsenal', 'contact'] as const;
+import { navigationOrder, sectionIds } from '@/sections';
 
 export const Header = async () => {
   const locale = await getLocale();
   const brand = await getTranslations('Brand');
   const t = await getTranslations('Navigation');
+  const sound = await getTranslations('Sound');
   const homeHref = getPathname({ locale, href: '/' });
 
   const items = navigationOrder.map((section) => ({
@@ -26,9 +25,12 @@ export const Header = async () => {
       fullName={brand('name')}
       navigation={<SectionNav label={t('label')} menuLabel={t('menu')} items={items} />}
       tools={
-        <Suspense fallback={<LanguageLinks pathname="/" />}>
-          <LanguageSwitcher />
-        </Suspense>
+        <>
+          <Suspense fallback={<LanguageLinks pathname="/" />}>
+            <LanguageSwitcher />
+          </Suspense>
+          <SoundToggle label={sound('label')} />
+        </>
       }
     />
   );
