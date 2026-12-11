@@ -4,7 +4,7 @@ packages:
 
 catalog:
   '@axe-core/playwright': 4.14.1
-  '@eslint/js': 9.39.5
+  '@eslint/js': 10.0.1
   '@fontsource/barlow': 5.3.1
   '@fontsource/jetbrains-mono': 5.3.1
   '@fontsource/rajdhani': 5.3.1
