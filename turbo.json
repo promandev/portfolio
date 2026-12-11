@@ -23,12 +23,24 @@
       "dependsOn": ["^topo"]
     },
     "test": {
-      "dependsOn": ["^topo"]
+      "dependsOn": ["^topo"],
+      "passThroughEnv": ["TEST_DATABASE_URL"]
     },
     "test:e2e": {
       "dependsOn": ["build"],
       "cache": false,
-      "passThroughEnv": ["CI"]
+      "passThroughEnv": [
+        "CI",
+        "DATABASE_URL",
+        "UPSTASH_REDIS_REST_URL",
+        "UPSTASH_REDIS_REST_TOKEN",
+        "IP_HASH_SECRET",
+        "CONTACT_EMAIL",
+        "CONTACT_PHONE",
+        "RESEND_API_KEY",
+        "VERCEL",
+        "NEXT_OUTPUT"
+      ]
     },
     "build-storybook": {
       "dependsOn": ["^topo"],
@@ -40,6 +52,22 @@
     "storybook": {
       "cache": false,
       "persistent": true
+    },
+    "@portfolio/web#build": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "env": ["NEXT_PUBLIC_SITE_URL"],
+      "passThroughEnv": [
+        "DATABASE_URL",
+        "UPSTASH_REDIS_REST_URL",
+        "UPSTASH_REDIS_REST_TOKEN",
+        "IP_HASH_SECRET",
+        "CONTACT_EMAIL",
+        "CONTACT_PHONE",
+        "RESEND_API_KEY",
+        "VERCEL",
+        "NEXT_OUTPUT"
+      ]
     }
   }
 }
