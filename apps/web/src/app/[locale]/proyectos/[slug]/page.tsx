@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getLocale } from 'next-intl/server';
+import { Backdrop } from '@/components/Backdrop';
 import { ProjectView } from '@/components/ProjectView';
 import { withoutEmphasis } from '@/content/emphasis';
 import { routing } from '@/i18n/routing';
@@ -38,8 +39,11 @@ export default async function ProjectPage({ params }: PageProps<'/[locale]/proye
   if (!projects.some((project) => project.slug === slug)) notFound();
 
   return (
-    <div className={projectPageStyles()}>
-      <ProjectView slug={slug} headingLevel="h1" />
-    </div>
+    <>
+      <Backdrop />
+      <div className={projectPageStyles()}>
+        <ProjectView slug={slug} headingLevel="h1" />
+      </div>
+    </>
   );
 }

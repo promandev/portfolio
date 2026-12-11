@@ -1,6 +1,7 @@
 import { HudFrame, Legend, Text } from '@portfolio/shared-ui';
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { Backdrop } from '@/components/Backdrop';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { getSiteContent } from '@/server/content';
@@ -39,21 +40,24 @@ export default async function PrivacyPage() {
   const styles = privacyStyles();
 
   return (
-    <HudFrame as="article" aria-labelledby="privacy-title" className={styles.plate()}>
-      <Legend as="h2" id="privacy-title">
-        {t('title')}
-      </Legend>
-      <div className={styles.topics()}>
-        {topics.map((topic) => (
-          <section key={topic}>
-            <h3 className={styles.heading()}>{t(`${topic}Title`)}</h3>
-            <Text className={styles.body()}>{t(topic, { name: profile.name })}</Text>
-          </section>
-        ))}
-        <Link href="/" className={styles.back()}>
-          {t('back')}
-        </Link>
-      </div>
-    </HudFrame>
+    <>
+      <Backdrop />
+      <HudFrame as="article" aria-labelledby="privacy-title" className={styles.plate()}>
+        <Legend as="h2" id="privacy-title">
+          {t('title')}
+        </Legend>
+        <div className={styles.topics()}>
+          {topics.map((topic) => (
+            <section key={topic}>
+              <h3 className={styles.heading()}>{t(`${topic}Title`)}</h3>
+              <Text className={styles.body()}>{t(topic, { name: profile.name })}</Text>
+            </section>
+          ))}
+          <Link href="/" className={styles.back()}>
+            {t('back')}
+          </Link>
+        </div>
+      </HudFrame>
+    </>
   );
 }

@@ -52,6 +52,11 @@
     "arsenal": "Arsenal",
     "contact": "Contacto"
   },
+  "Trench": {
+    "stage": "Tramo",
+    "advance": "Avance",
+    "locked": "Objetivo fijado"
+  },
   "Projects": {
     "personalRole": "Proyecto personal",
     "personalEmployer": "Personal",
