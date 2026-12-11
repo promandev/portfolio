@@ -1,9 +1,9 @@
 import { useFrame, useThree } from '@react-three/fiber';
 import { useMemo, useRef } from 'react';
 import { EdgesGeometry, OctahedronGeometry, type Group } from 'three';
-import { Lines } from './Lines';
+import { Lines } from '../shared/Lines';
 import { globeSegments, placeGlobe, ringSegments } from './utils/geometry';
-import type { Palette } from './utils/palette';
+import type { Palette } from '../shared/palette';
 
 type PlanetProps = { palette: Palette; steps: number };
 

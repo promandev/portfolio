@@ -1,10 +1,7 @@
 import type { ReactNode } from 'react';
-import type { LiveQuality } from './hooks/useRenderQuality';
+import type { LiveRenderState } from '../../utils/liveScene';
 
-export type LiveRenderState = {
-  quality: LiveQuality;
-  paused: boolean;
-};
+export type { LiveRenderState };
 
 export type HologramBackdropProps = {
   renderLive?: (state: LiveRenderState) => ReactNode;

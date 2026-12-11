@@ -1,12 +1,14 @@
 'use client';
 
 import { useRef } from 'react';
+import {
+  LiveBoundary,
+  useDeferredStart,
+  useRenderActivity,
+  useRenderQuality,
+} from '../../utils/liveScene';
 import { hologramBackdropStyles } from './HologramBackdropStyles';
 import type { HologramBackdropProps } from './HologramBackdropTypes';
-import { useDeferredStart } from './hooks/useDeferredStart';
-import { useRenderActivity } from './hooks/useRenderActivity';
-import { useRenderQuality } from './hooks/useRenderQuality';
-import { LiveBoundary } from './LiveBoundary';
 import { StaticSky } from './StaticSky';
 
 export const HologramBackdrop = ({ renderLive }: HologramBackdropProps) => {

@@ -7,6 +7,8 @@ export const readPalette = () => ({
   star: token('--color-ink-soft'),
   line: token('--color-line-strong'),
   accent: token('--color-cyan'),
+  amber: token('--color-amber'),
+  amberInk: token('--color-amber-ink'),
 });
 
 export type Palette = ReturnType<typeof readPalette>;
