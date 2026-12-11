@@ -1,0 +1,72 @@
+import { describe, expect, it, vi } from 'vitest';
+import { createJourney } from './journey';
+import { progressAt, stretchAt } from './progress';
+
+describe('createJourney', () => {
+  it('keeps the progress between 0 and 1 and only tells listeners about real changes', () => {
+    const journey = createJourney();
+    const listener = vi.fn();
+    journey.subscribe(listener);
+
+    journey.setProgress(4);
+    expect(journey.getProgress()).toBe(1);
+    journey.setProgress(1);
+    journey.setProgress(-2);
+    expect(journey.getProgress()).toBe(0);
+    expect(listener).toHaveBeenCalledTimes(2);
+  });
+
+  it('counts shots and stops telling listeners that unsubscribed', () => {
+    const journey = createJourney();
+    const listener = vi.fn();
+    const stop = journey.subscribe(listener);
+
+    journey.fire();
+    stop();
+    journey.fire();
+    expect(journey.getShots()).toBe(2);
+    expect(listener).toHaveBeenCalledTimes(1);
+  });
+
+  it('remembers whether the target is locked', () => {
+    const journey = createJourney();
+    journey.setLocked(true);
+    expect(journey.isLocked()).toBe(true);
+  });
+});
+
+describe('progressAt', () => {
+  const anchors = [0, 900, 2000, 3000];
+
+  it('is 0 at the top and 1 at the end of the page', () => {
+    expect(progressAt(0, anchors)).toBe(0);
+    expect(progressAt(3000, anchors)).toBe(1);
+    expect(progressAt(9000, anchors)).toBe(1);
+    expect(progressAt(-40, anchors)).toBe(0);
+  });
+
+  it('is linear inside each stretch', () => {
+    expect(progressAt(450, anchors)).toBeCloseTo(1 / 6);
+    expect(progressAt(900, anchors)).toBeCloseTo(1 / 3);
+    expect(progressAt(2500, anchors)).toBeCloseTo(5 / 6);
+  });
+
+  it('never runs backwards when the anchors are out of order', () => {
+    const messy = [0, 1200, 800, 3000];
+    const samples = [0, 400, 800, 1200, 2000, 3000].map((scroll) => progressAt(scroll, messy));
+    expect(samples).toEqual([...samples].sort((a, b) => a - b));
+  });
+
+  it('is 0 without at least two anchors', () => {
+    expect(progressAt(500, [0])).toBe(0);
+    expect(progressAt(500, [])).toBe(0);
+  });
+});
+
+describe('stretchAt', () => {
+  it('names the nearest stretch', () => {
+    expect([0, 0.2, 0.4, 0.7, 1].map((progress) => stretchAt(progress, 4))).toEqual([
+      0, 1, 1, 2, 3,
+    ]);
+  });
+});

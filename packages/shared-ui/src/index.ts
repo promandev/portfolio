@@ -35,3 +35,6 @@ export { Blueprint, type BlueprintProps } from './organisms/Blueprint';
 export { ModalDialog, type ModalDialogProps } from './organisms/ModalDialog';
 export { ServiceEntry, type ServiceEntryProps } from './organisms/ServiceEntry';
 export { SubsystemPlate, type SubsystemPlateProps } from './organisms/SubsystemPlate';
+export { TargetingHud, type TargetingHudProps } from './organisms/TargetingHud';
+export { TrenchBackdrop, type TrenchBackdropProps } from './organisms/TrenchBackdrop';
+export { createJourney, progressAt, stretchAt, type Journey } from './utils/journey';
