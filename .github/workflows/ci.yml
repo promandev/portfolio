@@ -56,7 +56,10 @@ jobs:
       - run: pnpm build-storybook
       - run: pnpm audit --audit-level high
       - name: Build the Docker image
-        run: docker compose --profile app build app
+        run: >
+          docker build --network host
+          --build-arg DATABASE_URL=postgres://portfolio:portfolio@127.0.0.1:5432/portfolio
+          --tag portfolio-app .
 
   secrets:
     name: Secret scan
