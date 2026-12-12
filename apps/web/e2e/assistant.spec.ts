@@ -1,7 +1,6 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { testContact } from './contactValues';
-import { skipBoot } from './support';
+import { auditor, skipBoot } from './support';
 
 test.beforeEach(async ({ page }) => {
   // The 3D scene is not under test here and would slow every visit to the home page.
@@ -156,7 +155,7 @@ test('has no accessibility violations, with every kind of answer', async ({ page
     await ask(page, text);
   }
 
-  const results = await new AxeBuilder({ page }).include('dialog').analyze();
+  const results = await auditor(page).include('dialog').analyze();
   expect(results.violations).toEqual([]);
   const overflow = await terminalOf(page)
     .getByRole('log')

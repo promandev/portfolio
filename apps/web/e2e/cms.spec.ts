@@ -1,4 +1,3 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import {
   createDatabase,
@@ -9,7 +8,7 @@ import {
 } from '@portfolio/db';
 import { generate } from 'otplib';
 import { testAdmin } from './adminValues';
-import { asNewVisitor, skipBoot } from './support';
+import { asNewVisitor, auditor, skipBoot } from './support';
 
 // These tests change the content, so they run alone and after the others, one at a time.
 test.describe.configure({ mode: 'serial' });
@@ -222,7 +221,7 @@ test('the pages of the panel have no accessibility violations, on a phone too', 
       await page.goto(`/es/bridge-control${path}`);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 
-      const results = await new AxeBuilder({ page }).analyze();
+      const results = await auditor(page).analyze();
       expect(results.violations, `${path} at ${String(width)}px`).toEqual([]);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth,

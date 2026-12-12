@@ -1,6 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { skipBoot } from './support';
+import { auditor, skipBoot } from './support';
 
 test.beforeEach(async ({ page }) => {
   await skipBoot(page);
@@ -27,7 +26,7 @@ test('opens over the page, keeps the focus inside and gives it back on Escape', 
     expect(contained).toBe(true);
   }
 
-  const results = await new AxeBuilder({ page }).analyze();
+  const results = await auditor(page).analyze();
   expect(results.violations).toEqual([]);
 
   await page.keyboard.press('Escape');
@@ -54,7 +53,7 @@ test('is a page of its own when its address is opened directly', async ({ page }
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Colliers');
 
-  const results = await new AxeBuilder({ page }).analyze();
+  const results = await auditor(page).analyze();
   expect(results.violations).toEqual([]);
 });
 

@@ -1,7 +1,6 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import profile from '../../../perfil-publico.json' with { type: 'json' };
-import { skipBoot } from './support';
+import { auditor, skipBoot } from './support';
 
 const clients = (locale: 'es' | 'en') => [
   ...profile.experience.flatMap(({ projects }) =>
@@ -35,7 +34,7 @@ for (const locale of ['es', 'en'] as const) {
     const bank = page.getByRole('region', { name: sections[locale][0] });
     for (const client of clients(locale)) await expect(bank).toContainText(client);
 
-    const results = await new AxeBuilder({ page }).analyze();
+    const results = await auditor(page).analyze();
     expect(results.violations).toEqual([]);
   });
 }

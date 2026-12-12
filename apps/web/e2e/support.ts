@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page } from '@playwright/test';
 import { BOOT_STORAGE_KEY } from '@portfolio/shared-ui/boot-session';
 
@@ -69,3 +70,7 @@ export const collectBodies = (page: Page) => {
   });
   return () => Promise.all(bodies);
 };
+
+// axe leaves the target size rule of WCAG 2.2 off unless it is asked for.
+export const auditor = (page: Page) =>
+  new AxeBuilder({ page }).options({ rules: { 'target-size': { enabled: true } } });

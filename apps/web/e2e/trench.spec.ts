@@ -1,7 +1,7 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import {
   asNewVisitor,
+  auditor,
   collectScripts,
   countDrawCalls,
   drawCallsDuring,
@@ -170,7 +170,7 @@ test.describe('with the scene', () => {
     for (const fraction of [0, 0.5, 1]) {
       await scrollToFraction(page, fraction);
       await page.waitForTimeout(1200);
-      const results = await new AxeBuilder({ page }).analyze();
+      const results = await auditor(page).analyze();
       expect(results.violations).toEqual([]);
     }
   });
