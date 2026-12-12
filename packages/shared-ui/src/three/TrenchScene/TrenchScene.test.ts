@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { seededRandom } from '../../utils/random';
+import { battle, heatAt, planShot, type PlannedShot } from './utils/fire';
 import { cameraPose, flight, viewLift } from './utils/path';
-import { buildTurret, turretPlaces, turretRange } from './utils/turrets';
+import { buildTurret, emplacements, turretPlaces, turretRange } from './utils/turrets';
 import {
   buildModule,
   modulesAround,
@@ -191,6 +193,82 @@ describe('the emplacements', () => {
         expect(x * side).toBeGreaterThan(trench.halfWidth);
         expect(y).toBeGreaterThan(trench.depth);
         expect(z).toBeGreaterThan(0);
+      }
+    }
+  });
+});
+
+describe('the battle', () => {
+  it('opens up after the first view, grows on every flight and falls silent before the end', () => {
+    expect(heatAt(0)).toBe(0);
+    expect(heatAt(battle.opens - 1)).toBe(0);
+    const [first, second, third] = [150, 320, 500].map(heatAt);
+    expect(first).toBeGreaterThan(0);
+    expect(second).toBeGreaterThan(first ?? 0);
+    expect(third).toBeGreaterThan(second ?? 0);
+    expect(heatAt(battle.silent)).toBe(0);
+    expect(heatAt(trench.run)).toBe(0);
+    for (let distance = 0; distance <= trench.run; distance += 5) {
+      expect(heatAt(distance)).toBeLessThanOrEqual(1);
+    }
+  });
+
+  const volley = (seed: number) => {
+    const random = seededRandom(seed);
+    const shots: { shot: PlannedShot; camera: readonly [number, number, number] }[] = [];
+    const range = battle.silent - battle.opens;
+    for (let step = 0; step < range; step += 3) {
+      const distance = battle.opens + step;
+      const [x, y, z] = cameraPose(distance / trench.run).position;
+      const camera = [x, y, z] as const;
+      shots.push({ shot: planShot(random, camera, 20 + (distance % 90)), camera });
+    }
+    return shots;
+  };
+
+  it('fires from ahead of the camera, never from inside a wall or past the end wall', () => {
+    for (const { shot, camera } of volley(7)) {
+      const [x, y, z] = shot.from;
+      expect(z).toBeLessThan(camera[2] - 20);
+      expect(-z).toBeLessThan(targetDepth);
+      if (y < trench.depth) expect(Math.abs(x)).toBeLessThan(trench.halfWidth);
+    }
+  });
+
+  it('sends every kind of shot: past the camera, onto the walls and the floor, and overhead', () => {
+    const shots = volley(11);
+    const kinds = new Set(shots.map(({ shot }) => shot.kind));
+    expect(kinds).toEqual(new Set(['pass', 'hit', 'over']));
+
+    for (const { shot, camera } of shots) {
+      const [x, y, z] = shot.to;
+      if (shot.kind === 'pass') {
+        expect(Math.abs(x - camera[0])).toBeGreaterThan(1.2);
+        expect(Math.sign(x - camera[0])).toBe(shot.side);
+        expect(Math.abs(x)).toBeLessThan(trench.halfWidth);
+        expect(z).toBeLessThanOrEqual(camera[2]);
+      }
+      if (shot.kind === 'hit') {
+        const onWall = Math.abs(Math.abs(x) - trench.halfWidth) < 1;
+        expect(onWall || y < 0.5).toBe(true);
+        expect(z).toBeLessThan(camera[2] - 5);
+        expect(z).toBeGreaterThan(shot.from[2]);
+      }
+      if (shot.kind === 'over') {
+        expect(shot.from[1]).toBeGreaterThan(trench.depth);
+        expect(y).toBeGreaterThan(trench.depth);
+        expect(Math.sign(x)).toBe(-Math.sign(shot.from[0]));
+      }
+    }
+  });
+
+  it('lets the emplacements fire from their own muzzles, at the camera and never overhead', () => {
+    const random = seededRandom(3);
+    for (const emplacement of emplacements) {
+      for (const muzzle of emplacement.muzzles) {
+        const shot = planShot(random, [0, 2, 40 - emplacement.distance], 30, muzzle);
+        expect(shot.from).toEqual(muzzle);
+        expect(shot.kind).not.toBe('over');
       }
     }
   });

@@ -5,6 +5,7 @@ import { useMemo, useRef, useState } from 'react';
 import { FrameGuard } from '../shared/FrameGuard';
 import { readPalette } from '../shared/palette';
 import { isSoftwareRenderer } from '../shared/renderer';
+import { Bolts } from './Bolts';
 import { CameraRig } from './CameraRig';
 import { Shot } from './Shot';
 import { Sky } from './Sky';
@@ -68,7 +69,12 @@ export const TrenchScene = ({ quality, paused, journey }: TrenchSceneProps) => {
       />
       <Trench modules={modules} flightRef={flightRef} slots={high ? 4 : 3} colors={colors} />
       <Streaks flightRef={flightRef} count={high ? 160 : 90} color={colors.hot} />
-      <Turrets flightRef={flightRef} colors={colors} firing={!software} />
+      <Turrets colors={colors} />
+      <Bolts
+        flightRef={flightRef}
+        colors={{ laser: colors.laser, spark: colors.hot }}
+        firing={!software}
+      />
       <Target journey={journey} colors={colors} />
       <Shot
         journey={journey}

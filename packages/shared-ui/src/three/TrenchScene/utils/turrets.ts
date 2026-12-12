@@ -42,3 +42,13 @@ export const buildTurret = (side: number): Turret => {
 
   return { shape, muzzles };
 };
+
+// Every emplacement with its shape, built around its own place, and its muzzles on the run itself.
+export const emplacements = turretPlaces.map((place) => {
+  const turret = buildTurret(place.side);
+  return {
+    ...place,
+    shape: turret.shape,
+    muzzles: turret.muzzles.map(([x, y, z]): Point => [x, y, z - place.distance]),
+  };
+});
