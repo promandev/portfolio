@@ -1,0 +1,1 @@
+export { SecretAccess } from './SecretAccess';
