@@ -3,22 +3,18 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { trenchScopeStyles } from './TrenchScope.styles';
 import type { TrenchScopeProps } from './TrenchScope.types';
-import { corridor, pointsOf, rangeLeft, scope, wallLines, type Point } from './utils/corridor';
+import { markerAt, pointsOf, rangeLeft, scope, trench } from './utils/corridor';
 
-const markers = Math.floor(scope.run / scope.spacing);
 const pad = (value: number, size: number) => String(value).padStart(size, '0');
-// Markers far down the trench fade, the way the scene fades into the haze.
-const fade = (depth: number) => String(Math.min(1, Math.max(0.3, 1.25 - depth * 0.11)));
+const viewBox = `0 0 ${String(scope.width)} ${String(scope.height)}`;
+const [centreX, centreY] = trench.end.centre;
+const sightAt = `translate(${centreX.toFixed(1)} ${centreY.toFixed(1)})`;
+// Ribs far down the trench fade, the way the scene fades into the haze.
+const fade = (index: number) => 1 - index * 0.07;
 
-// Puts a line of the scope where it belongs, or hides it when there is nothing for it to draw.
-const place = (node: SVGLineElement | null, line: readonly [Point, Point] | undefined) => {
-  node?.setAttribute('visibility', line ? 'visible' : 'hidden');
-  if (!node || !line) return;
-  const [from, to] = line;
-  node.setAttribute('x1', from[0].toFixed(1));
-  node.setAttribute('y1', from[1].toFixed(1));
-  node.setAttribute('x2', to[0].toFixed(1));
-  node.setAttribute('y2', to[1].toFixed(1));
+// Moves one of the marker's lines to its share of the way across the scope.
+const place = (node: HTMLSpanElement | null, share: number) => {
+  if (node) node.style.left = `${(share * 100).toFixed(2)}%`;
 };
 
 const subscribeScroll = (notify: () => void) => {
@@ -35,11 +31,11 @@ const pastFirstView = () => window.scrollY > window.innerHeight * 0.5;
 // it stops, so it never sits over text the visitor has stopped to read.
 const afterglow = 1400;
 
-// The instrument in the corner: from laptops up, a scope with the trench ahead, red upright lines
-// on the walls where the visitor is, and the range left to the target, shown while the page scrolls; on
-// every screen, the way back to the top. The scope is decoration and is hidden from assistive
-// technology; the button is a real one. The scope writes into the page through refs, so scrolling
-// never re-renders it.
+// The instrument in the corner: from laptops up, a scope with the whole trench, a red upright line
+// on each wall that travels from the mouth to the end wall as the visitor goes down the page, and
+// the range left to the target, shown while the page scrolls; on every screen, the way back to the
+// top. The scope is decoration and is hidden from assistive technology; the button is a real one.
+// The marker and the readouts are written through refs, so scrolling never re-renders anything.
 export const TrenchScope = ({
   journey,
   stages,
@@ -50,10 +46,8 @@ export const TrenchScope = ({
   topTarget,
 }: TrenchScopeProps) => {
   const shown = useSyncExternalStore(subscribeScroll, pastFirstView, () => false);
-  const frames = useRef<(SVGPolylineElement | null)[]>([]);
-  const edges = useRef<(SVGLineElement | null)[]>([]);
-  const ticks = useRef<(SVGLineElement | null)[]>([]);
-  const endWall = useRef<SVGPolygonElement>(null);
+  const left = useRef<HTMLSpanElement>(null);
+  const right = useRef<HTMLSpanElement>(null);
   const sight = useRef<SVGGElement>(null);
   const stageText = useRef<HTMLSpanElement>(null);
   const nameText = useRef<HTMLSpanElement>(null);
@@ -84,28 +78,10 @@ export const TrenchScope = ({
       const progress = journey.getProgress();
       const locked = journey.isLocked();
       const stage = Math.min(stages.length - 1, journey.getStage());
-      const view = corridor(progress);
+      const [onLeft, onRight] = markerAt(progress);
 
-      frames.current.forEach((node, index) => {
-        const frame = view.frames[index];
-        node?.setAttribute('visibility', frame ? 'visible' : 'hidden');
-        if (!node || !frame) return;
-        node.setAttribute('points', pointsOf(frame.points));
-        node.style.opacity = fade(frame.depth);
-      });
-      edges.current.forEach((node, index) => {
-        place(node, view.edges[index]);
-      });
-      ticks.current.forEach((node, index) => {
-        place(node, view.here[index]);
-      });
-      endWall.current?.setAttribute('points', pointsOf(view.end.points));
-      const [x, y] = view.end.centre;
-      const scale = Math.min(2, Math.max(0.4, view.end.size / 10));
-      sight.current?.setAttribute(
-        'transform',
-        `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${scale.toFixed(3)})`,
-      );
+      place(left.current, onLeft);
+      place(right.current, onRight);
       sight.current?.setAttribute('data-locked', String(locked));
 
       if (stageText.current) {
@@ -140,44 +116,33 @@ export const TrenchScope = ({
           <span ref={stageText} />
           <span ref={nameText} className={styles.name()} />
         </p>
-        <svg
-          viewBox={`0 0 ${String(scope.width)} ${String(scope.height)}`}
-          className={styles.view()}
-          focusable="false"
-        >
-          {Array.from({ length: 4 }, (_, index) => (
+        <svg viewBox={viewBox} className={styles.view()} focusable="false">
+          {trench.edges.map(([from, to]) => (
             <line
-              key={index}
-              ref={(node) => {
-                edges.current[index] = node;
-              }}
+              key={pointsOf([from, to])}
+              x1={from[0].toFixed(1)}
+              y1={from[1].toFixed(1)}
+              x2={to[0].toFixed(1)}
+              y2={to[1].toFixed(1)}
               className={styles.edge()}
             />
           ))}
-          {Array.from({ length: markers }, (_, index) => (
+          {trench.frames.map((frame, index) => (
             <polyline
-              key={index}
-              ref={(node) => {
-                frames.current[index] = node;
-              }}
+              key={pointsOf(frame)}
+              points={pointsOf(frame)}
+              opacity={fade(index)}
               className={styles.frame()}
             />
           ))}
-          {Array.from({ length: wallLines }, (_, index) => (
-            <line
-              key={index}
-              ref={(node) => {
-                ticks.current[index] = node;
-              }}
-              className={styles.here()}
-            />
-          ))}
-          <polygon ref={endWall} className={styles.endWall()} />
-          <g ref={sight} className={styles.sight()}>
+          <polygon points={pointsOf(trench.end.points)} className={styles.endWall()} />
+          <g ref={sight} transform={sightAt} className={styles.sight()}>
             <circle r="3.2" />
             <path d="M-10 -6V-10H-6M6 -10H10V-6M10 6V10H6M-6 10H-10V6M-14 0H-8M8 0H14M0 -14V-8M0 8V14" />
           </g>
         </svg>
+        <span ref={left} className={styles.here()} />
+        <span ref={right} className={styles.here()} />
         <span className={styles.scan()} />
         <div className={styles.bottom()}>
           <p className={styles.range()}>

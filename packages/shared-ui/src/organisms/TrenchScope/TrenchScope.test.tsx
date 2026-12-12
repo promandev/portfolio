@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createJourney } from '../../utils/journey';
 import { TrenchScope } from './TrenchScope';
-import { corridor, rangeLeft, scope, wallLines } from './utils/corridor';
+import { markerAt, rangeLeft, scope, trench } from './utils/corridor';
 
 const props = {
   stages: ['Proyectos', 'Trayectoria', 'Arsenal', 'Contacto'],
@@ -105,41 +105,36 @@ describe('TrenchScope', () => {
   });
 });
 
-describe('corridor', () => {
-  it('brings the markers closer as the page scrolls and drops the ones already passed', () => {
-    const start = corridor(0);
-    const later = corridor(0.3);
-    expect(start.frames).toHaveLength(scope.run / scope.spacing);
-    expect(later.frames.length).toBeLessThan(start.frames.length);
-    expect(later.frames[0]?.depth).toBeGreaterThan(scope.lead);
+describe('the scope', () => {
+  const middle = scope.width / 2;
+
+  it('draws the whole trench still, its ribs closing in on the end wall', () => {
+    expect(trench.frames).toHaveLength(scope.stretches - 1);
+    const widths = trench.frames.map((frame) => (frame.at(-1)?.[0] ?? 0) - (frame[0]?.[0] ?? 0));
+    widths.forEach((width, index) => {
+      expect(width).toBeLessThan(widths[index - 1] ?? Infinity);
+    });
+    const [corner, , opposite] = trench.end.points;
+    expect((opposite?.[0] ?? 0) - (corner?.[0] ?? 0)).toBeLessThan(widths.at(-1) ?? 0);
   });
 
-  it('marks where the visitor is with upright lines on both walls that stream past', () => {
-    for (let progress = 0; progress <= 1; progress += 0.01) {
-      const view = corridor(progress);
-      expect(view.here.length).toBeGreaterThan(0);
-      expect(view.here.length).toBeLessThanOrEqual(wallLines);
-      for (const [top, bottom] of view.here) {
-        expect(top[0]).toBeCloseTo(bottom[0]);
-        expect(top[1]).toBeLessThan(bottom[1]);
-      }
-      const sides = view.here.map(([top]) => Math.sign(top[0] - scope.width / 2));
-      expect(new Set(sides)).toEqual(new Set([-1, 1]));
+  it('marks where the visitor is with one upright line through each wall', () => {
+    for (let progress = 0; progress <= 1; progress += 0.05) {
+      const [left, right] = markerAt(progress);
+      expect(left).toBeGreaterThan(0);
+      expect(left).toBeLessThan(0.5);
+      expect(right).toBeCloseTo(1 - left);
     }
-
-    // The deepest line on the right wall is the one nearest the middle; a little more scroll
-    // brings it closer, so it moves out towards the edge.
-    const deepestOnTheRight = (progress: number) =>
-      Math.min(
-        ...corridor(progress)
-          .here.map(([top]) => top[0])
-          .filter((x) => x > scope.width / 2),
-      );
-    expect(deepestOnTheRight(0.491)).toBeGreaterThan(deepestOnTheRight(0.49));
   });
 
-  it('grows the end wall towards the end', () => {
-    expect(corridor(1).end.size).toBeGreaterThan(corridor(0).end.size * 5);
+  it('moves the marker steadily from the mouth, where the trench is widest, to the end wall', () => {
+    const reach = (progress: number) => markerAt(progress)[1] * scope.width - middle;
+    expect(reach(0)).toBeCloseTo(scope.widest);
+    expect(reach(1)).toBeCloseTo(scope.narrowest);
+    expect(reach(0.25) - reach(0.5)).toBeCloseTo(reach(0.75) - reach(1));
+    expect(reach(-1)).toBeCloseTo(reach(0));
+    expect(reach(2)).toBeCloseTo(reach(1));
+    expect(markerAt(1)[1] * scope.width).toBeCloseTo(trench.end.points[1]?.[0] ?? 0);
   });
 
   it('counts the range down to nothing and keeps out of range progress inside the run', () => {
