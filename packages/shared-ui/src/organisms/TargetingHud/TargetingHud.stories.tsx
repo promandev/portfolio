@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useState } from 'react';
-import { sections } from '../../stories/navigation';
 import { createJourney } from '../../utils/journey';
 import { TargetingHud } from './TargetingHud';
 import type { TargetingHudProps } from './TargetingHud.types';
@@ -12,7 +11,6 @@ const Driven = ({ progress, ...args }: StoryArgs) => {
 
   useEffect(() => {
     journey.setProgress(progress);
-    journey.setStage(Math.min(3, Math.floor(progress * 4)));
     journey.setLocked(progress > 0.95);
   }, [journey, progress]);
 
@@ -28,14 +26,6 @@ const meta = {
   component: Driven,
   args: {
     progress: 0.4,
-    stages: [
-      sections[1]?.label ?? '',
-      sections[0]?.label ?? '',
-      sections[2]?.label ?? '',
-      sections[3]?.label ?? '',
-    ],
-    stageLabel: 'Tramo',
-    advanceLabel: 'Avance',
     lockedLabel: 'Objetivo fijado',
   },
   argTypes: { progress: { control: { type: 'range', min: 0, max: 1, step: 0.01 } } },
@@ -45,7 +35,7 @@ const meta = {
       story: { inline: false, iframeHeight: 360 },
       description: {
         component:
-          'Frame of the sight: corner brackets, side guides, the stretch and the advance, and the lock mark at the end. It is decoration: hidden from assistive technology, with nothing to focus or click. On a phone only the corners show.',
+          'Frame of the sight: corner brackets, side guides and the lock mark at the end. It is decoration: hidden from assistive technology, with nothing to focus or click. On a phone only the corners show.',
       },
     },
   },

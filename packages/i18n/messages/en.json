@@ -54,7 +54,8 @@
   },
   "Trench": {
     "stage": "Stage",
-    "advance": "Progress",
+    "range": "Range",
+    "backToTop": "Back to top",
     "locked": "Target locked"
   },
   "Projects": {

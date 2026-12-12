@@ -1,6 +1,6 @@
 'use client';
 
-import { TargetingHud, TrenchBackdrop } from '@portfolio/shared-ui';
+import { TargetingHud, TrenchBackdrop, TrenchScope } from '@portfolio/shared-ui';
 import dynamic from 'next/dynamic';
 import { useJourneyProgress } from './hooks/useJourneyProgress';
 import { journey } from './journey';
@@ -14,27 +14,35 @@ const TrenchScene = dynamic(
 type TrenchLayerProps = {
   stages: readonly string[];
   stageLabel: string;
-  advanceLabel: string;
+  rangeLabel: string;
   lockedLabel: string;
+  backToTopLabel: string;
 };
+
+// The id of the main region, which the skip link already uses; the way back to the top lands there.
+const topTarget = 'content';
 
 export const TrenchLayer = ({
   stages,
   stageLabel,
-  advanceLabel,
+  rangeLabel,
   lockedLabel,
+  backToTopLabel,
 }: TrenchLayerProps) => {
   useJourneyProgress(journey);
 
   return (
     <>
       <TrenchBackdrop renderLive={(state) => <TrenchScene {...state} journey={journey} />} />
-      <TargetingHud
+      <TargetingHud journey={journey} lockedLabel={lockedLabel} />
+      <TrenchScope
         journey={journey}
         stages={stages}
         stageLabel={stageLabel}
-        advanceLabel={advanceLabel}
+        rangeLabel={rangeLabel}
         lockedLabel={lockedLabel}
+        backToTopLabel={backToTopLabel}
+        topTarget={topTarget}
       />
     </>
   );

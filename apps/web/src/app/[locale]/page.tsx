@@ -28,8 +28,9 @@ export default async function HomePage() {
       <TrenchLayer
         stages={stages}
         stageLabel={trench('stage')}
-        advanceLabel={trench('advance')}
+        rangeLabel={trench('range')}
         lockedLabel={trench('locked')}
+        backToTopLabel={trench('backToTop')}
       />
       <PersonData locale={locale} />
       <div className={styles.firstView()}>

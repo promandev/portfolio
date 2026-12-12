@@ -24,6 +24,23 @@ test.beforeEach(async ({ page }) => {
   await skipBoot(page);
 });
 
+test.describe('the way back to the top', () => {
+  test('comes in past the first view and lands the focus on the content at the top', async ({
+    page,
+  }) => {
+    await page.goto('/es');
+    const back = page.getByRole('button', { name: 'Volver arriba' });
+    await expect(back).toBeHidden();
+
+    await scrollToFraction(page, 0.5);
+    await expect(back).toBeVisible();
+    await back.click();
+
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(page.locator('#content')).toBeFocused();
+  });
+});
+
 test.describe('without the scene', () => {
   test.skip(({ isMobile }) => !isMobile, 'Only phones never load the scene.');
 
@@ -125,7 +142,7 @@ test.describe('with the scene', () => {
   });
 
   test('locks the target at the end of the page', async ({ page }) => {
-    const label = page.locator('[data-locked]');
+    const label = page.locator('p[data-locked]');
     await expect(label).toHaveAttribute('data-locked', 'false');
     await scrollToEnd(page);
     await expect(label).toHaveAttribute('data-locked', 'true');

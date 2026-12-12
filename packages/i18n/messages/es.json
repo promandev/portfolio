@@ -54,7 +54,8 @@
   },
   "Trench": {
     "stage": "Tramo",
-    "advance": "Avance",
+    "range": "Dist",
+    "backToTop": "Volver arriba",
     "locked": "Objetivo fijado"
   },
   "Projects": {
