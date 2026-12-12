@@ -22,12 +22,13 @@ const pace = {
 };
 
 // Flies the camera to where the scroll says it should be. Speed opens the field of view and adds
-// a tremor; a hit adds a shake that dies away. The scene only draws while something moves: a page
-// at rest asks for no frames at all.
+// a tremor; a hit adds a shake that dies away, and a bolt about to pass makes it sidestep and bank
+// a little. The scene only draws while something moves: a page at rest asks for no frames at all.
 export const CameraRig = ({ journey, flightRef, paused, brisk }: CameraRigProps) => {
   const size = useThree((state) => state.size);
   const invalidate = useThree((state) => state.invalidate);
   const smooth = useRef(journey.getProgress());
+  const sway = useRef(0);
 
   useEffect(() => journey.subscribe(invalidate), [journey, invalidate]);
   useEffect(() => {
@@ -49,6 +50,9 @@ export const CameraRig = ({ journey, flightRef, paused, brisk }: CameraRigProps)
     if (flight.speed < 0.2 && smooth.current === goal) flight.speed = 0;
     flight.distance = smooth.current * trench.run;
     flight.shake = Math.max(0, flight.shake - step * 1.3);
+    flight.dodge = Math.abs(flight.dodge) < 0.002 ? 0 : MathUtils.damp(flight.dodge, 0, 2.6, step);
+    const swerve = MathUtils.damp(sway.current, flight.dodge, 7, step);
+    sway.current = flight.dodge === 0 && Math.abs(swerve) < 0.002 ? 0 : swerve;
 
     const pose = cameraPose(smooth.current);
     const time = state.clock.elapsedTime;
@@ -56,13 +60,13 @@ export const CameraRig = ({ journey, flightRef, paused, brisk }: CameraRigProps)
     const jolt = (rate: number, phase: number) => Math.sin(time * rate + phase) * tremor;
 
     camera.position.set(
-      pose.position[0] + jolt(41, 0) + jolt(23, 1.7),
+      pose.position[0] + sway.current + jolt(41, 0) + jolt(23, 1.7),
       pose.position[1] + jolt(37, 2.1) + jolt(19, 0.4),
       pose.position[2],
     );
-    const roll = pose.roll + jolt(29, 0.9) * 0.6;
+    const roll = pose.roll - sway.current * 0.25 + jolt(29, 0.9) * 0.6;
     camera.up.set(Math.sin(roll), Math.cos(roll), 0);
-    camera.lookAt(...pose.lookAt);
+    camera.lookAt(pose.lookAt[0] + sway.current * 0.5, pose.lookAt[1], pose.lookAt[2]);
 
     const fov = course.fov + Math.min(course.rush, flight.speed * 0.11);
     flight.fov = fov;
@@ -78,7 +82,8 @@ export const CameraRig = ({ journey, flightRef, paused, brisk }: CameraRigProps)
       camera.clearViewOffset();
     }
 
-    if (smooth.current !== goal || flight.speed > 0 || flight.shake > 0) state.invalidate();
+    const moving = smooth.current !== goal || flight.speed > 0;
+    if (moving || flight.shake > 0 || sway.current !== 0) state.invalidate();
   });
 
   return null;

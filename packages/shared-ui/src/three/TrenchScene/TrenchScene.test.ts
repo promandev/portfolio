@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { cameraPose, flight, viewLift } from './utils/path';
+import { buildTurret, turretPlaces, turretRange } from './utils/turrets';
 import {
   buildModule,
   modulesAround,
@@ -128,13 +129,6 @@ describe('buildModule', () => {
     expect(inTheWay).toBe(0);
   });
 
-  it('places emplacements on the rim', () => {
-    expect(module.turrets.length % 3).toBe(0);
-    for (let index = 1; index < module.turrets.length; index += 3) {
-      expect(module.turrets[index]).toBeGreaterThan(trench.depth);
-    }
-  });
-
   it('stays light enough to draw a few at a time', () => {
     expect(module.shape.faces.length / 9).toBeLessThan(20_000);
     expect(module.shape.edges.length / 6).toBeLessThan(20_000);
@@ -172,6 +166,32 @@ describe('the port and the lock', () => {
     for (const points of [portSegments(), targetSegments()]) {
       expect(points.length % 6).toBe(0);
       for (let index = 2; index < points.length; index += 3) expect(points[index]).toBe(0);
+    }
+  });
+});
+
+describe('the emplacements', () => {
+  it('are only two, each firing over its own stretch and well before the end wall', () => {
+    expect(turretPlaces).toHaveLength(2);
+    const [first, second] = turretPlaces;
+    expect(first.distance + turretRange.farthest).toBeLessThan(second.distance + 1);
+    expect(second.distance).toBeLessThan(trench.run - turretRange.farthest);
+    expect(first.distance - turretRange.farthest).toBeGreaterThan(0);
+  });
+
+  it('stand on the rim, outside the trench, with the barrels pointing back up it', () => {
+    for (const side of [-1, 1]) {
+      const { shape, muzzles } = buildTurret(side);
+      for (let index = 0; index < shape.faces.length; index += 3) {
+        expect((shape.faces[index] ?? 0) * side).toBeGreaterThan(trench.halfWidth);
+        expect(shape.faces[index + 1]).toBeGreaterThanOrEqual(trench.depth);
+      }
+      expect(muzzles).toHaveLength(2);
+      for (const [x, y, z] of muzzles) {
+        expect(x * side).toBeGreaterThan(trench.halfWidth);
+        expect(y).toBeGreaterThan(trench.depth);
+        expect(z).toBeGreaterThan(0);
+      }
     }
   });
 });

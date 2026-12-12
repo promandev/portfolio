@@ -1,69 +1,23 @@
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, type RefObject } from 'react';
-import {
-  BufferAttribute,
-  BufferGeometry,
-  Color,
-  DoubleSide,
-  LineBasicMaterial,
-  MeshBasicMaterial,
-  type Group,
-} from 'three';
+import { DoubleSide, LineBasicMaterial, MeshBasicMaterial, type Group } from 'three';
+import { drawShape, type ShapeColors } from './utils/drawn';
 import type { FlightState } from './utils/flight';
 import { glowPoints } from './utils/glow';
-import type { Shape } from './utils/shape';
 import { modulesAround, trench, variantOf, type TrenchModule } from './utils/trench';
 
 type TrenchProps = {
   modules: readonly TrenchModule[];
   flightRef: RefObject<FlightState>;
   slots: number;
-  colors: { hull: string; edge: string; lamp: string; hot: string };
-};
-
-type Drawn = { faces: BufferGeometry; edges: BufferGeometry; lights: BufferGeometry };
-
-const tinted = (values: readonly number[], color: Color) => {
-  const out = new Float32Array(values.length * 3);
-  values.forEach((value, index) => {
-    out.set([color.r * value, color.g * value, color.b * value], index * 3);
-  });
-  return out;
-};
-
-const geometries = (shape: Shape, colors: TrenchProps['colors']): Drawn => {
-  const faces = new BufferGeometry();
-  faces.setAttribute('position', new BufferAttribute(new Float32Array(shape.faces), 3));
-  faces.setAttribute('color', new BufferAttribute(tinted(shape.shades, new Color(colors.hull)), 3));
-
-  const edges = new BufferGeometry();
-  edges.setAttribute('position', new BufferAttribute(new Float32Array(shape.edges), 3));
-  edges.setAttribute('color', new BufferAttribute(tinted(shape.glows, new Color(colors.edge)), 3));
-
-  const lamp = new Color(colors.lamp);
-  const hot = new Color(colors.hot);
-  const lights = new BufferGeometry();
-  lights.setAttribute('position', new BufferAttribute(new Float32Array(shape.lights), 3));
-  lights.setAttribute('size', new BufferAttribute(new Float32Array(shape.lightSizes), 1));
-  lights.setAttribute(
-    'strength',
-    new BufferAttribute(new Float32Array(shape.lightSizes.length).fill(1.4), 1),
-  );
-  const tints = new Float32Array(shape.lightTints.length * 3);
-  shape.lightTints.forEach((tint, index) => {
-    const color = lamp.clone().lerp(hot, tint);
-    tints.set([color.r, color.g, color.b], index * 3);
-  });
-  lights.setAttribute('color', new BufferAttribute(tints, 3));
-
-  return { faces, edges, lights };
+  colors: ShapeColors;
 };
 
 // The trench itself: a handful of slots, each showing the module that belongs at its place down
 // the run. Moving forward only moves the slots and swaps which variant each one shows.
 export const Trench = ({ modules, flightRef, slots, colors }: TrenchProps) => {
   const drawn = useMemo(
-    () => modules.map((module) => geometries(module.shape, colors)),
+    () => modules.map((module) => drawShape(module.shape, colors)),
     [modules, colors],
   );
   const size = useThree((state) => state.size);

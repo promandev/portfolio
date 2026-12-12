@@ -16,6 +16,8 @@
   --color-cyan: #00f0ff;
   --color-amber: #ff9e00;
   --color-amber-ink: #ffd591;
+  --color-signal-red: #ff4a3d;
+  --color-signal-green: #4dff7c;
 }
 
 @theme inline {

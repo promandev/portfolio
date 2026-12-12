@@ -31,7 +31,7 @@ const rails = [
 
 const between = (random: () => number, from: number, to: number) => from + random() * (to - from);
 
-type Build = { shape: Shape; random: () => number; keep: number; turrets: number[] };
+type Build = { shape: Shape; random: () => number; keep: number };
 
 // One stretch of wall between two ribs: a back plate, rows of panels standing out from it, small
 // blocks and pipes on the panels and, now and then, a light.
@@ -172,9 +172,9 @@ const floor = ({ shape, random, keep }: Build) => {
   }
 };
 
-// The surface of the station on both sides of the trench: a bright lip along the edge, blocks and
-// towers that stand against the stars, and emplacements that fire across the trench.
-const surface = ({ shape, random, keep, turrets }: Build) => {
+// The surface of the station on both sides of the trench: a bright lip along the edge, and blocks
+// and towers that stand against the stars.
+const surface = ({ shape, random, keep }: Build) => {
   const { halfWidth: wall, depth, module } = trench;
   for (const side of [-1, 1]) {
     box(shape, [side * (wall - 0.35), depth, -module], [side * (wall + 1.6), depth + 0.45, 0], 1);
@@ -195,27 +195,12 @@ const surface = ({ shape, random, keep, turrets }: Build) => {
           tower ? 0.8 : 0.5,
         );
       }
-
-      if (random() < 0.4) {
-        const z = (far + near) / 2;
-        const x = side * (wall + 2.4);
-        box(shape, [x - 0.6, depth + 0.45, z - 0.6], [x + 0.6, depth + 1.05, z + 0.6], 0.9);
-        box(shape, [x - 0.35, depth + 1.05, z - 0.35], [x + 0.35, depth + 1.5, z + 0.35], 0.9);
-        const muzzle = side * (wall + 0.6);
-        box(shape, [x, depth + 1.2, z - 0.08], [muzzle, depth + 1.36, z + 0.08], 0.9);
-        light(shape, [muzzle, depth + 1.28, z], 0.3, 0.8);
-        turrets.push(muzzle, depth + 1.28, z);
-      }
       near = far;
     }
   }
 };
 
-export type TrenchModule = {
-  shape: Shape;
-  // The muzzles of the emplacements on this module, as x, y, z triplets.
-  turrets: number[];
-};
+export type TrenchModule = { shape: Shape };
 
 // One module of the trench, from z = 0 back to z = -module. The same variant and detail always
 // build the same module.
@@ -224,12 +209,11 @@ export const buildModule = (variant: number, detail: Detail = 'high'): TrenchMod
     shape: createShape(),
     random: seededRandom(trench.seed + variant * 7919),
     keep: detail === 'high' ? 1 : 0.45,
-    turrets: [],
   };
   walls(build);
   floor(build);
   surface(build);
-  return { shape: build.shape, turrets: build.turrets };
+  return { shape: build.shape };
 };
 
 // Which variant stands at a given place down the run: mixed, so the repeat has no rhythm.

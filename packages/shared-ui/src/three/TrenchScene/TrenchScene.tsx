@@ -6,13 +6,13 @@ import { FrameGuard } from '../shared/FrameGuard';
 import { readPalette } from '../shared/palette';
 import { isSoftwareRenderer } from '../shared/renderer';
 import { CameraRig } from './CameraRig';
-import { Fire } from './Fire';
 import { Shot } from './Shot';
 import { Sky } from './Sky';
 import { Streaks } from './Streaks';
 import { Target } from './Target';
 import { Trench } from './Trench';
 import { TrenchEffects } from './TrenchEffects';
+import { Turrets } from './Turrets';
 import type { TrenchSceneProps } from './TrenchScene.types';
 import { trenchSceneStyles } from './TrenchScene.styles';
 import { createFlight } from './utils/flight';
@@ -40,6 +40,7 @@ export const TrenchScene = ({ quality, paused, journey }: TrenchSceneProps) => {
       hot: palette.amberInk,
       star: palette.star,
       lock: palette.accent,
+      laser: palette.signalGreen,
     }),
     [palette],
   );
@@ -67,13 +68,7 @@ export const TrenchScene = ({ quality, paused, journey }: TrenchSceneProps) => {
       />
       <Trench modules={modules} flightRef={flightRef} slots={high ? 4 : 3} colors={colors} />
       <Streaks flightRef={flightRef} count={high ? 160 : 90} color={colors.hot} />
-      {high && (
-        <Fire
-          modules={modules}
-          flightRef={flightRef}
-          colors={{ bolt: colors.hot, burst: colors.hot }}
-        />
-      )}
+      <Turrets flightRef={flightRef} colors={colors} firing={!software} />
       <Target journey={journey} colors={colors} />
       <Shot
         journey={journey}
