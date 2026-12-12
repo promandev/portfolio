@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { defineConfig } from '@playwright/test';
+import { testAdmin, testAuth } from './e2e/adminValues';
 import { testContact } from './e2e/contactValues';
 
 // The local services (Postgres, Redis) have fixed throwaway credentials in this file.
@@ -40,6 +41,12 @@ export default defineConfig({
     command: `pnpm exec next start --port ${String(port)}`,
     url: `${baseURL}/es`,
     reuseExistingServer: !ci,
-    env: { CONTACT_EMAIL: testContact.email, CONTACT_PHONE: testContact.phone },
+    env: {
+      CONTACT_EMAIL: testContact.email,
+      CONTACT_PHONE: testContact.phone,
+      ADMIN_EMAIL: testAdmin.email,
+      BETTER_AUTH_SECRET: testAuth.secret,
+      BETTER_AUTH_URL: testAuth.baseURL,
+    },
   },
 });
