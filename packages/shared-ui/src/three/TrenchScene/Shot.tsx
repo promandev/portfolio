@@ -15,6 +15,7 @@ import {
   type ShaderMaterial,
 } from 'three';
 import type { Journey } from '../../utils/journey';
+import { playBlast } from '../../utils/sound';
 import type { FlightState } from './utils/flight';
 import { glowDisc } from './utils/glow';
 import { flight as course, viewHeight } from './utils/path';
@@ -146,6 +147,7 @@ export const Shot = ({ journey, flightRef, colors }: ShotProps) => {
     if (after >= 0 && !struck.current) {
       struck.current = true;
       flight.shake = 1;
+      playBlast();
     }
     const hit = clamp(after / (done - travel));
     if (flash.current) {

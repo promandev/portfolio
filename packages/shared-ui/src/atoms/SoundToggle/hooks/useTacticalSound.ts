@@ -3,8 +3,9 @@ import {
   getSoundPreference,
   setSoundPreference,
   subscribeSoundPreference,
-} from '../utils/preference';
-import { playFromGesture, playIfRunning } from '../utils/synth';
+  playFromGesture,
+  playIfRunning,
+} from '../../../utils/sound';
 
 const controlFor = (target: EventTarget | null) => {
   const control = target instanceof Element ? target.closest('a[href], button, summary') : null;

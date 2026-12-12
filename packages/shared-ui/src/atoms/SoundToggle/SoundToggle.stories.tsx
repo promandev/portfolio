@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SoundToggle } from './SoundToggle';
-import { setSoundPreference } from './utils/preference';
+import { setSoundPreference } from '../../utils/sound';
 
 const meta = {
   title: 'Atoms/SoundToggle',
