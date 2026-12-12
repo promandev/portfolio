@@ -1,42 +1,86 @@
 'use client';
 
 import { Canvas } from '@react-three/fiber';
-import { useState } from 'react';
-import { Effects } from '../shared/Effects';
+import { useMemo, useRef, useState } from 'react';
 import { FrameGuard } from '../shared/FrameGuard';
 import { readPalette } from '../shared/palette';
 import { isSoftwareRenderer } from '../shared/renderer';
 import { CameraRig } from './CameraRig';
+import { Fire } from './Fire';
 import { Shot } from './Shot';
+import { Sky } from './Sky';
+import { Streaks } from './Streaks';
 import { Target } from './Target';
 import { Trench } from './Trench';
+import { TrenchEffects } from './TrenchEffects';
 import type { TrenchSceneProps } from './TrenchScene.types';
 import { trenchSceneStyles } from './TrenchScene.styles';
+import { createFlight } from './utils/flight';
+import { flight as course } from './utils/path';
+import { buildModule, trench } from './utils/trench';
 
 export const TrenchScene = ({ quality, paused, journey }: TrenchSceneProps) => {
   const [palette] = useState(readPalette);
+  const flightRef = useRef(createFlight());
   const [slow, setSlow] = useState(false);
+  // Without a GPU every pixel is drawn on the CPU: a quarter of them is plenty for a backdrop.
+  const [software, setSoftware] = useState(false);
   const high = quality === 'high' && !slow;
+  const detail = high ? 'high' : 'low';
+
+  const modules = useMemo(
+    () => Array.from({ length: trench.variants }, (_, variant) => buildModule(variant, detail)),
+    [detail],
+  );
+  const colors = useMemo(
+    () => ({
+      hull: palette.surface,
+      edge: palette.amber,
+      lamp: palette.amber,
+      hot: palette.amberInk,
+      star: palette.star,
+      lock: palette.accent,
+    }),
+    [palette],
+  );
 
   return (
     <Canvas
       flat
       className={trenchSceneStyles()}
-      dpr={high ? [1, 1.5] : 1}
+      dpr={high ? [1, 1.5] : software ? 0.5 : 1}
       frameloop={paused ? 'never' : 'demand'}
       gl={{ antialias: high, alpha: false }}
-      camera={{ position: [0, 0.2, 0], fov: 50, near: 0.1, far: 90 }}
+      camera={{ position: [0, course.height, 0], fov: course.fov, near: 0.1, far: 420 }}
       onCreated={({ gl }) => {
-        if (isSoftwareRenderer(gl.getContext())) setSlow(true);
+        if (!isSoftwareRenderer(gl.getContext())) return;
+        setSoftware(true);
+        setSlow(true);
       }}
     >
       <color attach="background" args={[palette.void]} />
-      <fog attach="fog" args={[palette.void, 4, 38]} />
-      <Trench color={palette.amber} />
-      <Target journey={journey} color={palette.accent} />
-      <Shot journey={journey} color={palette.amberInk} />
-      <CameraRig journey={journey} paused={paused} />
-      {high && <Effects />}
+      <fog attach="fog" args={[palette.void, 12, 165]} />
+      <CameraRig journey={journey} flightRef={flightRef} paused={paused} brisk={slow} />
+      <Sky
+        stars={high ? 700 : 350}
+        colors={{ star: colors.star, warm: colors.hot, haze: colors.edge }}
+      />
+      <Trench modules={modules} flightRef={flightRef} slots={high ? 4 : 3} colors={colors} />
+      <Streaks flightRef={flightRef} count={high ? 160 : 90} color={colors.hot} />
+      {high && (
+        <Fire
+          modules={modules}
+          flightRef={flightRef}
+          colors={{ bolt: colors.hot, burst: colors.hot }}
+        />
+      )}
+      <Target journey={journey} colors={colors} />
+      <Shot
+        journey={journey}
+        flightRef={flightRef}
+        colors={{ bolt: colors.lock, blast: colors.lock }}
+      />
+      {high && <TrenchEffects flightRef={flightRef} />}
       {high && (
         <FrameGuard
           onSlow={() => {

@@ -11,7 +11,7 @@ const Driven = ({ progress, ...state }: StoryArgs) => {
 
   useEffect(() => {
     journey.setProgress(progress);
-    journey.setLocked(progress > 0.92);
+    journey.setLocked(progress > 0.95);
   }, [journey, progress]);
 
   return (
@@ -44,7 +44,7 @@ const meta = {
       story: { inline: false, iframeHeight: 480 },
       description: {
         component:
-          'Wireframe trench seen from a camera that follows the progress of the journey, from 0 at the mouth to 1 at the target. It only draws when something moves, so a page at rest draws nothing. The button fires the decorative shot; change the quality by reloading the story.',
+          'A deep trench of solid, lit hull seen from a camera that flies the progress of the journey, from 0 at the mouth to 1 at the port in the end wall. Moving the progress shows the speed: the view widens, dust streaks past and the emplacements fire. It only draws when something moves, so a page at rest draws nothing. The button fires the decorative shot; change the quality by reloading the story.',
       },
     },
   },
