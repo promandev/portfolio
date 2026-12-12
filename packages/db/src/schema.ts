@@ -31,6 +31,7 @@ export const employers = pgTable('employers', {
   location: localized('location').notNull(),
   note: localized('note'),
   noteSourceRef: text('note_source_ref'),
+  visible: boolean('visible').notNull().default(true),
   position: integer('position').notNull(),
 });
 
@@ -63,6 +64,7 @@ export const projectBullets = pgTable('project_bullets', {
 export const skillGroups = pgTable('skill_groups', {
   id: text('id').primaryKey(),
   label: localized('label').notNull(),
+  visible: boolean('visible').notNull().default(true),
   position: integer('position').notNull(),
 });
 
@@ -80,6 +82,7 @@ export const education = pgTable('education', {
   title: localized('title').notNull(),
   place: text('place').notNull(),
   period: period('period').notNull(),
+  visible: boolean('visible').notNull().default(true),
   position: integer('position').notNull(),
 });
 
@@ -87,6 +90,7 @@ export const spokenLanguages = pgTable('languages', {
   id: text('id').primaryKey(),
   name: localized('name').notNull(),
   level: localized('level').notNull(),
+  visible: boolean('visible').notNull().default(true),
   position: integer('position').notNull(),
 });
 

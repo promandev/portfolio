@@ -13,6 +13,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@hookform/resolvers": "catalog:",
     "@portfolio/auth": "workspace:*",
     "@portfolio/db": "workspace:*",
     "@portfolio/i18n": "workspace:*",
@@ -25,6 +26,7 @@
     "next-intl": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
+    "react-hook-form": "catalog:",
     "resend": "catalog:",
     "server-only": "catalog:",
     "tailwind-variants": "catalog:",

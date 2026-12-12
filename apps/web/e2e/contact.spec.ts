@@ -123,6 +123,7 @@ test.describe('the message form', () => {
       expect(rows[0]?.email).toBe('ada@portfolio.test');
       expect(rows[0]?.locale).toBe('es');
       expect(rows[0]?.ip_hash).toMatch(/^[0-9a-f]{64}$/);
+      await pool.query('delete from contact_messages where name = $1', [unique]);
     } finally {
       await pool.end();
     }

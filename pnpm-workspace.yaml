@@ -4,6 +4,7 @@ packages:
 
 catalog:
   '@axe-core/playwright': 4.14.1
+  '@hookform/resolvers': 7.0.14
   '@eslint/js': 10.0.1
   '@fontsource/barlow': 5.3.1
   '@fontsource/jetbrains-mono': 5.3.1
@@ -52,6 +53,7 @@ catalog:
   postprocessing: 6.39.6
   react: 19.3.1
   react-dom: 19.3.1
+  react-hook-form: 7.93.0
   resend: 6.43.2
   server-only: 0.0.1
   storybook: 11.0.3
@@ -77,3 +79,4 @@ minimumReleaseAgeExclude:
   - '@vercel/functions@4.0.0'
   - '@vercel/oidc@6.0.0'
   - resend@6.43.2
+  - '@hookform/resolvers@7.0.14'

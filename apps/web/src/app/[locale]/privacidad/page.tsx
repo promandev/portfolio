@@ -43,7 +43,7 @@ export default async function PrivacyPage() {
     <>
       <Backdrop />
       <HudFrame as="article" aria-labelledby="privacy-title" className={styles.plate()}>
-        <Legend as="h2" id="privacy-title">
+        <Legend as="h1" id="privacy-title">
           {t('title')}
         </Legend>
         <div className={styles.topics()}>
