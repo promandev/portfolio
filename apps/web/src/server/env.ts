@@ -15,4 +15,11 @@ export const hashingEnv = () => read({ IP_HASH_SECRET: z.string().min(16) });
 
 export const contactEnv = () => read({ CONTACT_EMAIL: z.email(), CONTACT_PHONE: text });
 
+export const authEnv = () =>
+  read({
+    BETTER_AUTH_SECRET: z.string().min(32),
+    BETTER_AUTH_URL: z.url(),
+    ADMIN_EMAIL: z.email(),
+  });
+
 export const mailEnv = () => read({ RESEND_API_KEY: z.string().optional() });

@@ -137,5 +137,26 @@
   "NotFound": {
     "title": "Página no encontrada",
     "backHome": "Volver al inicio"
+  },
+  "Bridge": {
+    "title": "Acceso al puente",
+    "email": "Email",
+    "password": "Contraseña",
+    "codeHelp": "Escribe el código de tu app de autenticación o uno de los códigos de respaldo.",
+    "code": "Código",
+    "continue": "Continuar",
+    "enter": "Entrar",
+    "checking": "Comprobando",
+    "lockedTitle": "Bloqueo de seguridad activado",
+    "lockedText": "Demasiados intentos. Vuelve a probar en {minutes, plural, one {# minuto} other {# minutos}}.",
+    "errors": {
+      "invalid": "Los datos no son correctos.",
+      "expired": "El paso anterior ha caducado. Empieza de nuevo.",
+      "failed": "No se ha podido comprobar. Prueba otra vez."
+    },
+    "panelTitle": "Puente de mando",
+    "signedInAs": "Sesión de {email}",
+    "panelEmpty": "Aquí se editará el contenido del sitio. Todavía no hay nada que cambiar.",
+    "signOut": "Cerrar sesión"
   }
 }

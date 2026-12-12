@@ -1,3 +1,4 @@
+export * as authSchema from './authSchema';
 export { createDatabase, type Database } from './client';
 export { loadSiteContent, type Sector, type SiteContent } from './queries/content';
 export { insertContactMessage, type NewContactMessage } from './queries/messages';

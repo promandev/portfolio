@@ -137,5 +137,26 @@
   "NotFound": {
     "title": "Page not found",
     "backHome": "Back to home"
+  },
+  "Bridge": {
+    "title": "Bridge access",
+    "email": "Email",
+    "password": "Password",
+    "codeHelp": "Type the code from your authenticator app, or one of the backup codes.",
+    "code": "Code",
+    "continue": "Continue",
+    "enter": "Enter",
+    "checking": "Checking",
+    "lockedTitle": "Security lockout activated",
+    "lockedText": "Too many attempts. Try again in {minutes, plural, one {# minute} other {# minutes}}.",
+    "errors": {
+      "invalid": "Those details are not right.",
+      "expired": "The previous step has expired. Start again.",
+      "failed": "It could not be checked. Try again."
+    },
+    "panelTitle": "Command bridge",
+    "signedInAs": "Signed in as {email}",
+    "panelEmpty": "The site content will be edited here. There is nothing to change yet.",
+    "signOut": "Sign out"
   }
 }

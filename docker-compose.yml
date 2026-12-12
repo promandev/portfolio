@@ -55,6 +55,9 @@ services:
       IP_HASH_SECRET: local-only-secret-for-hashing-addresses
       CONTACT_EMAIL: ${CONTACT_EMAIL:-}
       CONTACT_PHONE: ${CONTACT_PHONE:-}
+      BETTER_AUTH_SECRET: local-only-secret-for-signing-admin-sessions
+      BETTER_AUTH_URL: http://localhost:3200
+      ADMIN_EMAIL: admin@portfolio.test
     ports:
       - '127.0.0.1:3200:3000'
     depends_on:

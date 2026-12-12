@@ -13,12 +13,14 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@portfolio/auth": "workspace:*",
     "@portfolio/db": "workspace:*",
     "@portfolio/i18n": "workspace:*",
     "@portfolio/shared-ui": "workspace:*",
     "@upstash/ratelimit": "catalog:",
     "@upstash/redis": "catalog:",
     "@vercel/functions": "catalog:",
+    "better-auth": "catalog:",
     "next": "catalog:",
     "next-intl": "catalog:",
     "react": "catalog:",
@@ -37,6 +39,7 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "eslint": "catalog:",
+    "otplib": "catalog:",
     "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

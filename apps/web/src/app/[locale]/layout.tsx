@@ -5,6 +5,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
+import { SecretAccess } from '@/components/SecretAccess';
 import { sentences } from '@/content/format';
 import { routing } from '@/i18n/routing';
 import { navigationOrder } from '@/sections';
@@ -71,6 +72,7 @@ export default async function LocaleLayout({ children, panel }: LayoutProps<'/[l
             <Footer />
           </div>
           {panel}
+          <SecretAccess />
         </NextIntlClientProvider>
       </body>
     </html>

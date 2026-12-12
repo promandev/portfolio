@@ -1,3 +1,5 @@
+import { createTestAdmin } from './createTestAdmin';
+
 // The rate limits live in Redis and last an hour or a day: start every run from zero.
 // It only touches a Redis on this machine, never a real Upstash database.
 export default async function globalSetup() {
@@ -16,4 +18,6 @@ export default async function globalSetup() {
     body: JSON.stringify(['FLUSHALL']),
   });
   if (!response.ok) throw new Error('The local Redis could not be cleared');
+
+  await createTestAdmin();
 }
