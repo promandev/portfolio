@@ -5,7 +5,7 @@ export const segmentedLinksStyles = tv({
     list: 'flex gap-0 p-0.5 inset-ring inset-ring-line-strong',
     link: [
       'flex min-h-8 min-w-10 items-center justify-center px-2.5 font-mono text-sm font-semibold',
-      'text-ink-meta hover:text-ink aria-[current=true]:bg-ink aria-[current=true]:text-void',
+      'text-ink-meta hover:text-ink aria-[current=true]:bg-amber aria-[current=true]:text-void',
     ],
   },
 });

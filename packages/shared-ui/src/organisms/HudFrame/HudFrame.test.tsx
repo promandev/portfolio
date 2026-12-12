@@ -12,8 +12,8 @@ describe('HudFrame', () => {
 
     const plate = screen.getByRole('region', { name: 'Proyectos' });
     expect(screen.getByText('SEC-01')).toHaveAttribute('aria-hidden', 'true');
-    for (const screw of plate.querySelectorAll('svg')) {
-      expect(screw).toHaveAttribute('aria-hidden', 'true');
+    for (const corner of plate.querySelectorAll('svg')) {
+      expect(corner).toHaveAttribute('aria-hidden', 'true');
     }
   });
 

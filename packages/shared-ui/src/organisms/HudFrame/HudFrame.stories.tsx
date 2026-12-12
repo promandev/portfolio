@@ -17,7 +17,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Bevelled plate in solid steel, or in glass to let the backdrop show through. The corner screws and the code are decoration and stay hidden from screen readers.',
+          'Bevelled cockpit plate with an amber hairline and bright corner marks, near black and solid, or in glass to let the backdrop show through. The corner marks and the code are decoration and stay hidden from screen readers.',
       },
     },
   },
