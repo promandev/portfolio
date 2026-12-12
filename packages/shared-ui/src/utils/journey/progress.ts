@@ -7,10 +7,21 @@ const increasing = (anchors: readonly number[]) =>
     [],
   );
 
-export const progressAt = (scroll: number, anchors: readonly number[]) => {
+// Each stretch can weigh more than another: a stretch of weight 3 covers three times as much of
+// the run as one of weight 1 over the same scroll. Without weights every stretch weighs the same.
+export const progressAt = (
+  scroll: number,
+  anchors: readonly number[],
+  weights: readonly number[] = [],
+) => {
   const points = increasing(anchors);
   const last = points.length - 1;
   if (last < 1) return 0;
+
+  const weightOf = (stretch: number) => Math.max(0, weights[stretch] ?? 1);
+  let total = 0;
+  for (let stretch = 0; stretch < last; stretch += 1) total += weightOf(stretch);
+  if (total === 0) return 0;
 
   const stretch = points.findLastIndex((point) => point <= scroll);
   if (stretch < 0) return 0;
@@ -19,10 +30,8 @@ export const progressAt = (scroll: number, anchors: readonly number[]) => {
   const start = points[stretch] ?? 0;
   const end = points[stretch + 1] ?? start;
   const inside = end > start ? (scroll - start) / (end - start) : 0;
+  let before = 0;
+  for (let earlier = 0; earlier < stretch; earlier += 1) before += weightOf(earlier);
 
-  return (stretch + inside) / last;
+  return (before + weightOf(stretch) * inside) / total;
 };
-
-// The stretch the progress is in, counted from 0.
-export const stretchAt = (progress: number, stretches: number) =>
-  Math.min(stretches - 1, Math.max(0, Math.round(progress * (stretches - 1))));

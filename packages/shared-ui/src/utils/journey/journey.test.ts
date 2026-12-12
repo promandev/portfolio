@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createJourney, horizonRange } from './journey';
-import { progressAt, stretchAt } from './progress';
+import { progressAt } from './progress';
 
 describe('createJourney', () => {
   it('keeps the progress between 0 and 1 and only tells listeners about real changes', () => {
@@ -46,6 +46,19 @@ describe('createJourney', () => {
     journey.setLocked(true);
     expect(journey.isLocked()).toBe(true);
   });
+
+  it('keeps the stage a whole number from 0 and only tells listeners when it changes', () => {
+    const journey = createJourney();
+    const listener = vi.fn();
+    journey.subscribe(listener);
+
+    journey.setStage(2);
+    journey.setStage(2);
+    expect(journey.getStage()).toBe(2);
+    journey.setStage(-1);
+    expect(journey.getStage()).toBe(0);
+    expect(listener).toHaveBeenCalledTimes(2);
+  });
 });
 
 describe('progressAt', () => {
@@ -76,10 +89,19 @@ describe('progressAt', () => {
   });
 });
 
-describe('stretchAt', () => {
-  it('names the nearest stretch', () => {
-    expect([0, 0.2, 0.4, 0.7, 1].map((progress) => stretchAt(progress, 4))).toEqual([
-      0, 1, 1, 2, 3,
-    ]);
+describe('progressAt with weights', () => {
+  const anchors = [0, 1000, 1500, 2500];
+
+  it('gives a heavier stretch more of the run over the same scroll', () => {
+    const weights = [1, 3, 1];
+    expect(progressAt(1000, anchors, weights)).toBeCloseTo(1 / 5);
+    expect(progressAt(1250, anchors, weights)).toBeCloseTo(2.5 / 5);
+    expect(progressAt(1500, anchors, weights)).toBeCloseTo(4 / 5);
+    expect(progressAt(2500, anchors, weights)).toBe(1);
+  });
+
+  it('treats a missing weight as 1 and is 0 when nothing weighs anything', () => {
+    expect(progressAt(1000, anchors, [1])).toBeCloseTo(1 / 3);
+    expect(progressAt(1000, anchors, [0, 0, 0])).toBe(0);
   });
 });

@@ -37,4 +37,5 @@ export { ServiceEntry, type ServiceEntryProps } from './organisms/ServiceEntry';
 export { SubsystemPlate, type SubsystemPlateProps } from './organisms/SubsystemPlate';
 export { TargetingHud, type TargetingHudProps } from './organisms/TargetingHud';
 export { TrenchBackdrop, type TrenchBackdropProps } from './organisms/TrenchBackdrop';
-export { createJourney, horizonRange, progressAt, stretchAt, type Journey } from './utils/journey';
+export { TrenchInterlude, type TrenchInterludeProps } from './organisms/TrenchInterlude';
+export { createJourney, horizonRange, progressAt, type Journey } from './utils/journey';

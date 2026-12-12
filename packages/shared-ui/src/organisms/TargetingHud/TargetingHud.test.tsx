@@ -23,8 +23,14 @@ describe('TargetingHud', () => {
 
     act(() => {
       journey.setProgress(0.5);
+      journey.setStage(2);
     });
     expect(container).toHaveTextContent('Tramo 03/04 · Arsenal · Avance 050');
+
+    act(() => {
+      journey.setStage(9);
+    });
+    expect(container).toHaveTextContent('Tramo 04/04 · Contacto');
   });
 
   it('marks the target as locked once the journey says so', () => {

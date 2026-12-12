@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { stretchAt } from '../../utils/journey';
 import { targetingHudStyles } from './TargetingHud.styles';
 import type { TargetingHudProps } from './TargetingHud.types';
 
@@ -25,7 +24,7 @@ export const TargetingHud = ({
   useEffect(() => {
     const show = () => {
       const progress = journey.getProgress();
-      const stage = stretchAt(progress, stages.length);
+      const stage = Math.min(stages.length - 1, journey.getStage());
       if (stageText.current) {
         stageText.current.textContent = `${stageLabel} ${pad(stage + 1, 2)}/${pad(stages.length, 2)} · ${stages[stage] ?? ''}`;
       }

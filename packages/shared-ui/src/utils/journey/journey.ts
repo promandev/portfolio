@@ -6,6 +6,9 @@ export type Journey = {
   // Where the end of the trench sits on screen, as a fraction of the height from the top.
   getHorizon: () => number;
   setHorizon: (value: number) => void;
+  // The section the visitor is reading, counted from 0 in the order of the page.
+  getStage: () => number;
+  setStage: (value: number) => void;
   fire: () => void;
   getShots: () => number;
   subscribe: (listener: () => void) => () => void;
@@ -22,6 +25,7 @@ export const createJourney = (): Journey => {
   let locked = false;
   let horizon: number = horizonRange.resting;
   let shots = 0;
+  let stage = 0;
   const listeners = new Set<() => void>();
   const notify = () => {
     for (const listener of listeners) listener();
@@ -46,6 +50,13 @@ export const createJourney = (): Journey => {
       const next = Math.min(horizonRange.max, Math.max(horizonRange.min, value));
       if (next === horizon) return;
       horizon = next;
+      notify();
+    },
+    getStage: () => stage,
+    setStage: (value) => {
+      const next = Math.max(0, Math.round(value));
+      if (next === stage) return;
+      stage = next;
       notify();
     },
     fire: () => {

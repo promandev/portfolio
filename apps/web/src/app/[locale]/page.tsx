@@ -1,3 +1,4 @@
+import { TrenchInterlude } from '@portfolio/shared-ui';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Arsenal } from '@/components/Arsenal';
 import { Contact } from '@/components/Contact';
@@ -14,16 +15,18 @@ export default async function HomePage() {
   const navigation = await getTranslations('Navigation');
   const trench = await getTranslations('Trench');
   const styles = homeStyles();
+  const stages = [
+    navigation('projects'),
+    navigation('serviceRecord'),
+    navigation('arsenal'),
+    navigation('contact'),
+  ];
+  const flight = { stages: stages.length, stageLabel: trench('stage') };
 
   return (
     <div className={styles.page()}>
       <TrenchLayer
-        stages={[
-          navigation('projects'),
-          navigation('serviceRecord'),
-          navigation('arsenal'),
-          navigation('contact'),
-        ]}
+        stages={stages}
         stageLabel={trench('stage')}
         advanceLabel={trench('advance')}
         lockedLabel={trench('locked')}
@@ -34,8 +37,11 @@ export default async function HomePage() {
         <ProjectBank />
       </div>
       <StatusStrip />
+      <TrenchInterlude {...flight} stage={2} name={stages[1]} />
       <ServiceRecord />
+      <TrenchInterlude {...flight} stage={3} name={stages[2]} />
       <Arsenal />
+      <TrenchInterlude {...flight} stage={4} />
       <Contact />
     </div>
   );

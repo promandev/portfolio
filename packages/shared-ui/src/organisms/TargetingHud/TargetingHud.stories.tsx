@@ -12,7 +12,8 @@ const Driven = ({ progress, ...args }: StoryArgs) => {
 
   useEffect(() => {
     journey.setProgress(progress);
-    journey.setLocked(progress > 0.92);
+    journey.setStage(Math.min(3, Math.floor(progress * 4)));
+    journey.setLocked(progress > 0.95);
   }, [journey, progress]);
 
   return (

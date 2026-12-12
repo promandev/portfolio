@@ -39,6 +39,15 @@ test.describe('without the scene', () => {
     await expect(page.locator('svg[focusable="false"]').first()).toBeAttached();
     for (const script of await scripts()) expect(script).not.toContain('WebGLRenderer');
   });
+
+  test('leaves out the open flights between sections, which have nothing to show here', async ({
+    page,
+  }) => {
+    await page.goto('/es');
+    const flights = page.locator('[data-trench-interlude]');
+    await expect(flights).toHaveCount(3);
+    for (const flight of await flights.all()) await expect(flight).toBeHidden();
+  });
 });
 
 test.describe('with the scene', () => {
@@ -89,6 +98,18 @@ test.describe('with the scene', () => {
     await expect(sight).toHaveCSS('pointer-events', 'none');
     expect(await sight.evaluate((node) => Number(getComputedStyle(node).zIndex))).toBeLessThan(0);
     expect(await sight.locator('a, button, input, [tabindex]').count()).toBe(0);
+  });
+
+  test('opens a flight before each section, hidden from screen readers and empty of controls', async ({
+    page,
+  }) => {
+    const flights = page.locator('[data-trench-interlude]');
+    await expect(flights).toHaveCount(3);
+    for (const flight of await flights.all()) {
+      await expect(flight).toHaveAttribute('aria-hidden', 'true');
+      expect(await flight.locator('a, button, input, [tabindex]').count()).toBe(0);
+    }
+    await expect(flights.first()).toContainText('Trayectoria');
   });
 
   test('never covers the control with the focus', async ({ page }) => {
