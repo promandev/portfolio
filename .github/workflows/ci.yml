@@ -10,12 +10,15 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # A newer push replaces the run of a pull request, never a deployment halfway through.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   NEXT_TELEMETRY_DISABLED: '1'
   TURBO_TELEMETRY_DISABLED: '1'
   STORYBOOK_DISABLE_TELEMETRY: '1'
+  # The pages announce this address, and it is where the tests and Lighthouse serve them.
+  NEXT_PUBLIC_SITE_URL: http://localhost:3100
   # Throwaway settings of the services started below.
   TEST_DATABASE_URL: postgres://portfolio:portfolio@127.0.0.1:5432/portfolio
 
@@ -52,6 +55,15 @@ jobs:
       - run: pnpm build
       - name: Check that the build holds no contact details
         run: node scripts/check-contact-leak.mjs
+      - name: Check the performance and accessibility budgets
+        run: pnpm check:lighthouse
+      - name: Keep the Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse
+          path: .lighthouseci/report
+          include-hidden-files: true
       - run: pnpm test:e2e
       - run: pnpm build-storybook
       - run: pnpm audit --audit-level high
@@ -78,3 +90,10 @@ jobs:
           tar -xzf gitleaks.tar.gz gitleaks
       - name: Scan the full history
         run: ./gitleaks git . --redact --verbose
+
+  production:
+    name: Production
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [verify, secrets]
+    uses: ./.github/workflows/production.yml
+    secrets: inherit

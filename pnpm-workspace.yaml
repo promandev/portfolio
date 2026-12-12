@@ -68,6 +68,10 @@ catalog:
   vitest: 5.1.2
   zod: 4.6.7
 
+# drizzle-kit still loads an esbuild with a known flaw in its development server.
+overrides:
+  '@esbuild-kit/core-utils>esbuild': 0.25.12
+
 allowBuilds:
   '@parcel/watcher': false
   '@swc/core': false
