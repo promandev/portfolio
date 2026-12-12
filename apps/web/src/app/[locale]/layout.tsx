@@ -3,6 +3,8 @@ import type { Metadata, Viewport } from 'next';
 import { Barlow, JetBrains_Mono, Rajdhani } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { Suspense } from 'react';
+import { Assistant } from '@/components/Assistant';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { SecretAccess } from '@/components/SecretAccess';
@@ -73,6 +75,9 @@ export default async function LocaleLayout({ children, panel }: LayoutProps<'/[l
           </div>
           {panel}
           <SecretAccess />
+          <Suspense>
+            <Assistant />
+          </Suspense>
         </NextIntlClientProvider>
       </body>
     </html>

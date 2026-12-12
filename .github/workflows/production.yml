@@ -1,0 +1,89 @@
+name: Deploy production
+
+# Runs only from CI, after every check of a push to main has passed. Migrations go first, and
+# nothing is published if they or the leak check fail. It does nothing until the secrets exist,
+# so the repository works without any account.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
+  TURBO_TELEMETRY_DISABLED: '1'
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+jobs:
+  deploy:
+    name: Migrate and deploy
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    steps:
+      - name: Look for the deployment secrets
+        id: secrets
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
+        run: |
+          if [ -n "$VERCEL_TOKEN" ] && [ -n "$DATABASE_URL" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No deployment secrets: nothing to publish."
+          fi
+
+      - if: steps.secrets.outputs.ready == 'true'
+        uses: actions/checkout@v7
+      - if: steps.secrets.outputs.ready == 'true'
+        uses: pnpm/action-setup@v6
+        with:
+          cache: true
+      - if: steps.secrets.outputs.ready == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26.15.0
+      - if: steps.secrets.outputs.ready == 'true'
+        run: pnpm install --frozen-lockfile
+
+      # The seed only fills an empty database: what was edited in the panel stays.
+      - name: Migrate the production database
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
+          DATABASE_URL_UNPOOLED: ${{ secrets.PRODUCTION_DATABASE_URL_UNPOOLED }}
+        run: |
+          pnpm db:migrate
+          pnpm db:seed
+
+      - name: Build for Vercel
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
+        run: |
+          pnpm dlx vercel@69.0.0 pull --yes --environment=production --token="$VERCEL_TOKEN"
+          pnpm dlx vercel@69.0.0 build --prod --token="$VERCEL_TOKEN"
+
+      - name: Check that the build holds no contact details
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+          CONTACT_PHONE: ${{ secrets.CONTACT_PHONE }}
+        run: node scripts/check-contact-leak.mjs apps/web/.next .vercel/output
+
+      - name: Publish
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: pnpm dlx vercel@69.0.0 deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+
+      - name: Check that the published site answers
+        if: steps.secrets.outputs.ready == 'true' && vars.SITE_URL != ''
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: pnpm check:smoke "$SITE_URL"

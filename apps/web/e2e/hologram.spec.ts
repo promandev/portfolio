@@ -1,6 +1,12 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { collectScripts, countDrawCalls, drawCallsDuring, skipBoot, startScene } from './support';
+import {
+  auditor,
+  collectScripts,
+  countDrawCalls,
+  drawCallsDuring,
+  skipBoot,
+  startScene,
+} from './support';
 
 test.beforeEach(async ({ page }) => {
   await skipBoot(page);
@@ -19,7 +25,7 @@ test.describe('on a phone', () => {
     await expect(page.locator('canvas')).toHaveCount(0);
     for (const script of await scripts()) expect(script).not.toContain('WebGLRenderer');
 
-    const results = await new AxeBuilder({ page }).analyze();
+    const results = await auditor(page).analyze();
     expect(results.violations).toEqual([]);
   });
 });
@@ -70,7 +76,7 @@ test.describe('with the globe', () => {
   });
 
   test('has no accessibility violations with the scene behind the plates', async ({ page }) => {
-    const results = await new AxeBuilder({ page }).analyze();
+    const results = await auditor(page).analyze();
     expect(results.violations).toEqual([]);
   });
 });

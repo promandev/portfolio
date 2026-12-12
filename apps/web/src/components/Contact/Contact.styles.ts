@@ -2,7 +2,7 @@ import { tv } from 'tailwind-variants';
 
 export const contactStyles = tv({
   slots: {
-    plate: 'scroll-mt-4 [contain-intrinsic-size:auto_700px] [content-visibility:auto]',
+    plate: 'scroll-mt-4',
     columns: 'mt-6 grid gap-8 pb-4 laptop:grid-cols-2',
     noScript: 'mt-5 hidden text-amber-ink noscript:block',
     links: 'mt-6 flex flex-wrap gap-x-6 gap-y-2',
