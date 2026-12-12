@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef, ElementType } from 'react';
-import type { SectorCardVariants } from './SectorCardStyles';
+import type { SectorCardVariants } from './SectorCard.styles';
 
 export type SectorCardProps = ComponentPropsWithoutRef<'a'> &
   SectorCardVariants & {

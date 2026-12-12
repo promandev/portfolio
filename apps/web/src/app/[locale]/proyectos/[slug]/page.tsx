@@ -6,7 +6,7 @@ import { ProjectView } from '@/components/ProjectView';
 import { withoutEmphasis } from '@/content/emphasis';
 import { routing } from '@/i18n/routing';
 import { getSiteContent } from '@/server/content';
-import { projectPageStyles } from './pageStyles';
+import { projectPageStyles } from './page.styles';
 
 export async function generateStaticParams() {
   const { projects } = await getSiteContent();

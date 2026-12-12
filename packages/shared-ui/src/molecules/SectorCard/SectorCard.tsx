@@ -1,6 +1,6 @@
 import { StatusLamp } from '../../atoms/StatusLamp';
-import { sectorCardStyles } from './SectorCardStyles';
-import type { SectorCardProps } from './SectorCardTypes';
+import { sectorCardStyles } from './SectorCard.styles';
+import type { SectorCardProps } from './SectorCard.types';
 
 export const SectorCard = ({
   as: Anchor = 'a',

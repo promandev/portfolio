@@ -1,6 +1,6 @@
 import { MicroLabel } from '../../atoms/MicroLabel';
-import { hudFrameStyles } from './HudFrameStyles';
-import type { HudFrameProps } from './HudFrameTypes';
+import { hudFrameStyles } from './HudFrame.styles';
+import type { HudFrameProps } from './HudFrame.types';
 import { Screw } from './Screw';
 
 export const HudFrame = ({

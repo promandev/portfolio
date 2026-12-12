@@ -1,2 +1,2 @@
 export { Talkback } from './Talkback';
-export type { TalkbackProps } from './TalkbackTypes';
+export type { TalkbackProps } from './Talkback.types';

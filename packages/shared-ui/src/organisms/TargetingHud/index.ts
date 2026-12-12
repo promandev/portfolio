@@ -1,2 +1,2 @@
 export { TargetingHud } from './TargetingHud';
-export type { TargetingHudProps } from './TargetingHudTypes';
+export type { TargetingHudProps } from './TargetingHud.types';

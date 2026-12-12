@@ -1,4 +1,4 @@
-import { trenchBackdropStyles } from './TrenchBackdropStyles';
+import { trenchBackdropStyles } from './TrenchBackdrop.styles';
 import { skySize, trenchSky } from './utils/sky';
 
 const bands = trenchSky();

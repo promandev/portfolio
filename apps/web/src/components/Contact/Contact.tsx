@@ -4,7 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { sectionIds } from '@/sections';
 import { getSiteContent } from '@/server/content';
 import { ContactForm } from './ContactForm';
-import { contactStyles } from './ContactStyles';
+import { contactStyles } from './Contact.styles';
 import { RevealContact } from './RevealContact';
 
 export const Contact = async () => {

@@ -7,8 +7,8 @@ import {
   useRenderActivity,
   useRenderQuality,
 } from '../../utils/liveScene';
-import { hologramBackdropStyles } from './HologramBackdropStyles';
-import type { HologramBackdropProps } from './HologramBackdropTypes';
+import { hologramBackdropStyles } from './HologramBackdrop.styles';
+import type { HologramBackdropProps } from './HologramBackdrop.types';
 import { StaticSky } from './StaticSky';
 
 export const HologramBackdrop = ({ renderLive }: HologramBackdropProps) => {

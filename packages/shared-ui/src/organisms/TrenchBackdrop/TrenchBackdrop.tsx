@@ -7,8 +7,8 @@ import {
   useRenderActivity,
   useRenderQuality,
 } from '../../utils/liveScene';
-import { trenchBackdropStyles } from './TrenchBackdropStyles';
-import type { TrenchBackdropProps } from './TrenchBackdropTypes';
+import { trenchBackdropStyles } from './TrenchBackdrop.styles';
+import type { TrenchBackdropProps } from './TrenchBackdrop.types';
 import { TrenchSky } from './TrenchSky';
 
 // Its closest positioned ancestor has to be as tall as the page: the stage is what tells the

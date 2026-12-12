@@ -1,2 +1,2 @@
 export { Legend } from './Legend';
-export type { LegendProps } from './LegendTypes';
+export type { LegendProps } from './Legend.types';

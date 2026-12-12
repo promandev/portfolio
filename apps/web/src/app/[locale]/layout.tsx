@@ -11,7 +11,7 @@ import { navigationOrder } from '@/sections';
 import { getSiteContent } from '@/server/content';
 import { siteUrl } from '@/site';
 import '../globals.css';
-import { layoutStyles } from './layoutStyles';
+import { layoutStyles } from './layout.styles';
 
 const rajdhani = Rajdhani({
   subsets: ['latin'],

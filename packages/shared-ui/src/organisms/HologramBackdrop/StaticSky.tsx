@@ -1,4 +1,4 @@
-import { hologramBackdropStyles } from './HologramBackdropStyles';
+import { hologramBackdropStyles } from './HologramBackdrop.styles';
 import { skySize, starField } from './utils/sky';
 
 const stars = starField(150, 11);

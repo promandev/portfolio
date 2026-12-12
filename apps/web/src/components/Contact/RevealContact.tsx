@@ -3,7 +3,7 @@
 import { Button } from '@portfolio/shared-ui';
 import { useTranslations } from 'next-intl';
 import { journey } from '@/components/Trench/journey';
-import { contactStyles } from './ContactStyles';
+import { contactStyles } from './Contact.styles';
 import { useContactReveal } from './hooks/useContactReveal';
 
 // The details only exist here after the visitor asks and the server agrees.

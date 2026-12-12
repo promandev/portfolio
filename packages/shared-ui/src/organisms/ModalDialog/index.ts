@@ -1,2 +1,2 @@
 export { ModalDialog } from './ModalDialog';
-export type { ModalDialogProps } from './ModalDialogTypes';
+export type { ModalDialogProps } from './ModalDialog.types';

@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 import { stretchAt } from '../../utils/journey';
-import { targetingHudStyles } from './TargetingHudStyles';
-import type { TargetingHudProps } from './TargetingHudTypes';
+import { targetingHudStyles } from './TargetingHud.styles';
+import type { TargetingHudProps } from './TargetingHud.types';
 
 const pad = (value: number, size: number) => String(value).padStart(size, '0');
 

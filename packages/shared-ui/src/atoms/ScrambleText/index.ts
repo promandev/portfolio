@@ -1,2 +1,2 @@
 export { ScrambleText } from './ScrambleText';
-export type { ScrambleTextProps } from './ScrambleTextTypes';
+export type { ScrambleTextProps } from './ScrambleText.types';

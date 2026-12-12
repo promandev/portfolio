@@ -1,2 +1,2 @@
 export { SiteHeader } from './SiteHeader';
-export type { SiteHeaderProps } from './SiteHeaderTypes';
+export type { SiteHeaderProps } from './SiteHeader.types';

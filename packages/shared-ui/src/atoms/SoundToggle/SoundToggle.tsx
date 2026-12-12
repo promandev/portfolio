@@ -1,8 +1,8 @@
 'use client';
 
 import { useTacticalSound } from './hooks/useTacticalSound';
-import { soundToggleStyles } from './SoundToggleStyles';
-import type { SoundToggleProps } from './SoundToggleTypes';
+import { soundToggleStyles } from './SoundToggle.styles';
+import type { SoundToggleProps } from './SoundToggle.types';
 import { SpeakerIcon } from './SpeakerIcon';
 
 export const SoundToggle = ({ label, className }: SoundToggleProps) => {

@@ -1,3 +1,3 @@
 export { Text } from './Text';
-export { textStyles } from './TextStyles';
-export type { TextProps } from './TextTypes';
+export { textStyles } from './Text.styles';
+export type { TextProps } from './Text.types';

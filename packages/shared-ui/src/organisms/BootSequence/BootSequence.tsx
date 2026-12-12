@@ -3,8 +3,8 @@
 import type { AnimationEvent } from 'react';
 import { Button } from '../../atoms/Button';
 import { HudFrame } from '../HudFrame';
-import { bootSequenceStyles } from './BootSequenceStyles';
-import type { BootSequenceProps } from './BootSequenceTypes';
+import { bootSequenceStyles } from './BootSequence.styles';
+import type { BootSequenceProps } from './BootSequence.types';
 import { useBootDismissal } from './hooks/useBootDismissal';
 import { InlineScript } from './InlineScript';
 import { BOOT_ELEMENT_ID, bootSkipScript } from './utils/bootSession';

@@ -1,4 +1,4 @@
-import type { ServiceEntryVariants } from './ServiceEntryStyles';
+import type { ServiceEntryVariants } from './ServiceEntry.styles';
 
 export type ServiceEntryProps = ServiceEntryVariants & {
   company: string;

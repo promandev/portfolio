@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useState } from 'react';
 import { createJourney } from '../../utils/journey';
 import { TrenchScene } from './TrenchScene';
-import type { TrenchSceneProps } from './TrenchSceneTypes';
+import type { TrenchSceneProps } from './TrenchScene.types';
 
 type StoryArgs = Omit<TrenchSceneProps, 'journey'> & { progress: number };
 

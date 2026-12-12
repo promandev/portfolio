@@ -1,8 +1,8 @@
 'use client';
 
 import { useModalDialog } from './hooks/useModalDialog';
-import { modalDialogStyles } from './ModalDialogStyles';
-import type { ModalDialogProps } from './ModalDialogTypes';
+import { modalDialogStyles } from './ModalDialog.styles';
+import type { ModalDialogProps } from './ModalDialog.types';
 
 // A native modal dialog: the browser keeps the focus inside and gives it back on close.
 export const ModalDialog = ({ onDismiss, className, children, ...props }: ModalDialogProps) => {

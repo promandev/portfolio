@@ -1,2 +1,2 @@
 export { HologramCanvas } from './HologramCanvas';
-export type { HologramCanvasProps } from './HologramCanvasTypes';
+export type { HologramCanvasProps } from './HologramCanvas.types';

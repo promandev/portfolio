@@ -1,6 +1,6 @@
 import { VisuallyHidden } from '../../atoms/VisuallyHidden';
-import { siteHeaderStyles } from './SiteHeaderStyles';
-import type { SiteHeaderProps } from './SiteHeaderTypes';
+import { siteHeaderStyles } from './SiteHeader.styles';
+import type { SiteHeaderProps } from './SiteHeader.types';
 
 export const SiteHeader = ({
   homeHref,

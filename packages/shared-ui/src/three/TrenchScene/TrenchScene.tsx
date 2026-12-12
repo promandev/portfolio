@@ -10,8 +10,8 @@ import { CameraRig } from './CameraRig';
 import { Shot } from './Shot';
 import { Target } from './Target';
 import { Trench } from './Trench';
-import type { TrenchSceneProps } from './TrenchSceneTypes';
-import { trenchSceneStyles } from './TrenchSceneStyles';
+import type { TrenchSceneProps } from './TrenchScene.types';
+import { trenchSceneStyles } from './TrenchScene.styles';
 
 export const TrenchScene = ({ quality, paused, journey }: TrenchSceneProps) => {
   const [palette] = useState(readPalette);

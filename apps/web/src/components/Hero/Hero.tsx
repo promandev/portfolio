@@ -4,7 +4,7 @@ import { sentences } from '@/content/format';
 import { Link } from '@/i18n/navigation';
 import { sectionIds } from '@/sections';
 import { getSiteContent } from '@/server/content';
-import { heroStyles } from './HeroStyles';
+import { heroStyles } from './Hero.styles';
 
 export const Hero = async () => {
   const locale = await getLocale();

@@ -7,7 +7,7 @@ import { ProjectBank } from '@/components/ProjectBank';
 import { ServiceRecord } from '@/components/ServiceRecord';
 import { StatusStrip } from '@/components/StatusStrip';
 import { TrenchLayer } from '@/components/Trench';
-import { homeStyles } from './pageStyles';
+import { homeStyles } from './page.styles';
 
 export default async function HomePage() {
   const locale = await getLocale();

@@ -6,7 +6,7 @@ import { Effects } from '../shared/Effects';
 import { FrameGuard } from '../shared/FrameGuard';
 import { readPalette } from '../shared/palette';
 import { isSoftwareRenderer } from '../shared/renderer';
-import type { HologramCanvasProps } from './HologramCanvasTypes';
+import type { HologramCanvasProps } from './HologramCanvas.types';
 import { Parallax } from './Parallax';
 import { Planet } from './Planet';
 import { Starfield } from './Starfield';

@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef } from 'react';
-import type { TextVariants } from './TextStyles';
+import type { TextVariants } from './Text.styles';
 
 export type TextProps = ComponentPropsWithoutRef<'p'> &
   TextVariants & {

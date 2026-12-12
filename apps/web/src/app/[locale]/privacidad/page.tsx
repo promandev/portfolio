@@ -5,7 +5,7 @@ import { Backdrop } from '@/components/Backdrop';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { getSiteContent } from '@/server/content';
-import { privacyStyles } from './pageStyles';
+import { privacyStyles } from './page.styles';
 
 const topics = [
   'controller',

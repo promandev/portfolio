@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { sections } from '../../stories/navigation';
 import { createJourney } from '../../utils/journey';
 import { TargetingHud } from './TargetingHud';
-import type { TargetingHudProps } from './TargetingHudTypes';
+import type { TargetingHudProps } from './TargetingHud.types';
 
 type StoryArgs = Omit<TargetingHudProps, 'journey'> & { progress: number };
 

@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef } from 'react';
-import type { HudFrameVariants } from './HudFrameStyles';
+import type { HudFrameVariants } from './HudFrame.styles';
 
 export type HudFrameProps = ComponentPropsWithoutRef<'section'> &
   HudFrameVariants & {
