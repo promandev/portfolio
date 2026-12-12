@@ -6,11 +6,16 @@ import { redirect } from '@/i18n/navigation';
 import { authEnv } from '../env';
 import { getAuth } from './auth';
 
-// The real check: the proxy only looks for a cookie. Every page and action of the panel calls it.
-export const requireAdmin = async () => {
+// The real check: the proxy only looks for a cookie. Server actions use this one, since they
+// cannot tell which language to redirect to.
+export const currentAdmin = async () => {
   const requestHeaders = await headers();
   const session = await getAuth().api.getSession({ headers: requestHeaders });
-  if (session && isAdminSession(session, authEnv().ADMIN_EMAIL)) return session.user;
+  return session && isAdminSession(session, authEnv().ADMIN_EMAIL) ? session.user : null;
+};
 
-  return redirect({ href: '/bridge-access', locale: await getLocale() });
+// Every page of the panel calls it.
+export const requireAdmin = async () => {
+  const admin = await currentAdmin();
+  return admin ?? redirect({ href: '/bridge-access', locale: await getLocale() });
 };

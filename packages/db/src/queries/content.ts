@@ -12,7 +12,8 @@ import {
   spokenLanguages,
 } from '../schema';
 
-// Everything the public site shows, in the order it shows it. Hidden projects are left out.
+// Everything the public site shows, in the order it shows it. What is hidden is left out, and
+// hiding an employer hides its projects too.
 export const loadSiteContent = async (db: Database) => {
   const [person] = await db.select().from(profile).limit(1);
   if (!person) throw new Error('The database has no content: run the seed first.');
@@ -25,16 +26,35 @@ export const loadSiteContent = async (db: Database) => {
 
   const [employerRows, projectRows, bulletRows, groupRows, skillRows, studies, spoken] =
     await Promise.all([
-      db.select().from(employers).orderBy(asc(employers.position)),
+      db
+        .select()
+        .from(employers)
+        .where(eq(employers.visible, true))
+        .orderBy(asc(employers.position)),
       db.select().from(projects).where(eq(projects.visible, true)).orderBy(asc(projects.position)),
       db.select().from(projectBullets).orderBy(asc(projectBullets.position)),
-      db.select().from(skillGroups).orderBy(asc(skillGroups.position)),
+      db
+        .select()
+        .from(skillGroups)
+        .where(eq(skillGroups.visible, true))
+        .orderBy(asc(skillGroups.position)),
       db.select().from(skills).orderBy(asc(skills.position)),
-      db.select().from(education).orderBy(asc(education.position)),
-      db.select().from(spokenLanguages).orderBy(asc(spokenLanguages.position)),
+      db
+        .select()
+        .from(education)
+        .where(eq(education.visible, true))
+        .orderBy(asc(education.position)),
+      db
+        .select()
+        .from(spokenLanguages)
+        .where(eq(spokenLanguages.visible, true))
+        .orderBy(asc(spokenLanguages.position)),
     ]);
 
-  const sectors = projectRows.map((project) => ({
+  const shown = projectRows.filter(
+    ({ employerId }) => employerId === null || employerRows.some(({ id }) => id === employerId),
+  );
+  const sectors = shown.map((project) => ({
     ...project,
     employer: employerRows.find(({ id }) => id === project.employerId)?.company ?? null,
     bullets: bulletRows.filter(({ projectSlug }) => projectSlug === project.slug),
