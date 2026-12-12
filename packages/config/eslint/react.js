@@ -17,6 +17,13 @@ export const reactLibrary = (tsconfigRootDir) =>
         jsxA11y.flatConfigs.strict,
       ],
       settings: { react: { version: '19.3' } },
+      rules: {
+        // A log that scrolls has to take the focus, or the keyboard cannot read what is above.
+        'jsx-a11y/no-noninteractive-tabindex': [
+          'error',
+          { tags: [], roles: ['log', 'tabpanel'], allowExpressionValues: true },
+        ],
+      },
     },
     noLiteralText,
   );
