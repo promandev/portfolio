@@ -7,11 +7,18 @@ export const skipBoot = (page: Page) =>
     sessionStorage.setItem(key, '1');
   }, BOOT_STORAGE_KEY);
 
+// A body that arrives after the last reading is still being read when the test ends. That rejection
+// is nobody's to handle; whoever awaits the body still gets it.
+const readLater = (body: Promise<string>) => {
+  body.catch(() => undefined);
+  return body;
+};
+
 // Gathers every script the page downloads; call the returned function to read them.
 export const collectScripts = (page: Page) => {
   const scripts: Promise<string>[] = [];
   page.on('response', (response) => {
-    if (response.url().endsWith('.js')) scripts.push(response.text());
+    if (response.url().endsWith('.js')) scripts.push(readLater(response.text()));
   });
   return () => Promise.all(scripts);
 };
@@ -66,7 +73,7 @@ export const collectBodies = (page: Page) => {
   const bodies: Promise<string>[] = [];
   page.on('response', (response) => {
     const type = response.headers()['content-type'] ?? '';
-    if (/html|javascript|x-component|json/.test(type)) bodies.push(response.text());
+    if (/html|javascript|x-component|json/.test(type)) bodies.push(readLater(response.text()));
   });
   return () => Promise.all(bodies);
 };
