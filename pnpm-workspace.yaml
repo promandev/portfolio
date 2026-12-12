@@ -32,6 +32,7 @@ catalog:
   '@vitejs/plugin-react': 6.3.1
   '@vitest/browser': 5.1.2
   '@vitest/browser-playwright': 5.1.2
+  better-auth: 1.7.30
   drizzle-kit: 0.31.11
   drizzle-orm: 0.45.4
   eslint: 9.39.5
@@ -45,6 +46,7 @@ catalog:
   jsdom: 31.0.1
   next: 16.5.1
   next-intl: 4.17.2
+  otplib: 13.6.0
   pg: 8.23.1
   playwright: 1.65.2
   postprocessing: 6.39.6

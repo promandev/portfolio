@@ -17,6 +17,8 @@ export const limits = {
   revealPerDay: { name: 'reveal-day', limit: 300, windowSeconds: day },
   messagePerVisitor: { name: 'message-visitor', limit: 5, windowSeconds: hour },
   messagePerDay: { name: 'message-day', limit: 100, windowSeconds: day },
+  signInPerVisitor: { name: 'sign-in-visitor', limit: 5, windowSeconds: 15 * 60 },
+  codePerVisitor: { name: 'code-visitor', limit: 5, windowSeconds: 15 * 60 },
   notificationPerDay: { name: 'notification-day', limit: 20, windowSeconds: day },
 } satisfies Record<string, RateLimit>;
 
