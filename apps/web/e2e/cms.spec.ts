@@ -85,6 +85,8 @@ test('a new project appears on the site in both languages, with its text as text
 
   await page.goto('/es');
   await expect(bank(page)).toContainText(client.es);
+  // The assistant answers from a file that is refreshed along with the pages.
+  expect(await (await page.request.get('/api/assistant/es')).text()).toContain(client.es);
   await page.goto('/en');
   await expect(page.getByRole('region', { name: 'Project sectors' })).toContainText(client.en);
 
