@@ -20,7 +20,7 @@ export const trenchScopeStyles = tv({
     top: 'absolute inset-x-3.5 top-2.5 flex items-center justify-between gap-3 whitespace-nowrap',
     name: 'truncate text-right data-[locked=true]:text-cyan',
     view: 'absolute inset-x-0 top-[1.375rem] h-[6.5rem] w-full overflow-hidden',
-    here: 'fill-signal-red/25 stroke-signal-red',
+    here: 'stroke-signal-red stroke-[1.5]',
     edge: 'stroke-amber/80',
     frame: 'fill-none stroke-amber',
     endWall: 'fill-surface stroke-amber',

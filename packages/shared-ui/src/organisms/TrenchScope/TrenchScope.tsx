@@ -3,12 +3,23 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { trenchScopeStyles } from './TrenchScope.styles';
 import type { TrenchScopeProps } from './TrenchScope.types';
-import { corridor, pointsOf, rangeLeft, scope } from './utils/corridor';
+import { corridor, pointsOf, rangeLeft, scope, wallLines, type Point } from './utils/corridor';
 
 const markers = Math.floor(scope.run / scope.spacing);
 const pad = (value: number, size: number) => String(value).padStart(size, '0');
 // Markers far down the trench fade, the way the scene fades into the haze.
 const fade = (depth: number) => String(Math.min(1, Math.max(0.3, 1.25 - depth * 0.11)));
+
+// Puts a line of the scope where it belongs, or hides it when there is nothing for it to draw.
+const place = (node: SVGLineElement | null, line: readonly [Point, Point] | undefined) => {
+  node?.setAttribute('visibility', line ? 'visible' : 'hidden');
+  if (!node || !line) return;
+  const [from, to] = line;
+  node.setAttribute('x1', from[0].toFixed(1));
+  node.setAttribute('y1', from[1].toFixed(1));
+  node.setAttribute('x2', to[0].toFixed(1));
+  node.setAttribute('y2', to[1].toFixed(1));
+};
 
 const subscribeScroll = (notify: () => void) => {
   window.addEventListener('scroll', notify, { passive: true });
@@ -24,8 +35,8 @@ const pastFirstView = () => window.scrollY > window.innerHeight * 0.5;
 // it stops, so it never sits over text the visitor has stopped to read.
 const afterglow = 1400;
 
-// The instrument in the corner: from laptops up, a scope with the trench ahead, the stretch of wall
-// the visitor is in lit red, and the range left to the target, shown while the page scrolls; on
+// The instrument in the corner: from laptops up, a scope with the trench ahead, red upright lines
+// on the walls where the visitor is, and the range left to the target, shown while the page scrolls; on
 // every screen, the way back to the top. The scope is decoration and is hidden from assistive
 // technology; the button is a real one. The scope writes into the page through refs, so scrolling
 // never re-renders it.
@@ -41,8 +52,7 @@ export const TrenchScope = ({
   const shown = useSyncExternalStore(subscribeScroll, pastFirstView, () => false);
   const frames = useRef<(SVGPolylineElement | null)[]>([]);
   const edges = useRef<(SVGLineElement | null)[]>([]);
-  const left = useRef<SVGPolygonElement>(null);
-  const right = useRef<SVGPolygonElement>(null);
+  const ticks = useRef<(SVGLineElement | null)[]>([]);
   const endWall = useRef<SVGPolygonElement>(null);
   const sight = useRef<SVGGElement>(null);
   const stageText = useRef<HTMLSpanElement>(null);
@@ -84,15 +94,11 @@ export const TrenchScope = ({
         node.style.opacity = fade(frame.depth);
       });
       edges.current.forEach((node, index) => {
-        const [from, to] = view.edges[index] ?? [];
-        if (!node || !from || !to) return;
-        node.setAttribute('x1', from[0].toFixed(1));
-        node.setAttribute('y1', from[1].toFixed(1));
-        node.setAttribute('x2', to[0].toFixed(1));
-        node.setAttribute('y2', to[1].toFixed(1));
+        place(node, view.edges[index]);
       });
-      left.current?.setAttribute('points', pointsOf(view.here.left));
-      right.current?.setAttribute('points', pointsOf(view.here.right));
+      ticks.current.forEach((node, index) => {
+        place(node, view.here[index]);
+      });
       endWall.current?.setAttribute('points', pointsOf(view.end.points));
       const [x, y] = view.end.centre;
       const scale = Math.min(2, Math.max(0.4, view.end.size / 10));
@@ -139,8 +145,6 @@ export const TrenchScope = ({
           className={styles.view()}
           focusable="false"
         >
-          <polygon ref={left} className={styles.here()} />
-          <polygon ref={right} className={styles.here()} />
           {Array.from({ length: 4 }, (_, index) => (
             <line
               key={index}
@@ -157,6 +161,15 @@ export const TrenchScope = ({
                 frames.current[index] = node;
               }}
               className={styles.frame()}
+            />
+          ))}
+          {Array.from({ length: wallLines }, (_, index) => (
+            <line
+              key={index}
+              ref={(node) => {
+                ticks.current[index] = node;
+              }}
+              className={styles.here()}
             />
           ))}
           <polygon ref={endWall} className={styles.endWall()} />

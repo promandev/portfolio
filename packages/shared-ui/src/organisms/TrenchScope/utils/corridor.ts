@@ -1,7 +1,8 @@
 // The scope draws the trench as seen from inside it, in its own small units: the walls are one
 // unit from the middle and 1.6 deep, the eye sits a little above half that depth, and markers
 // stand every `spacing` units of the run. The markers come towards the eye as the page scrolls and
-// the end wall waits at the far end.
+// the end wall waits at the far end. Where the visitor is shows as upright lines on both walls,
+// one every `tick` units over the next marker gap, that stream past with the scroll.
 export const scope = {
   width: 240,
   height: 104,
@@ -16,7 +17,13 @@ export const scope = {
   run: 640,
   end: 666,
   spacing: 80,
+  tick: 16,
 } as const;
+
+// The most upright lines the walls can carry at once: the stretch they mark is one marker gap
+// ahead of the eye and the bit beside it, with a line on each wall at every tick.
+export const wallLines =
+  2 * (Math.floor(((1 + scope.lead - scope.near) * scope.spacing) / scope.tick) + 1);
 
 export type Point = readonly [number, number];
 
@@ -35,18 +42,11 @@ const frameAt = (z: number): Point[] => [
   project(scope.wall, scope.depth, z),
 ];
 
-const wallBetween = (side: number, from: number, to: number): Point[] => [
-  project(side * scope.wall, scope.depth, from),
-  project(side * scope.wall, scope.depth, to),
-  project(side * scope.wall, 0, to),
-  project(side * scope.wall, 0, from),
-];
-
 export type Corridor = {
   // The markers still ahead, nearest first, each with its depth so it can fade with distance.
   frames: { points: Point[]; depth: number }[];
-  // The stretch of wall between the eye and the next marker: where the visitor is now.
-  here: { left: Point[]; right: Point[] };
+  // Upright lines on both walls over the marker gap ahead of the eye: where the visitor is now.
+  here: [Point, Point][];
   // The four long edges of the trench, from the eye to the end wall.
   edges: [Point, Point][];
   end: { points: Point[]; centre: Point; size: number };
@@ -63,7 +63,19 @@ export const corridor = (progress: number): Corridor => {
     const depth = depthOf(distance, marker * scope.spacing);
     if (depth > scope.lead) frames.push({ points: frameAt(depth), depth });
   }
-  const next = frames[0]?.depth ?? endDepth;
+
+  const here: [Point, Point][] = [];
+  const reach = Math.min(scope.lead + 1, endDepth);
+  const first = Math.ceil((distance + (scope.near - scope.lead) * scope.spacing) / scope.tick);
+  for (let at = first * scope.tick; depthOf(distance, at) < reach; at += scope.tick) {
+    const depth = depthOf(distance, at);
+    for (const side of [-1, 1]) {
+      here.push([
+        project(side * scope.wall, scope.depth, depth),
+        project(side * scope.wall, 0, depth),
+      ]);
+    }
+  }
 
   const edges: [Point, Point][] = [];
   for (const side of [-1, 1]) {
@@ -79,7 +91,7 @@ export const corridor = (progress: number): Corridor => {
   const opposite = project(scope.wall, 0, endDepth);
   return {
     frames,
-    here: { left: wallBetween(-1, scope.near, next), right: wallBetween(1, scope.near, next) },
+    here,
     edges,
     end: {
       points: [corner, [opposite[0], corner[1]], opposite, [corner[0], opposite[1]]],

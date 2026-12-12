@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createJourney } from '../../utils/journey';
 import { TrenchScope } from './TrenchScope';
-import { corridor, rangeLeft, scope } from './utils/corridor';
+import { corridor, rangeLeft, scope, wallLines } from './utils/corridor';
 
 const props = {
   stages: ['Proyectos', 'Trayectoria', 'Arsenal', 'Contacto'],
@@ -114,10 +114,31 @@ describe('corridor', () => {
     expect(later.frames[0]?.depth).toBeGreaterThan(scope.lead);
   });
 
-  it('lights the wall up to the next marker and grows the end wall towards the end', () => {
-    const view = corridor(0.5);
-    expect(view.here.left).toHaveLength(4);
-    expect(view.here.right).toHaveLength(4);
+  it('marks where the visitor is with upright lines on both walls that stream past', () => {
+    for (let progress = 0; progress <= 1; progress += 0.01) {
+      const view = corridor(progress);
+      expect(view.here.length).toBeGreaterThan(0);
+      expect(view.here.length).toBeLessThanOrEqual(wallLines);
+      for (const [top, bottom] of view.here) {
+        expect(top[0]).toBeCloseTo(bottom[0]);
+        expect(top[1]).toBeLessThan(bottom[1]);
+      }
+      const sides = view.here.map(([top]) => Math.sign(top[0] - scope.width / 2));
+      expect(new Set(sides)).toEqual(new Set([-1, 1]));
+    }
+
+    // The deepest line on the right wall is the one nearest the middle; a little more scroll
+    // brings it closer, so it moves out towards the edge.
+    const deepestOnTheRight = (progress: number) =>
+      Math.min(
+        ...corridor(progress)
+          .here.map(([top]) => top[0])
+          .filter((x) => x > scope.width / 2),
+      );
+    expect(deepestOnTheRight(0.491)).toBeGreaterThan(deepestOnTheRight(0.49));
+  });
+
+  it('grows the end wall towards the end', () => {
     expect(corridor(1).end.size).toBeGreaterThan(corridor(0).end.size * 5);
   });
 
