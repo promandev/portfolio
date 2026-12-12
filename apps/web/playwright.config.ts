@@ -11,6 +11,16 @@ const port = 3100;
 const baseURL = `http://localhost:${String(port)}`;
 const ci = Boolean(process.env.CI);
 
+const screens = [
+  {
+    name: 'mobile',
+    use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
+  },
+  { name: 'tablet', use: { viewport: { width: 768, height: 1024 }, hasTouch: true } },
+  { name: 'laptop', use: { viewport: { width: 1024, height: 768 } } },
+  { name: 'desktop', use: { viewport: { width: 1440, height: 900 } } },
+];
+
 // Runs against the production build: `pnpm build` has to come first (turbo does it).
 export default defineConfig({
   testDir: './e2e',
@@ -29,13 +39,14 @@ export default defineConfig({
     launchOptions: { args: ['--enable-unsafe-swiftshader'] },
   },
   projects: [
+    ...screens.map(({ name, use }) => ({ name, use, testIgnore: /cms\.spec/ })),
+    // The panel tests change the content the others read: they wait for them to finish.
     {
-      name: 'mobile',
-      use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
+      name: 'cms',
+      testMatch: /cms\.spec/,
+      dependencies: screens.map(({ name }) => name),
+      use: { viewport: { width: 1440, height: 900 } },
     },
-    { name: 'tablet', use: { viewport: { width: 768, height: 1024 }, hasTouch: true } },
-    { name: 'laptop', use: { viewport: { width: 1024, height: 768 } } },
-    { name: 'desktop', use: { viewport: { width: 1440, height: 900 } } },
   ],
   webServer: {
     command: `pnpm exec next start --port ${String(port)}`,

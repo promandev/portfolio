@@ -40,7 +40,7 @@ test.describe('the way into the panel', () => {
 
     await expect(page).toHaveURL(/\/es\/bridge-control$/);
     await expect(panel(page)).toBeVisible();
-    await expect(page.getByText(testAdmin.email)).toBeVisible();
+    await expect(page.getByText(`Sesión de ${testAdmin.email}`)).toBeVisible();
 
     const cookies = await page.context().cookies();
     const session = cookies.find(({ name }) => name.endsWith('session_token'));
