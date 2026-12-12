@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { formatPeriod } from '@/content/format';
 import { sectionIds } from '@/sections';
 import { getSiteContent } from '@/server/content';
-import { serviceRecordStyles } from './ServiceRecordStyles';
+import { serviceRecordStyles } from './ServiceRecord.styles';
 
 export const ServiceRecord = async () => {
   const locale = await getLocale();

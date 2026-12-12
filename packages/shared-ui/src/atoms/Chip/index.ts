@@ -1,2 +1,2 @@
 export { Chip } from './Chip';
-export type { ChipProps } from './ChipTypes';
+export type { ChipProps } from './Chip.types';

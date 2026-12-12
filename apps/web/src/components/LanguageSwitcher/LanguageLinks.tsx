@@ -2,7 +2,7 @@ import { SegmentedLinks } from '@portfolio/shared-ui';
 import { useLocale, useTranslations } from 'next-intl';
 import { getPathname } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
-import type { LanguageLinksProps } from './LanguageSwitcherTypes';
+import type { LanguageLinksProps } from './LanguageSwitcher.types';
 
 export const LanguageLinks = ({ pathname }: LanguageLinksProps) => {
   const currentLocale = useLocale();

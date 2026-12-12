@@ -1,6 +1,6 @@
 import { useId } from 'react';
-import { textFieldStyles } from './TextFieldStyles';
-import type { TextFieldProps } from './TextFieldTypes';
+import { textFieldStyles } from './TextField.styles';
+import type { TextFieldProps } from './TextField.types';
 
 export const TextField = ({
   label,

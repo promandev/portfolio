@@ -1,5 +1,5 @@
-import { talkbackStyles } from './TalkbackStyles';
-import type { TalkbackProps } from './TalkbackTypes';
+import { talkbackStyles } from './Talkback.styles';
+import type { TalkbackProps } from './Talkback.types';
 
 export const Talkback = ({ items, className }: TalkbackProps) => {
   const styles = talkbackStyles();

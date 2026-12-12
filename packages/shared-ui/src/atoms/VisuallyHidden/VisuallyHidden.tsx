@@ -1,5 +1,5 @@
-import { visuallyHiddenStyles } from './VisuallyHiddenStyles';
-import type { VisuallyHiddenProps } from './VisuallyHiddenTypes';
+import { visuallyHiddenStyles } from './VisuallyHidden.styles';
+import type { VisuallyHiddenProps } from './VisuallyHidden.types';
 
 export const VisuallyHidden = ({ className, ...props }: VisuallyHiddenProps) => (
   <span className={visuallyHiddenStyles({ className })} {...props} />

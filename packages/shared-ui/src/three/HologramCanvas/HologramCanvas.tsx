@@ -2,14 +2,14 @@
 
 import { Canvas } from '@react-three/fiber';
 import { useState } from 'react';
-import { Effects } from './Effects';
-import { FrameGuard } from './FrameGuard';
-import type { HologramCanvasProps } from './HologramCanvasTypes';
+import { Effects } from '../shared/Effects';
+import { FrameGuard } from '../shared/FrameGuard';
+import { readPalette } from '../shared/palette';
+import { isSoftwareRenderer } from '../shared/renderer';
+import type { HologramCanvasProps } from './HologramCanvas.types';
 import { Parallax } from './Parallax';
 import { Planet } from './Planet';
 import { Starfield } from './Starfield';
-import { readPalette } from './utils/palette';
-import { isSoftwareRenderer } from './utils/renderer';
 
 export const HologramCanvas = ({ quality, paused }: HologramCanvasProps) => {
   const [palette] = useState(readPalette);

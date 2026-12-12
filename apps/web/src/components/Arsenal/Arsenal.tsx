@@ -2,7 +2,7 @@ import { Legend, SubsystemPlate } from '@portfolio/shared-ui';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { sectionIds } from '@/sections';
 import { getSiteContent } from '@/server/content';
-import { arsenalStyles } from './ArsenalStyles';
+import { arsenalStyles } from './Arsenal.styles';
 
 export const Arsenal = async () => {
   const locale = await getLocale();

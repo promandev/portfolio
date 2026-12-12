@@ -24,12 +24,13 @@ test.describe('on a phone', () => {
   });
 });
 
-test.describe('with the scene', () => {
+// The home page has the trench; the other pages, like a project, keep the globe these tests draw.
+test.describe('with the globe', () => {
   test.skip(({ isMobile }) => isMobile, 'Phones never load the scene.');
 
   test.beforeEach(async ({ page }) => {
     await countDrawCalls(page);
-    await page.goto('/es');
+    await page.goto('/es/proyectos/colliers');
     await startScene(page);
     await expect.poll(() => drawCallsDuring(page, 1000)).toBeGreaterThan(0);
   });

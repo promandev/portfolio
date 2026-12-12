@@ -2,7 +2,8 @@
 
 import { Button } from '@portfolio/shared-ui';
 import { useTranslations } from 'next-intl';
-import { contactStyles } from './ContactStyles';
+import { journey } from '@/components/Trench/journey';
+import { contactStyles } from './Contact.styles';
 import { useContactReveal } from './hooks/useContactReveal';
 
 // The details only exist here after the visitor asks and the server agrees.
@@ -18,6 +19,7 @@ export const RevealContact = () => {
           tone="primary"
           disabled={state.status === 'loading'}
           onClick={() => {
+            journey.fire();
             void reveal();
           }}
         >

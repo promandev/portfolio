@@ -1,2 +1,2 @@
 export { SoundToggle } from './SoundToggle';
-export type { SoundToggleProps } from './SoundToggleTypes';
+export type { SoundToggleProps } from './SoundToggle.types';

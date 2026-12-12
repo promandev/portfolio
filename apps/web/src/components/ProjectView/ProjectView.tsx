@@ -6,8 +6,8 @@ import { formatPeriod, sectorNumber } from '@/content/format';
 import { getPathname, Link } from '@/i18n/navigation';
 import { sectionIds } from '@/sections';
 import { getSiteContent } from '@/server/content';
-import { projectViewStyles } from './ProjectViewStyles';
-import type { ProjectViewProps } from './ProjectViewTypes';
+import { projectViewStyles } from './ProjectView.styles';
+import type { ProjectViewProps } from './ProjectView.types';
 
 // The sector bank beside the blueprint of one project, as a page or over the home page.
 export const ProjectView = async ({ slug, headingLevel, actions, inDialog }: ProjectViewProps) => {

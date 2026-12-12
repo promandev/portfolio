@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from 'next';
 import { Barlow, JetBrains_Mono, Rajdhani } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
-import { Backdrop } from '@/components/Backdrop';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { sentences } from '@/content/format';
@@ -12,7 +11,7 @@ import { navigationOrder } from '@/sections';
 import { getSiteContent } from '@/server/content';
 import { siteUrl } from '@/site';
 import '../globals.css';
-import { layoutStyles } from './layoutStyles';
+import { layoutStyles } from './layout.styles';
 
 const rajdhani = Rajdhani({
   subsets: ['latin'],
@@ -64,7 +63,6 @@ export default async function LocaleLayout({ children, panel }: LayoutProps<'/[l
             systems={navigationOrder.map((key) => ({ key, label: navigation(key) }))}
           />
           <SkipLink>{t('skipToContent')}</SkipLink>
-          <Backdrop />
           <div className={styles.shell()}>
             <Header />
             <main id="content" tabIndex={-1} className={styles.main()}>

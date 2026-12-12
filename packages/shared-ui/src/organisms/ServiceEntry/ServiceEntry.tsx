@@ -1,6 +1,6 @@
 import { StatusLamp } from '../../atoms/StatusLamp';
-import { serviceEntryStyles } from './ServiceEntryStyles';
-import type { ServiceEntryProps } from './ServiceEntryTypes';
+import { serviceEntryStyles } from './ServiceEntry.styles';
+import type { ServiceEntryProps } from './ServiceEntry.types';
 
 export const ServiceEntry = ({
   company,

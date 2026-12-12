@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SoundToggle } from './SoundToggle';
-import { setSoundPreference } from './utils/preference';
+import { setSoundPreference } from '../../utils/sound';
 
 const started = vi.fn();
 let contexts = 0;

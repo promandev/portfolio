@@ -2,7 +2,7 @@
 
 import { ModalDialog } from '@portfolio/shared-ui';
 import { useRouter } from 'next/navigation';
-import type { ProjectDialogProps } from './ProjectDialogTypes';
+import type { ProjectDialogProps } from './ProjectDialog.types';
 
 export const ProjectDialog = ({ titleId, children }: ProjectDialogProps) => {
   const router = useRouter();

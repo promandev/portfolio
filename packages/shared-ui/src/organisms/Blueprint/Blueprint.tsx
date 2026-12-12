@@ -1,8 +1,8 @@
 import { Chip } from '../../atoms/Chip';
 import { Legend } from '../../atoms/Legend';
 import { HudFrame } from '../HudFrame';
-import { blueprintStyles } from './BlueprintStyles';
-import type { BlueprintProps } from './BlueprintTypes';
+import { blueprintStyles } from './Blueprint.styles';
+import type { BlueprintProps } from './Blueprint.types';
 
 export const Blueprint = ({
   titleId,

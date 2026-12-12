@@ -4,8 +4,8 @@ import { useRef } from 'react';
 import { VisuallyHidden } from '../VisuallyHidden';
 import { useScramble } from './hooks/useScramble';
 import { useScrambleTriggers } from './hooks/useScrambleTriggers';
-import { scrambleTextStyles } from './ScrambleTextStyles';
-import type { ScrambleTextProps } from './ScrambleTextTypes';
+import { scrambleTextStyles } from './ScrambleText.styles';
+import type { ScrambleTextProps } from './ScrambleText.types';
 import { splitWords } from './utils/utils';
 
 export const ScrambleText = ({

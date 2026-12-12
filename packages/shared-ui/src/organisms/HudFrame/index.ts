@@ -1,2 +1,2 @@
 export { HudFrame } from './HudFrame';
-export type { HudFrameProps } from './HudFrameTypes';
+export type { HudFrameProps } from './HudFrame.types';

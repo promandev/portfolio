@@ -65,7 +65,7 @@
     }
 
     60% {
-      background-color: var(--color-cyan);
+      background-color: var(--color-amber-ink);
     }
   }
 }
@@ -128,8 +128,17 @@ html:has(:focus-visible):not(:has(#boot-sequence :focus-visible)) #boot-sequence
     text-underline-offset: 0.2em;
   }
 
+  /* The instrument in the corner of the home page must never cover a control that takes the focus. */
+  html:has([data-trench-scope]) {
+    scroll-padding-bottom: 4.5rem;
+
+    @media (width >= 64rem) {
+      scroll-padding-bottom: 14rem;
+    }
+  }
+
   ::selection {
-    background-color: var(--color-cyan);
+    background-color: var(--color-amber);
     color: var(--color-void);
   }
 

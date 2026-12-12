@@ -1,2 +1,2 @@
 export { StatusLamp } from './StatusLamp';
-export type { StatusLampProps } from './StatusLampTypes';
+export type { StatusLampProps } from './StatusLamp.types';

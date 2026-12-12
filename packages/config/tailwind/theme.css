@@ -7,15 +7,17 @@
   --color-void: #05080d;
   --color-surface: #0d1520;
   --color-surface-raised: #101b29;
-  --color-surface-lit: #12304a;
-  --color-line: #34495f;
-  --color-line-strong: #6c829a;
-  --color-ink: #eaf0f4;
-  --color-ink-soft: #c3d0dc;
-  --color-ink-meta: #a9b8c6;
+  --color-surface-lit: #2a1c08;
+  --color-line: #4a3a20;
+  --color-line-strong: #a07a3c;
+  --color-ink: #f4efe6;
+  --color-ink-soft: #d8cfbf;
+  --color-ink-meta: #b0a48f;
   --color-cyan: #00f0ff;
   --color-amber: #ff9e00;
   --color-amber-ink: #ffd591;
+  --color-signal-red: #ff4a3d;
+  --color-signal-green: #4dff7c;
 }
 
 @theme inline {

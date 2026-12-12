@@ -1,7 +1,7 @@
 import { MicroLabel } from '../../atoms/MicroLabel';
-import { hudFrameStyles } from './HudFrameStyles';
-import type { HudFrameProps } from './HudFrameTypes';
-import { Screw } from './Screw';
+import { hudFrameStyles } from './HudFrame.styles';
+import type { HudFrameProps } from './HudFrame.types';
+import { Corner } from './Corner';
 
 export const HudFrame = ({
   as: Element = 'section',
@@ -17,10 +17,10 @@ export const HudFrame = ({
   return (
     <Element className={styles.frame({ className })} {...props}>
       <div className={styles.surface()}>
-        <Screw className={styles.screw({ className: 'top-3 left-3' })} />
-        <Screw className={styles.screw({ className: 'top-3 right-3' })} />
-        <Screw className={styles.screw({ className: 'bottom-3 left-3' })} />
-        <Screw className={styles.screw({ className: 'right-3 bottom-3' })} />
+        <Corner className={styles.corner({ className: 'top-0 left-0' })} />
+        <Corner className={styles.corner({ className: 'top-0 right-0 -scale-x-100' })} />
+        <Corner className={styles.corner({ className: 'bottom-0 left-0 -scale-y-100' })} />
+        <Corner className={styles.corner({ className: 'right-0 bottom-0 -scale-100' })} />
         {children}
         {code && <MicroLabel className={styles.code()}>{code}</MicroLabel>}
       </div>

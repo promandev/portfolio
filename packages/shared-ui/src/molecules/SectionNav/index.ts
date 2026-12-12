@@ -1,2 +1,2 @@
 export { SectionNav } from './SectionNav';
-export type { SectionNavItem, SectionNavProps } from './SectionNavTypes';
+export type { SectionNavItem, SectionNavProps } from './SectionNav.types';

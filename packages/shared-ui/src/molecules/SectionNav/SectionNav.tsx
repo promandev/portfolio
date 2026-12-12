@@ -1,8 +1,8 @@
 'use client';
 
 import type { MouseEvent } from 'react';
-import { sectionNavStyles } from './SectionNavStyles';
-import type { SectionNavProps } from './SectionNavTypes';
+import { sectionNavStyles } from './SectionNav.styles';
+import type { SectionNavProps } from './SectionNav.types';
 
 const closeDisclosure = (event: MouseEvent<HTMLAnchorElement>) => {
   event.currentTarget.closest('details')?.removeAttribute('open');

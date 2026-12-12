@@ -2,7 +2,7 @@
 
 import { Button, TextField } from '@portfolio/shared-ui';
 import { useLocale, useTranslations } from 'next-intl';
-import { contactStyles } from './ContactStyles';
+import { contactStyles } from './Contact.styles';
 import { useContactForm } from './hooks/useContactForm';
 
 export const ContactForm = () => {

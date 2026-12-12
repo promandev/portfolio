@@ -1,6 +1,6 @@
 import { VisuallyHidden } from '../../atoms/VisuallyHidden';
-import { segmentedLinksStyles } from './SegmentedLinksStyles';
-import type { SegmentedLinksProps } from './SegmentedLinksTypes';
+import { segmentedLinksStyles } from './SegmentedLinks.styles';
+import type { SegmentedLinksProps } from './SegmentedLinks.types';
 
 export const SegmentedLinks = ({ label, items, className }: SegmentedLinksProps) => {
   const styles = segmentedLinksStyles();

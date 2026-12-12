@@ -4,7 +4,7 @@ import { formatPeriod, sectorNumber } from '@/content/format';
 import { Link } from '@/i18n/navigation';
 import { sectionIds } from '@/sections';
 import { getSiteContent } from '@/server/content';
-import { projectBankStyles } from './ProjectBankStyles';
+import { projectBankStyles } from './ProjectBank.styles';
 
 export const ProjectBank = async () => {
   const locale = await getLocale();

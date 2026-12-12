@@ -1,2 +1,2 @@
 export { TextField } from './TextField';
-export type { TextFieldProps } from './TextFieldTypes';
+export type { TextFieldProps } from './TextField.types';

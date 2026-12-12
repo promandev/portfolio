@@ -1,8 +1,8 @@
 import { Chip } from '../../atoms/Chip';
 import { Legend } from '../../atoms/Legend';
 import { HudFrame } from '../HudFrame';
-import { subsystemPlateStyles } from './SubsystemPlateStyles';
-import type { SubsystemPlateProps } from './SubsystemPlateTypes';
+import { subsystemPlateStyles } from './SubsystemPlate.styles';
+import type { SubsystemPlateProps } from './SubsystemPlate.types';
 
 const segments = Array.from({ length: 16 }, (_, index) => index);
 
