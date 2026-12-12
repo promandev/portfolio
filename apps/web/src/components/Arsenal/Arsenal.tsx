@@ -13,7 +13,9 @@ export const Arsenal = async () => {
 
   return (
     <section id={sectionIds.arsenal} aria-labelledby={titleId} className={styles.section()}>
-      <Legend id={titleId}>{sections('arsenal')}</Legend>
+      <Legend id={titleId} className={styles.title()}>
+        {sections('arsenal')}
+      </Legend>
       <div className={styles.grid()}>
         {skillGroups.map((group) => (
           <SubsystemPlate

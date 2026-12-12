@@ -1,7 +1,7 @@
 import { tv } from 'tailwind-variants';
 
 export const footerStyles = tv({
-  base: 'flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-line py-3',
+  base: 'flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-line bg-void/85 px-2 py-3',
 });
 
 export const footerLinkStyles = tv({
