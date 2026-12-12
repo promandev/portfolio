@@ -262,5 +262,43 @@
     },
     "named": "{action}: {name}",
     "heading": "{section} · {action}"
+  },
+  "Assistant": {
+    "toggle": "Open the query terminal",
+    "title": "Query terminal",
+    "close": "Close",
+    "input": "Question",
+    "send": "Send",
+    "commands": "Quick queries",
+    "log": "Conversation",
+    "intro": "Prepared answers from the content of this site. Ask about a technology, a project or the experience.",
+    "loading": "Loading…",
+    "failed": "The data could not be loaded.",
+    "retry": "Try again",
+    "command": {
+      "stack": "Stack",
+      "experience": "Experience",
+      "projects": "Projects",
+      "contact": "Contact"
+    },
+    "reply": {
+      "help": "I can tell you about the stack, experience, projects, education, languages, availability and how to get in touch. You can also type a technology or the name of a project.",
+      "stack": "Arsenal by group:",
+      "experience": "{years, plural, one {# year} other {# years}} of experience:",
+      "projects": "Projects:",
+      "usedIn": "Used in:",
+      "listedIn": "In the arsenal: {groups}",
+      "contact": "Email and phone are requested in the contact section, which also has a form.",
+      "toContact": "Go to contact",
+      "toArsenal": "See the arsenal",
+      "toRecord": "See the service record",
+      "available": "Available for projects right now.",
+      "unavailable": "Not available right now.",
+      "education": "Education:",
+      "languages": "Languages:",
+      "search": "Projects that mention “{query}”:",
+      "none": "I have nothing on “{query}”. Try a technology, a project or the quick queries.",
+      "open": "Open blueprint · {client}"
+    }
   }
 }

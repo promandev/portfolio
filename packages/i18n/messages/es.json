@@ -262,5 +262,43 @@
     },
     "named": "{action}: {name}",
     "heading": "{section} · {action}"
+  },
+  "Assistant": {
+    "toggle": "Abrir la terminal de consulta",
+    "title": "Terminal de consulta",
+    "close": "Cerrar",
+    "input": "Pregunta",
+    "send": "Enviar",
+    "commands": "Consultas rápidas",
+    "log": "Conversación",
+    "intro": "Respuestas preparadas con el contenido de esta web. Pregunta por una tecnología, un proyecto o la experiencia.",
+    "loading": "Cargando…",
+    "failed": "No se han podido cargar los datos.",
+    "retry": "Reintentar",
+    "command": {
+      "stack": "Stack",
+      "experience": "Experiencia",
+      "projects": "Proyectos",
+      "contact": "Contacto"
+    },
+    "reply": {
+      "help": "Puedo contarte el stack, la experiencia, los proyectos, la formación, los idiomas, la disponibilidad y cómo contactar. También puedes escribir una tecnología o el nombre de un proyecto.",
+      "stack": "Arsenal por grupos:",
+      "experience": "{years, plural, one {# año} other {# años}} de experiencia:",
+      "projects": "Proyectos:",
+      "usedIn": "Aparece en:",
+      "listedIn": "En el arsenal: {groups}",
+      "contact": "El email y el teléfono se piden en la sección de contacto, donde también hay un formulario.",
+      "toContact": "Ir a contacto",
+      "toArsenal": "Ver el arsenal",
+      "toRecord": "Ver la trayectoria",
+      "available": "Ahora mismo hay disponibilidad para proyectos.",
+      "unavailable": "Ahora mismo no hay disponibilidad.",
+      "education": "Formación:",
+      "languages": "Idiomas:",
+      "search": "Proyectos que mencionan «{query}»:",
+      "none": "No tengo nada sobre «{query}». Prueba con una tecnología, un proyecto o las consultas rápidas.",
+      "open": "Abrir plano · {client}"
+    }
   }
 }
