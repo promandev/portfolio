@@ -40,3 +40,9 @@ export { TrenchBackdrop, type TrenchBackdropProps } from './organisms/TrenchBack
 export { TrenchInterlude, type TrenchInterludeProps } from './organisms/TrenchInterlude';
 export { TrenchScope, type TrenchScopeProps } from './organisms/TrenchScope';
 export { createJourney, horizonRange, progressAt, type Journey } from './utils/journey';
+export {
+  QueryConsole,
+  type QueryCommand,
+  type QueryConsoleProps,
+  type QueryEntry,
+} from './organisms/QueryConsole';

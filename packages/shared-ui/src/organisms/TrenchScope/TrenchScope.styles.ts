@@ -8,7 +8,7 @@ const plate = [
 export const trenchScopeStyles = tv({
   slots: {
     root: [
-      'fixed right-4 bottom-4 z-30 flex flex-col items-end gap-1.5',
+      'fixed right-[var(--corner-inset,1rem)] bottom-4 z-30 flex flex-col items-end gap-1.5',
       'invisible translate-y-2 opacity-0 data-[shown=true]:visible data-[shown=true]:translate-y-0 data-[shown=true]:opacity-100',
       'motion-safe:transition-[opacity,translate,visibility] motion-safe:duration-300 motion-safe:ease-out',
     ],
