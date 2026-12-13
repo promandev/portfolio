@@ -66,8 +66,8 @@ also in the text in front of it.
 
 - Dark only.
 - Content first: the experience is readable before, and without, any effect.
-- Effects are opt-out by the system setting: reduced motion removes the boot sequence, the 3D and
-  the text scramble.
+- Effects are opt-out by the system setting: reduced motion removes the boot sequence, the 3D, the
+  text scramble, the scan of the plates and the pulse of the contact button.
 
 ## Colors
 
@@ -111,9 +111,11 @@ No rounded corners. Plates and buttons have bevelled corners, made with the `bev
 
 The library lives in `packages/shared-ui` and is documented in Storybook.
 
-- **HudFrame**: the plate. Two materials, `steel` and `glass`; `active` turns its frame cyan.
-- **Legend**: a section title between two amber rules.
-- **Button**: `primary` (cyan, one per view) and `secondary`. At least 44px tall.
+- **HudFrame**: the plate. Two materials, `steel` and `glass`; `active` turns its frame cyan. A line
+  of amber light crosses it once, the first time it comes into view.
+- **Legend**: a section title between two amber rules; `scramble` deciphers it once on view.
+- **Button**: `primary` (cyan, one per view) and `secondary`. At least 44px tall. The button that
+  shows the contact details pulses a cyan halo and a glint until it is pointed at or focused.
 - **TextField**: square field with a strong line; errors are written under it.
 - **SectorCard**: a project as a row with a status lamp; `lit` marks the chosen one.
 - **QueryConsole**: the terminal in the corner; a dialog, full screen on phones.

@@ -34,7 +34,7 @@ export default async function PrivacyPage() {
 
   return (
     <HudFrame as="article" aria-labelledby="privacy-title" className={styles.plate()}>
-      <Legend as="h1" id="privacy-title">
+      <Legend scramble as="h1" id="privacy-title">
         {t('title')}
       </Legend>
       <div className={styles.topics()}>

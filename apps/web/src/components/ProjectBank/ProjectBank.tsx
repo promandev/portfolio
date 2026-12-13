@@ -22,7 +22,9 @@ export const ProjectBank = async () => {
       material="glass"
       className={styles.plate()}
     >
-      <Legend id={titleId}>{sections('projects')}</Legend>
+      <Legend scramble id={titleId}>
+        {sections('projects')}
+      </Legend>
       <ol className={styles.grid()}>
         {projects.map((project, index) => (
           <li key={project.slug}>

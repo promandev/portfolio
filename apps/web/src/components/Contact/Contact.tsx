@@ -17,7 +17,9 @@ export const Contact = async () => {
 
   return (
     <HudFrame id={sectionIds.contact} aria-labelledby={titleId} className={styles.plate()}>
-      <Legend id={titleId}>{sections('contact')}</Legend>
+      <Legend scramble id={titleId}>
+        {sections('contact')}
+      </Legend>
       <div className={styles.columns()}>
         <div>
           <Text variant="lead">{t('intro')}</Text>
