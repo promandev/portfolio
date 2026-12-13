@@ -9,10 +9,17 @@ const subscribeVisibility = (onChange: () => void) => {
 
 const tabIsVisible = () => document.visibilityState === 'visible';
 
-// True while the observed area is on screen and the tab is in front.
+// A modal dialog takes the whole screen: a scene outside it would draw for nobody.
+const coveredByDialog = (node: Element) =>
+  Array.from(document.querySelectorAll('dialog')).some(
+    (dialog) => dialog.open && dialog.matches(':modal') && !dialog.contains(node),
+  );
+
+// True while the observed area is on screen, the tab is in front and no modal dialog covers it.
 export const useRenderActivity = (stage: RefObject<Element | null>) => {
   const visible = useSyncExternalStore(subscribeVisibility, tabIsVisible, () => true);
   const [onScreen, setOnScreen] = useState(true);
+  const [covered, setCovered] = useState(false);
 
   useEffect(() => {
     const node = stage.current;
@@ -28,5 +35,26 @@ export const useRenderActivity = (stage: RefObject<Element | null>) => {
     };
   }, [stage]);
 
-  return visible && onScreen;
+  useEffect(() => {
+    const node = stage.current;
+    if (!node) return;
+
+    const check = () => {
+      setCovered(coveredByDialog(node));
+    };
+    const observer = new MutationObserver(check);
+    observer.observe(document.body, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ['open'],
+    });
+    check();
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [stage]);
+
+  return visible && onScreen && !covered;
 };

@@ -80,3 +80,17 @@ test.describe('with the globe', () => {
     expect(results.violations).toEqual([]);
   });
 });
+
+test('brings the globe into a project opened over the home page', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Phones never load the scene.');
+  await page.goto('/es');
+  await page.getByRole('link', { name: /Abrir plano/ }).click();
+
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  // Tablets wait for an interaction after the dialog opens.
+  await expect(async () => {
+    await page.keyboard.press('Shift');
+    await expect(dialog.locator('canvas')).toBeAttached({ timeout: 500 });
+  }).toPass({ timeout: 15_000 });
+});

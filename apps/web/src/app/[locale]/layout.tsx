@@ -5,6 +5,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 import { Assistant } from '@/components/Assistant';
+import { PageBackdrop } from '@/components/Backdrop';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { SecretAccess } from '@/components/SecretAccess';
@@ -69,6 +70,9 @@ export default async function LocaleLayout({ children, panel }: LayoutProps<'/[l
           <div className={styles.shell()}>
             <Header />
             <main id="content" tabIndex={-1} className={styles.main()}>
+              <Suspense>
+                <PageBackdrop />
+              </Suspense>
               {children}
             </main>
             <Footer />

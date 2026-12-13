@@ -2,8 +2,10 @@
 
 import { ModalDialog } from '@portfolio/shared-ui';
 import { useRouter } from 'next/navigation';
+import { Backdrop } from '@/components/Backdrop';
 import type { ProjectDialogProps } from './ProjectDialog.types';
 
+// It covers the home page, so it brings the station the project page has behind it.
 export const ProjectDialog = ({ titleId, children }: ProjectDialogProps) => {
   const router = useRouter();
 
@@ -14,6 +16,7 @@ export const ProjectDialog = ({ titleId, children }: ProjectDialogProps) => {
         router.back();
       }}
     >
+      <Backdrop />
       {children}
     </ModalDialog>
   );
