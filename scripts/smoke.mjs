@@ -11,12 +11,14 @@ const checks = [
   { path: '/es', status: 200 },
   { path: '/en', status: 200 },
   { path: '/es/privacidad', status: 200 },
+  { path: '/en/privacy', status: 200 },
   { path: '/api/assistant/es', status: 200 },
   { path: '/sitemap.xml', status: 200 },
   // The panel sends a visitor without a session to the way in.
   { path: '/es/bridge-control', status: 307 },
   // The contact details are only handed out to the button of the site.
   { path: '/api/contact/reveal', method: 'POST', status: 403 },
+  { path: '/api/cv/es', method: 'POST', status: 403 },
 ];
 const headers = ['content-security-policy', 'strict-transport-security', 'x-content-type-options'];
 

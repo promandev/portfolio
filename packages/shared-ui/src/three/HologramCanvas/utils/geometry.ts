@@ -33,24 +33,6 @@ export const ringSegments = (radius: number, steps: number, height = 0) =>
     closedLoop(steps, (angle) => [radius * Math.cos(angle), height, radius * Math.sin(angle)]),
   );
 
-// Latitude and longitude lines of a sphere of radius 1, as pairs of points for line segments.
-export const globeSegments = (meridians: number, parallels: number, steps: number) => {
-  const longitudes = Array.from({ length: meridians }, (_, meridian) => {
-    const turn = (meridian / meridians) * Math.PI;
-    return closedLoop(steps, (angle) => [
-      Math.sin(angle) * Math.cos(turn),
-      Math.cos(angle),
-      Math.sin(angle) * Math.sin(turn),
-    ]);
-  });
-  const latitudes = Array.from({ length: parallels }, (_, parallel) => {
-    const tilt = ((parallel + 1) / (parallels + 1)) * Math.PI;
-    return Array.from(ringSegments(Math.sin(tilt), steps, Math.cos(tilt)));
-  });
-
-  return new Float32Array([...longitudes, ...latitudes].flat());
-};
-
 // Keeps the globe to the right of the text on wide screens and low in the corner on tall ones.
 export const placeGlobe = (width: number, height: number) =>
   width >= height

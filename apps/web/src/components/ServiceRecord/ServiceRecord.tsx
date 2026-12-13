@@ -17,7 +17,9 @@ export const ServiceRecord = async () => {
   return (
     <div id={sectionIds.serviceRecord} className={styles.section()}>
       <HudFrame aria-labelledby={titleId}>
-        <Legend id={titleId}>{sections('serviceRecord')}</Legend>
+        <Legend scramble id={titleId}>
+          {sections('serviceRecord')}
+        </Legend>
         <ol className={styles.entries()}>
           {employers.map((employer) => (
             <ServiceEntry
@@ -39,7 +41,9 @@ export const ServiceRecord = async () => {
       </HudFrame>
       <div className={styles.aside()}>
         <HudFrame aria-labelledby="education-title">
-          <Legend id="education-title">{sections('education')}</Legend>
+          <Legend scramble id="education-title">
+            {sections('education')}
+          </Legend>
           <ul className={styles.studies()}>
             {education.map((study) => (
               <li key={study.id}>
@@ -52,7 +56,9 @@ export const ServiceRecord = async () => {
           </ul>
         </HudFrame>
         <HudFrame aria-labelledby="languages-title">
-          <Legend id="languages-title">{sections('languages')}</Legend>
+          <Legend scramble id="languages-title">
+            {sections('languages')}
+          </Legend>
           <ul className={styles.languages()}>
             {languages.map(({ id, name, level }) => (
               <li key={id} className={styles.language()}>
@@ -62,7 +68,9 @@ export const ServiceRecord = async () => {
           </ul>
         </HudFrame>
         <HudFrame aria-labelledby="previous-title">
-          <Legend id="previous-title">{profile.previousExperienceLabel[locale]}</Legend>
+          <Legend scramble id="previous-title">
+            {profile.previousExperienceLabel[locale]}
+          </Legend>
           <Text className={styles.previous()}>{profile.previousExperienceText[locale]}</Text>
         </HudFrame>
       </div>

@@ -15,6 +15,8 @@ const day = 24 * hour;
 export const limits = {
   revealPerVisitor: { name: 'reveal-visitor', limit: 10, windowSeconds: hour },
   revealPerDay: { name: 'reveal-day', limit: 300, windowSeconds: day },
+  cvPerVisitor: { name: 'cv-visitor', limit: 10, windowSeconds: hour },
+  cvPerDay: { name: 'cv-day', limit: 300, windowSeconds: day },
   messagePerVisitor: { name: 'message-visitor', limit: 5, windowSeconds: hour },
   messagePerDay: { name: 'message-day', limit: 100, windowSeconds: day },
   signInPerVisitor: { name: 'sign-in-visitor', limit: 5, windowSeconds: 15 * 60 },

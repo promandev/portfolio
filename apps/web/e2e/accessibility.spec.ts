@@ -5,8 +5,9 @@ const pages = [
   '/es',
   '/en',
   '/es/privacidad',
-  '/en/privacidad',
+  '/en/privacy',
   '/es/proyectos/colliers',
+  '/en/projects/colliers',
   '/es/nothing-here',
   '/es/bridge-access',
 ];

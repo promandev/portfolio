@@ -10,7 +10,7 @@ export const Footer = async () => {
   return (
     <footer className={footerStyles()}>
       <Text variant="meta">{t('rights', { name: brand('name') })}</Text>
-      <Link href="/privacidad" className={footerLinkStyles()}>
+      <Link href="/privacy" className={footerLinkStyles()}>
         {t('privacy')}
       </Link>
     </footer>

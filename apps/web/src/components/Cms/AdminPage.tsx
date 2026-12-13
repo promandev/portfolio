@@ -15,19 +15,20 @@ const Guarded = async ({ children }: AdminPageProps) => {
   const t = await getTranslations('Cms');
   const styles = cmsStyles();
   const links = [
-    { href: '/bridge-control', label: t('home') },
+    { key: 'home', href: '/bridge-control' as const, label: t('home') },
     ...sectionKeys.map((key) => ({
-      href: `/bridge-control/${key}`,
+      key,
+      href: { pathname: '/bridge-control/[section]' as const, params: { section: key } },
       label: t(`sections.${key}`),
     })),
-    { href: '/bridge-control/messages', label: t('messages') },
+    { key: 'messages', href: '/bridge-control/messages' as const, label: t('messages') },
   ];
 
   return (
     <div className={styles.page()}>
       <nav aria-label={t('navigation')} className={styles.nav()}>
-        {links.map(({ href, label }) => (
-          <Link key={href} href={href} prefetch={false} className={styles.navLink()}>
+        {links.map(({ key, href, label }) => (
+          <Link key={key} href={href} prefetch={false} className={styles.navLink()}>
             {label}
           </Link>
         ))}

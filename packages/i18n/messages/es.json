@@ -109,6 +109,12 @@
       "failed": "No se ha podido enviar. Inténtalo de nuevo."
     }
   },
+  "Cv": {
+    "download": "Descargar CV",
+    "preparing": "Preparando el CV…",
+    "limited": "Demasiadas descargas seguidas. Inténtalo de nuevo más tarde.",
+    "failed": "No se ha podido descargar el CV. Inténtalo de nuevo."
+  },
   "Notification": {
     "subject": "Nuevo mensaje desde el portfolio"
   },

@@ -56,7 +56,7 @@ export const EntryList = ({ section, entries, arrange }: EntryListProps) => {
               {!visible && <p className={styles.meta()}>{t('hidden')}</p>}
               <div className={styles.tools()}>
                 <Link
-                  href={`/bridge-control/${section}/${id}`}
+                  href={{ pathname: '/bridge-control/[section]/[id]', params: { section, id } }}
                   aria-label={t('named', { action: t('edit'), name: name })}
                   className={styles.link()}
                 >

@@ -1,4 +1,5 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { parseEnv } from 'node:util';
 import { defineConfig } from '@playwright/test';
 import { testAdmin, testAuth } from './e2e/adminValues';
 import { testContact } from './e2e/contactValues';
@@ -6,6 +7,14 @@ import { testContact } from './e2e/contactValues';
 // The local services (Postgres, Redis) have fixed throwaway credentials in this file.
 const localEnvironment = '../../docker/local.env';
 if (existsSync(localEnvironment)) process.loadEnvFile(localEnvironment);
+
+// The key that opens the sealed CVs, and nothing else from the private env file. Without it the
+// download tests are skipped.
+const privateEnvironment = '../../.env.local';
+if (!process.env.CV_KEY && existsSync(privateEnvironment)) {
+  const { CV_KEY } = parseEnv(readFileSync(privateEnvironment, 'utf8'));
+  if (CV_KEY) process.env.CV_KEY = CV_KEY;
+}
 
 const port = 3100;
 const baseURL = `http://localhost:${String(port)}`;

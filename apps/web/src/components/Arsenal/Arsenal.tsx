@@ -13,7 +13,7 @@ export const Arsenal = async () => {
 
   return (
     <section id={sectionIds.arsenal} aria-labelledby={titleId} className={styles.section()}>
-      <Legend id={titleId} className={styles.title()}>
+      <Legend scramble id={titleId} className={styles.title()}>
         {sections('arsenal')}
       </Legend>
       <div className={styles.grid()}>

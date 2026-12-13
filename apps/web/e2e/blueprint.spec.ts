@@ -57,8 +57,16 @@ test('is a page of its own when its address is opened directly', async ({ page }
   expect(results.violations).toEqual([]);
 });
 
+test('opens at its English address from the English page', async ({ page }) => {
+  await page.goto('/en');
+  await page.getByRole('link', { name: /Open blueprint/ }).click();
+
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(page).toHaveURL(/\/en\/projects\/colliers$/);
+});
+
 test('is in English at its own address', async ({ page }) => {
-  await page.goto('/en/proyectos/colliers');
+  await page.goto('/en/projects/colliers');
 
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.getByRole('link', { name: 'Back to the sectors' })).toBeVisible();

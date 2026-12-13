@@ -68,6 +68,58 @@
       background-color: var(--color-amber-ink);
     }
   }
+
+  --animate-plate-scan: plate-scan 1100ms cubic-bezier(0.45, 0, 0.2, 1) both;
+
+  /* The line crosses the whole plate: its container is the plate, measured as a size container. */
+  @keyframes plate-scan {
+    from {
+      opacity: 0;
+      translate: 0 0;
+    }
+
+    12% {
+      opacity: 1;
+    }
+
+    80% {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0;
+      translate: 0 calc(100cqh + 100%);
+    }
+  }
+
+  /* A slow pulse and a glint for the one control a section is about. */
+  --animate-beacon-ring: beacon-ring 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  --animate-beacon-glint: beacon-glint 3.2s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+
+  @keyframes beacon-ring {
+    from {
+      inset: 0;
+      opacity: 0.55;
+    }
+
+    45%,
+    to {
+      inset: -0.625rem;
+      opacity: 0;
+    }
+  }
+
+  @keyframes beacon-glint {
+    0%,
+    50% {
+      translate: -100% 0;
+    }
+
+    80%,
+    to {
+      translate: 400% 0;
+    }
+  }
 }
 
 /* The boot list brings its systems online one after another. */

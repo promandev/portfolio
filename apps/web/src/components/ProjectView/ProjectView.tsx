@@ -3,7 +3,8 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { stackLayers } from '@portfolio/db';
 import { withEmphasis } from '@/content/emphasis';
 import { formatPeriod, sectorNumber } from '@/content/format';
-import { getPathname, Link } from '@/i18n/navigation';
+import Link from 'next/link';
+import { getPathname, projectPath } from '@/i18n/navigation';
 import { sectionIds } from '@/sections';
 import { getSiteContent } from '@/server/content';
 import { projectViewStyles } from './ProjectView.styles';
@@ -84,8 +85,13 @@ export const ProjectView = async ({ slug, headingLevel, actions, inDialog }: Pro
             <li key={other.slug}>
               <SectorCard
                 {...(inDialog
-                  ? { as: Link, href: `/proyectos/${other.slug}`, replace: true, scroll: false }
-                  : { href: `${home}/proyectos/${other.slug}` })}
+                  ? {
+                      as: Link,
+                      href: projectPath(locale, other.slug),
+                      replace: true,
+                      scroll: false,
+                    }
+                  : { href: projectPath(locale, other.slug) })}
                 compact
                 name={other.client[locale]}
                 period={`${sectorNumber(position)} · ${formatPeriod(other.period, locale, present)}`}

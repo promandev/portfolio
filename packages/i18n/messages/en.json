@@ -109,6 +109,12 @@
       "failed": "The message could not be sent. Try again."
     }
   },
+  "Cv": {
+    "download": "Download CV",
+    "preparing": "Preparing the CV…",
+    "limited": "Too many downloads in a row. Try again later.",
+    "failed": "The CV could not be downloaded. Try again."
+  },
   "Notification": {
     "subject": "New message from the portfolio"
   },

@@ -15,16 +15,21 @@ export const RevealContact = () => {
   return (
     <div className={styles.reveal()}>
       {state.status !== 'shown' && (
-        <Button
-          tone="primary"
-          disabled={state.status === 'loading'}
-          onClick={() => {
-            journey.fire();
-            void reveal();
-          }}
-        >
-          {state.status === 'loading' ? t('revealing') : t('reveal')}
-        </Button>
+        <span className={styles.beacon({ class: state.status === 'loading' && 'before:hidden' })}>
+          <Button
+            tone="primary"
+            disabled={state.status === 'loading'}
+            className={styles.beaconButton({
+              class: state.status === 'loading' && 'after:hidden',
+            })}
+            onClick={() => {
+              journey.fire();
+              void reveal();
+            }}
+          >
+            {state.status === 'loading' ? t('revealing') : t('reveal')}
+          </Button>
+        </span>
       )}
       <div aria-live="polite">
         {state.status === 'shown' && (
