@@ -7,6 +7,7 @@ export const hologramBackdropStyles = tv({
     sky: 'size-full',
     stars: 'fill-ink-meta',
     globe: 'fill-none stroke-line',
+    detail: 'stroke-line-strong',
     live: 'absolute inset-0 motion-safe:animate-fade-in',
   },
 });

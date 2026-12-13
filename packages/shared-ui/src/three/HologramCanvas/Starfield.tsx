@@ -11,7 +11,14 @@ export const Starfield = ({ count, color }: StarfieldProps) => {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
-      <pointsMaterial color={color} size={0.045} transparent opacity={0.8} depthWrite={false} />
+      <pointsMaterial
+        color={color}
+        size={0.045}
+        transparent
+        opacity={0.8}
+        depthWrite={false}
+        fog={false}
+      />
     </points>
   );
 };

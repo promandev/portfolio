@@ -6,6 +6,7 @@ import { Effects } from '../shared/Effects';
 import { FrameGuard } from '../shared/FrameGuard';
 import { readPalette } from '../shared/palette';
 import { isSoftwareRenderer } from '../shared/renderer';
+import { DepthFade } from './DepthFade';
 import type { HologramCanvasProps } from './HologramCanvas.types';
 import { Parallax } from './Parallax';
 import { Planet } from './Planet';
@@ -29,6 +30,7 @@ export const HologramCanvas = ({ quality, paused }: HologramCanvasProps) => {
       }}
     >
       <color attach="background" args={[palette.void]} />
+      <DepthFade color={palette.void} />
       <Parallax depth={1.1}>
         <Starfield count={high ? 1400 : 450} color={palette.star} />
       </Parallax>
