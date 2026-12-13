@@ -18,6 +18,7 @@ const checks = [
   { path: '/es/bridge-control', status: 307 },
   // The contact details are only handed out to the button of the site.
   { path: '/api/contact/reveal', method: 'POST', status: 403 },
+  { path: '/api/cv/es', method: 'POST', status: 403 },
 ];
 const headers = ['content-security-policy', 'strict-transport-security', 'x-content-type-options'];
 

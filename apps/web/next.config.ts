@@ -55,6 +55,8 @@ const nextConfig: NextConfig = {
       { source: '/:locale/bridge-access', headers: hidden },
       { source: '/:locale/bridge-control/:path*', headers: hidden },
     ]),
+  // The CVs are read from disk when asked for, so their files go along with the route.
+  outputFileTracingIncludes: { '/api/cv/*': ['./src/server/cv/sealed/*'] },
   poweredByHeader: false,
   transpilePackages: [
     '@portfolio/auth',

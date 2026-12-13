@@ -1,5 +1,6 @@
 import { buttonStyles, HudFrame, ScrambleText, StatusLamp, Text } from '@portfolio/shared-ui';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { CvDownload } from '@/components/CvDownload';
 import { sentences } from '@/content/format';
 import { Link } from '@/i18n/navigation';
 import { sectionIds } from '@/sections';
@@ -51,6 +52,7 @@ export const Hero = async () => {
           <a href={`#${sectionIds.serviceRecord}`} className={buttonStyles({ tone: 'secondary' })}>
             {t('serviceRecord')}
           </a>
+          <CvDownload />
         </div>
       </div>
     </HudFrame>

@@ -8,6 +8,7 @@ work: the code is part of what it shows.
 - Public pages prerendered from the database, refreshed when the content is edited.
 - A panel behind a password and an authenticator code, to edit the content and read the messages.
 - Contact details that are in no page or script: the server hands them out on request, with limits.
+- A CV in the language of the page, kept encrypted in the repository and handed out the same way.
 - A query terminal that answers about the profile in the browser, with no AI model.
 - A 3D backdrop that is loaded only where it runs well, and never carries information.
 
@@ -73,8 +74,9 @@ set, both steps do nothing.
 
 1. Create the Vercel project with `apps/web` as its root directory.
 2. Set in Vercel: `DATABASE_URL`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`,
-   `IP_HASH_SECRET`, `CONTACT_EMAIL`, `CONTACT_PHONE`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`,
-   `ADMIN_EMAIL`, `NEXT_PUBLIC_SITE_URL` and, for message notifications, `RESEND_API_KEY`.
+   `IP_HASH_SECRET`, `CONTACT_EMAIL`, `CONTACT_PHONE`, `CV_KEY`, `BETTER_AUTH_SECRET`,
+   `BETTER_AUTH_URL`, `ADMIN_EMAIL`, `NEXT_PUBLIC_SITE_URL` and, for message notifications,
+   `RESEND_API_KEY`.
 3. Set as GitHub secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`,
    `PRODUCTION_DATABASE_URL`, `PRODUCTION_DATABASE_URL_UNPOOLED`, `PREVIEW_DATABASE_URL`,
    `CONTACT_EMAIL` and `CONTACT_PHONE` (the last two are only used to search the build for them).

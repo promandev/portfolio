@@ -15,6 +15,13 @@ export const hashingEnv = () => read({ IP_HASH_SECRET: z.string().min(16) });
 
 export const contactEnv = () => read({ CONTACT_EMAIL: z.email(), CONTACT_PHONE: text });
 
+export const cvEnv = () =>
+  read({
+    CV_KEY: z.base64().refine((key) => Buffer.from(key, 'base64').length === 32, {
+      error: 'CV_KEY must be 32 bytes in base64',
+    }),
+  });
+
 export const authEnv = () =>
   read({
     BETTER_AUTH_SECRET: z.string().min(32),

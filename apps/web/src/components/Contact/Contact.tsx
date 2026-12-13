@@ -1,5 +1,6 @@
 import { HudFrame, Legend, Text } from '@portfolio/shared-ui';
 import { getTranslations } from 'next-intl/server';
+import { CvDownload } from '@/components/CvDownload';
 import { Link } from '@/i18n/navigation';
 import { sectionIds } from '@/sections';
 import { getSiteContent } from '@/server/content';
@@ -21,6 +22,7 @@ export const Contact = async () => {
         <div>
           <Text variant="lead">{t('intro')}</Text>
           <RevealContact />
+          <CvDownload className={styles.cv()} />
           <p className={styles.noScript()}>{t('noScript')}</p>
           <p className={styles.links()}>
             <a href={profile.linkedinUrl} rel="me noopener" className={styles.link()}>

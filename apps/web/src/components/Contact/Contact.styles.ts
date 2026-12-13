@@ -8,6 +8,7 @@ export const contactStyles = tv({
     links: 'mt-6 flex flex-wrap gap-x-6 gap-y-2',
     link: 'inline-flex min-h-11 items-center text-ink underline decoration-amber/60 hover:text-amber-ink hover:decoration-amber',
     reveal: 'mt-6 noscript:hidden',
+    cv: 'mt-4 items-start',
     details: 'mt-4 flex flex-col gap-1 font-mono text-base',
     status: 'mt-3 text-amber-ink',
     form: 'flex flex-col gap-4 noscript:hidden',
