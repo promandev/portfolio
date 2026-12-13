@@ -16,7 +16,7 @@ const ProjectLinks = ({ projects }: { projects: IndexedProject[] }) => {
       {projects.map(({ slug, name }) => (
         <li key={slug}>
           <Link
-            href={`/proyectos/${slug}`}
+            href={{ pathname: '/projects/[slug]', params: { slug } }}
             scroll={false}
             prefetch={false}
             className={styles.link()}
@@ -117,7 +117,7 @@ export const ReplyView = ({ reply }: { reply: Reply }) => {
             <p>{technologies.join(', ')}</p>
             <p>
               <Link
-                href={`/proyectos/${slug}`}
+                href={{ pathname: '/projects/[slug]', params: { slug } }}
                 scroll={false}
                 prefetch={false}
                 className={styles.link()}

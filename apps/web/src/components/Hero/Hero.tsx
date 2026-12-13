@@ -41,7 +41,7 @@ export const Hero = async () => {
         <div className={styles.actions()}>
           {featured && (
             <Link
-              href={`/proyectos/${featured.slug}`}
+              href={{ pathname: '/projects/[slug]', params: { slug: featured.slug } }}
               scroll={false}
               className={buttonStyles({ tone: 'primary' })}
             >

@@ -41,7 +41,12 @@ export const EntryForm = ({ section, id, values, employers }: EntryFormProps) =>
       (result) => {
         // A full load, so that the list and the next new form start fresh.
         if (result.status === 'ok' && id === null) {
-          window.location.assign(getPathname({ locale, href: `/bridge-control/${section}` }));
+          window.location.assign(
+            getPathname({
+              locale,
+              href: { pathname: '/bridge-control/[section]', params: { section } },
+            }),
+          );
         }
       },
     );

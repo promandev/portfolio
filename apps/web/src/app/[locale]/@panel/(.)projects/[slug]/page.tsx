@@ -9,7 +9,7 @@ export async function generateStaticParams() {
 }
 
 // Followed from within the site, a project opens over the page the visitor was reading.
-export default async function ProjectPanel({ params }: PageProps<'/[locale]/proyectos/[slug]'>) {
+export default async function ProjectPanel({ params }: PageProps<'/[locale]/projects/[slug]'>) {
   const { slug } = await params;
   const t = await getTranslations('Projects');
 

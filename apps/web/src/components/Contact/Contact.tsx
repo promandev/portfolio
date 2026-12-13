@@ -29,7 +29,7 @@ export const Contact = async () => {
             <a href={profile.githubUrl} rel="me noopener" className={styles.link()}>
               {t('github')}
             </a>
-            <Link href="/privacidad" className={styles.link()}>
+            <Link href="/privacy" className={styles.link()}>
               {t('privacy')}
             </Link>
           </p>

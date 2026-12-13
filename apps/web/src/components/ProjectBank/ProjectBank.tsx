@@ -1,7 +1,8 @@
 import { HudFrame, Legend, SectorCard } from '@portfolio/shared-ui';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { formatPeriod, sectorNumber } from '@/content/format';
-import { Link } from '@/i18n/navigation';
+import Link from 'next/link';
+import { projectPath } from '@/i18n/navigation';
 import { sectionIds } from '@/sections';
 import { getSiteContent } from '@/server/content';
 import { projectBankStyles } from './ProjectBank.styles';
@@ -27,7 +28,7 @@ export const ProjectBank = async () => {
           <li key={project.slug}>
             <SectorCard
               as={Link}
-              href={`/proyectos/${project.slug}`}
+              href={projectPath(locale, project.slug)}
               scroll={false}
               prefetch={false}
               name={project.client[locale]}

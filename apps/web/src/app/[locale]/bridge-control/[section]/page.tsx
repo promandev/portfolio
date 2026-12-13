@@ -34,7 +34,10 @@ const Section = async ({ params }: { params: Params }) => {
   return (
     <AdminPlate title={title}>
       {many && (
-        <Link href={`/bridge-control/${section}/new`} className={cmsStyles().link()}>
+        <Link
+          href={{ pathname: '/bridge-control/[section]/[id]', params: { section, id: 'new' } }}
+          className={cmsStyles().link()}
+        >
           {t('new')}
         </Link>
       )}
