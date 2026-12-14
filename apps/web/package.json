@@ -20,6 +20,7 @@
     "@portfolio/shared-ui": "workspace:*",
     "@upstash/ratelimit": "catalog:",
     "@upstash/redis": "catalog:",
+    "@vercel/analytics": "catalog:",
     "@vercel/functions": "catalog:",
     "better-auth": "catalog:",
     "next": "catalog:",

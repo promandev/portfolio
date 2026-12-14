@@ -124,17 +124,17 @@
     "controllerTitle": "Who is responsible",
     "controller": "{name}, the author of this site. For any question about your data, use the form or the contact button on the home page.",
     "dataTitle": "What is collected",
-    "data": "If you send the form, your name, your email and the message. To stop abuse, sending it or asking for the contact details turns your IP address into an irreversible code; the address itself is not stored. The hosting provider keeps its own technical logs.",
+    "data": "If you send the form, your name, your email and the message. To stop abuse, sending it or asking for the contact details turns your IP address into an irreversible code; the address itself is not stored. The hosting provider keeps its own technical logs. To know what gets visited, Vercel counts visits without cookies: page, referrer, country, browser and type of device, without identifying you.",
     "purposeTitle": "What for, and on what basis",
-    "purpose": "Only to reply to you, because you ask for it by writing, and to protect the site, as a legitimate interest. It is not used for advertising or shared with anyone.",
+    "purpose": "Only to reply to you, because you ask for it by writing, and to protect the site and measure its use, as a legitimate interest. It is not used for advertising or shared with anyone.",
     "processorsTitle": "Who processes it on my behalf",
-    "processors": "Vercel (hosting), Neon (database), Upstash (request limits) and Resend (email notice of new messages).",
+    "processors": "Vercel (hosting and visit statistics), Neon (database), Upstash (request limits) and Resend (email notice of new messages).",
     "retentionTitle": "For how long",
     "retention": "Messages are kept while they serve the conversation and deleted when you ask. The request limit counters expire within a day.",
     "rightsTitle": "Your rights",
     "rights": "You can ask to see your data, correct it, delete it or object to its use. If you are not satisfied, you can complain to the Spanish Data Protection Agency.",
     "storageTitle": "Cookies and storage",
-    "storage": "No analytics or advertising. Your browser may keep a cookie to remember the language and, while the tab lasts, whether you have seen the boot sequence and turned the sound on."
+    "storage": "No advertising. The visit statistics use no cookies. Your browser may keep a cookie to remember the language and, while the tab lasts, whether you have seen the boot sequence and turned the sound on."
   },
   "Footer": {
     "rights": "© {name}",

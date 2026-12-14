@@ -124,17 +124,17 @@
     "controllerTitle": "Quién es responsable",
     "controller": "{name}, autor de este sitio. Para cualquier cuestión sobre tus datos, usa el formulario o el botón de contacto de la página principal.",
     "dataTitle": "Qué se recoge",
-    "data": "Si envías el formulario, tu nombre, tu email y el mensaje. Para frenar abusos, al enviarlo o al pedir los datos de contacto se calcula a partir de tu dirección IP un código irreversible; la dirección en sí no se guarda. El proveedor de alojamiento conserva sus propios registros técnicos.",
+    "data": "Si envías el formulario, tu nombre, tu email y el mensaje. Para frenar abusos, al enviarlo o al pedir los datos de contacto se calcula a partir de tu dirección IP un código irreversible; la dirección en sí no se guarda. El proveedor de alojamiento conserva sus propios registros técnicos. Para saber qué se visita, Vercel cuenta las visitas sin cookies: página, procedencia, país, navegador y tipo de dispositivo, sin identificarte.",
     "purposeTitle": "Para qué y con qué base",
-    "purpose": "Solo para responderte, porque tú lo pides al escribir, y para proteger el sitio, por interés legítimo. No se usa para publicidad ni se cede a nadie.",
+    "purpose": "Solo para responderte, porque tú lo pides al escribir, y para proteger el sitio y medir su uso, por interés legítimo. No se usa para publicidad ni se cede a nadie.",
     "processorsTitle": "Quién lo trata por encargo",
-    "processors": "Vercel (alojamiento), Neon (base de datos), Upstash (límite de peticiones) y Resend (aviso por email de los mensajes nuevos).",
+    "processors": "Vercel (alojamiento y estadísticas de visitas), Neon (base de datos), Upstash (límite de peticiones) y Resend (aviso por email de los mensajes nuevos).",
     "retentionTitle": "Cuánto tiempo",
     "retention": "Los mensajes se conservan mientras sirvan para la conversación y se borran cuando lo pidas. Los contadores del límite de peticiones caducan en un día.",
     "rightsTitle": "Tus derechos",
     "rights": "Puedes pedir acceder a tus datos, corregirlos, borrarlos u oponerte a su tratamiento. Si no quedas conforme, puedes reclamar ante la Agencia Española de Protección de Datos.",
     "storageTitle": "Cookies y almacenamiento",
-    "storage": "Sin analítica ni publicidad. El navegador puede guardar una cookie para recordar el idioma y, mientras dure la pestaña, si ya viste el arranque y si activaste el sonido."
+    "storage": "Sin publicidad. Las estadísticas de visitas no usan cookies. El navegador puede guardar una cookie para recordar el idioma y, mientras dure la pestaña, si ya viste el arranque y si activaste el sonido."
   },
   "Footer": {
     "rights": "© {name}",

@@ -4,6 +4,7 @@ import { Barlow, JetBrains_Mono, Rajdhani } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
+import { Analytics } from '@/components/Analytics';
 import { Assistant } from '@/components/Assistant';
 import { PageBackdrop } from '@/components/Backdrop';
 import { Footer } from '@/components/Footer';
@@ -83,6 +84,8 @@ export default async function LocaleLayout({ children, panel }: LayoutProps<'/[l
             <Assistant />
           </Suspense>
         </NextIntlClientProvider>
+        {/* Its script only exists on Vercel. */}
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );
