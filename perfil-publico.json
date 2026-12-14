@@ -234,7 +234,23 @@
             }
           ]
         }
-      ]
+      ],
+      "crossProjectNote": {
+        "id": "hiberus-note",
+        "text": "React, Next.js and TypeScript, Node.js, decoupled CMS (Drupal, JSON:API), modular architectures and shared packages, unit and end-to-end testing, performance and production support.",
+        "text_es": "React, Next.js y TypeScript, Node.js, CMS desacoplado (Drupal, JSON:API), arquitecturas modulares y paquetes compartidos, tests unitarios y end-to-end, rendimiento y soporte en producción.",
+        "tags": [
+          "react",
+          "nextjs",
+          "typescript",
+          "nodejs",
+          "drupal",
+          "modular",
+          "testing",
+          "performance",
+          "production"
+        ]
+      }
     },
     {
       "id": "sade",
@@ -522,8 +538,8 @@
       ],
       "crossProjectNote": {
         "id": "sade-note",
-        "text": "Across projects: PWAs and microfrontends, Redux / Context API, the start of a design system with Storybook, unit testing with Jest and React Testing Library, SOLID principles, Scrum.",
-        "text_es": "En varios proyectos: PWAs y microfrontends, Redux / Context API, el arranque de un design system con Storybook, tests unitarios con Jest y React Testing Library, principios SOLID, Scrum.",
+        "text": "PWAs and microfrontends, Redux / Context API, the start of a design system with Storybook, unit testing with Jest and React Testing Library, SOLID principles, Scrum.",
+        "text_es": "PWAs y microfrontends, Redux / Context API, el arranque de un design system con Storybook, tests unitarios con Jest y React Testing Library, principios SOLID, Scrum.",
         "tags": [
           "pwa",
           "microfrontends",
@@ -548,7 +564,7 @@
           "id": "annefrank",
           "client": "Anne Frank knowledge platform",
           "client_es": "Plataforma de conocimiento sobre Anne Frank",
-          "role": "",
+          "role": "Software Development Engineer",
           "years": "2019",
           "bullets": [
             {
@@ -585,7 +601,19 @@
             }
           ]
         }
-      ]
+      ],
+      "crossProjectNote": {
+        "id": "plainconcepts-note",
+        "text": "Started as a vocational training intern and was hired as a developer. React, TypeScript and MobX on the frontend, with the ASP.NET Core backend running locally in Docker.",
+        "text_es": "Empecé como becario en prácticas de FP y me contrataron como desarrollador. React, TypeScript y MobX en el frontend, con el backend ASP.NET Core en local sobre Docker.",
+        "tags": [
+          "react",
+          "typescript",
+          "mobx",
+          "docker",
+          "intern-to-hire"
+        ]
+      }
     }
   ],
   "personalProject": {

@@ -11,7 +11,9 @@ export const serviceEntryStyles = tv({
     role: 'mt-1 text-ink',
     location: 'font-mono text-xs text-ink-meta',
     projects: 'mt-3 divide-y divide-line border-t border-line',
-    project: 'grid gap-x-4 py-2 tablet:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_auto]',
+    // The dates keep a fixed width: every row is its own grid, and the columns have to match.
+    project:
+      'grid gap-x-4 py-2 tablet:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_11rem] tablet:items-baseline',
     client: 'font-display text-lg leading-tight font-bold text-ink',
     projectRole: 'text-sm text-ink-soft',
     projectPeriod: 'font-mono text-xs tabular-nums text-amber-ink/85 tablet:text-right',

@@ -35,9 +35,12 @@ export const ProjectBank = async () => {
               prefetch={false}
               name={project.client[locale]}
               detail={[
-                project.role?.[locale] ?? t('personalRole'),
+                // Only a project with no employer is a personal one.
+                project.role?.[locale] ?? (project.employer ? null : t('personalRole')),
                 project.employer ?? t('personalEmployer'),
-              ].join(' · ')}
+              ]
+                .filter(Boolean)
+                .join(' · ')}
               period={formatPeriod(project.period, locale, t('present'))}
               number={sectorNumber(index)}
               lit={index === 0}
