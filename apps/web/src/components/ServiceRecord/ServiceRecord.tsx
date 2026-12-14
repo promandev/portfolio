@@ -13,6 +13,7 @@ export const ServiceRecord = async () => {
   const styles = serviceRecordStyles();
   const titleId = `${sectionIds.serviceRecord}-title`;
   const present = t('present');
+  const previous = profile.previousExperienceText[locale];
 
   return (
     <div id={sectionIds.serviceRecord} className={styles.section()}>
@@ -40,39 +41,45 @@ export const ServiceRecord = async () => {
         </ol>
       </HudFrame>
       <div className={styles.aside()}>
-        <HudFrame aria-labelledby="education-title">
-          <Legend scramble id="education-title">
-            {sections('education')}
-          </Legend>
-          <ul className={styles.studies()}>
-            {education.map((study) => (
-              <li key={study.id}>
-                <h3 className={styles.studyTitle()}>{study.title[locale]}</h3>
-                <Text variant="meta">
-                  {[study.place, formatPeriod(study.period, locale, present)].join(' · ')}
-                </Text>
-              </li>
-            ))}
-          </ul>
-        </HudFrame>
-        <HudFrame aria-labelledby="languages-title">
-          <Legend scramble id="languages-title">
-            {sections('languages')}
-          </Legend>
-          <ul className={styles.languages()}>
-            {languages.map(({ id, name, level }) => (
-              <li key={id} className={styles.language()}>
-                {[name[locale], level[locale]].join(' · ')}
-              </li>
-            ))}
-          </ul>
-        </HudFrame>
-        <HudFrame aria-labelledby="previous-title">
-          <Legend scramble id="previous-title">
-            {profile.previousExperienceLabel[locale]}
-          </Legend>
-          <Text className={styles.previous()}>{profile.previousExperienceText[locale]}</Text>
-        </HudFrame>
+        {education.length > 0 && (
+          <HudFrame aria-labelledby="education-title">
+            <Legend scramble id="education-title">
+              {sections('education')}
+            </Legend>
+            <ul className={styles.studies()}>
+              {education.map((study) => (
+                <li key={study.id}>
+                  <h3 className={styles.studyTitle()}>{study.title[locale]}</h3>
+                  <Text variant="meta">
+                    {[study.place, formatPeriod(study.period, locale, present)].join(' · ')}
+                  </Text>
+                </li>
+              ))}
+            </ul>
+          </HudFrame>
+        )}
+        {languages.length > 0 && (
+          <HudFrame aria-labelledby="languages-title">
+            <Legend scramble id="languages-title">
+              {sections('languages')}
+            </Legend>
+            <ul className={styles.languages()}>
+              {languages.map(({ id, name, level }) => (
+                <li key={id} className={styles.language()}>
+                  {[name[locale], level[locale]].join(' · ')}
+                </li>
+              ))}
+            </ul>
+          </HudFrame>
+        )}
+        {previous && (
+          <HudFrame aria-labelledby="previous-title">
+            <Legend scramble id="previous-title">
+              {profile.previousExperienceLabel[locale]}
+            </Legend>
+            <Text className={styles.previous()}>{previous}</Text>
+          </HudFrame>
+        )}
       </div>
     </div>
   );

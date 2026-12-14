@@ -15,15 +15,16 @@ export const text = (max = 200) =>
 
 export const localized = (max = 200) => z.object({ es: text(max), en: text(max) });
 
-// Left empty in both languages it is nothing; written in one, the other is asked for.
+// It may be empty in both languages; written in one, the other is asked for.
+export const bothOrNeither = (max = 200) =>
+  z.object({ es: optionalText(max), en: optionalText(max) }).superRefine(({ es, en }, context) => {
+    if (es && !en) context.addIssue({ code: 'custom', message: 'required', path: ['en'] });
+    if (en && !es) context.addIssue({ code: 'custom', message: 'required', path: ['es'] });
+  });
+
+// Left empty it is nothing.
 export const optionalLocalized = (max = 200) =>
-  z
-    .object({ es: optionalText(max), en: optionalText(max) })
-    .superRefine(({ es, en }, context) => {
-      if (es && !en) context.addIssue({ code: 'custom', message: 'required', path: ['en'] });
-      if (en && !es) context.addIssue({ code: 'custom', message: 'required', path: ['es'] });
-    })
-    .transform((value): LocalizedText | null => (value.es ? value : null));
+  bothOrNeither(max).transform((value): LocalizedText | null => (value.es ? value : null));
 
 const webAddress = z.url({ protocol: /^https?$/ });
 const isWebAddress = (value: string) => webAddress.safeParse(value).success;
