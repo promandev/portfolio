@@ -13,7 +13,7 @@ import { glowDisc, glowPoints } from './utils/glow';
 
 type SkyProps = {
   stars: number;
-  colors: { star: string; warm: string; haze: string };
+  colors: { star: string; hot: string; edge: string };
 };
 
 const radius = 300;
@@ -29,7 +29,7 @@ export const Sky = ({ stars, colors }: SkyProps) => {
   const field = useMemo(() => {
     const random = seededRandom(1977);
     const cool = new Color(colors.star);
-    const warm = new Color(colors.warm);
+    const warm = new Color(colors.hot);
     const positions = new Float32Array(stars * 3);
     const sizes = new Float32Array(stars);
     const strengths = new Float32Array(stars);
@@ -63,7 +63,7 @@ export const Sky = ({ stars, colors }: SkyProps) => {
   // The haze glows over the far walls instead of hiding behind them: it is the light the run is
   // heading into.
   const hazeMaterial = useMemo(() => {
-    const material = glowDisc(colors.haze, 0.16);
+    const material = glowDisc(colors.edge, 0.16);
     material.depthTest = false;
     return material;
   }, [colors]);

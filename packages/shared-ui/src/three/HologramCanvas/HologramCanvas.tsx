@@ -6,11 +6,14 @@ import { Effects } from '../shared/Effects';
 import { FrameGuard } from '../shared/FrameGuard';
 import { readPalette } from '../shared/palette';
 import { isSoftwareRenderer } from '../shared/renderer';
+import { quietKnownNotices } from '../shared/threeConsole';
 import { DepthFade } from './DepthFade';
 import type { HologramCanvasProps } from './HologramCanvas.types';
 import { Parallax } from './Parallax';
 import { Planet } from './Planet';
 import { Starfield } from './Starfield';
+
+quietKnownNotices();
 
 export const HologramCanvas = ({ quality, paused }: HologramCanvasProps) => {
   const [palette] = useState(readPalette);

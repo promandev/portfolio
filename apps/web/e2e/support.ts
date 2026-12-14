@@ -42,6 +42,28 @@ export const countDrawCalls = (page: Page) =>
     Object.defineProperty(window, 'drawCalls', { get: () => calls });
   });
 
+// Counts the buffers and shader programs handed to the graphics card, from outside the app too.
+export const countGpuObjects = (page: Page) =>
+  page.addInitScript(() => {
+    let objects = 0;
+    const prototype = WebGL2RenderingContext.prototype as unknown as Record<
+      string,
+      (this: WebGL2RenderingContext) => unknown
+    >;
+
+    for (const name of ['createBuffer', 'createProgram']) {
+      const create = prototype[name];
+      prototype[name] = function () {
+        objects += 1;
+        return create?.apply(this);
+      };
+    }
+    Object.defineProperty(window, 'gpuObjects', { get: () => objects });
+  });
+
+export const gpuObjects = (page: Page) =>
+  page.evaluate(() => (window as unknown as { gpuObjects: number }).gpuObjects);
+
 export const drawCallsDuring = async (page: Page, milliseconds: number) => {
   const read = () => page.evaluate(() => (window as unknown as { drawCalls: number }).drawCalls);
   const before = await read();

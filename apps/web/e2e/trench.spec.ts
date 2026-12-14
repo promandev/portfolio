@@ -4,7 +4,9 @@ import {
   auditor,
   collectScripts,
   countDrawCalls,
+  countGpuObjects,
   drawCallsDuring,
+  gpuObjects,
   skipBoot,
   startScene,
 } from './support';
@@ -72,6 +74,7 @@ test.describe('with the scene', () => {
 
   test.beforeEach(async ({ page }) => {
     await countDrawCalls(page);
+    await countGpuObjects(page);
     await page.goto('/es');
     await startScene(page);
     await expect.poll(() => drawCallsDuring(page, 800)).toBe(0);
@@ -93,6 +96,26 @@ test.describe('with the scene', () => {
     });
     await scrollToFraction(page, 0.7);
     await expect.poll(() => drawCallsDuring(page, 1000)).toBe(0);
+  });
+
+  test('redraws with what it already had when the tab comes back', async ({ page }) => {
+    const show = (state: 'hidden' | 'visible') =>
+      page.evaluate((value) => {
+        Object.defineProperty(document, 'visibilityState', {
+          configurable: true,
+          get: () => value,
+        });
+        document.dispatchEvent(new Event('visibilitychange'));
+      }, state);
+    const before = await gpuObjects(page);
+
+    await show('hidden');
+    await page.waitForTimeout(300);
+    const redraw = drawCallsDuring(page, 800);
+    await show('visible');
+
+    expect(await redraw).toBeGreaterThan(0);
+    expect(await gpuObjects(page)).toBe(before);
   });
 
   test('keeps the page scrolling natively: Page Down and the section links', async ({ page }) => {

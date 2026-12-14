@@ -5,6 +5,7 @@ import { useMemo, useRef, useState } from 'react';
 import { FrameGuard } from '../shared/FrameGuard';
 import { readPalette } from '../shared/palette';
 import { isSoftwareRenderer } from '../shared/renderer';
+import { quietKnownNotices } from '../shared/threeConsole';
 import { Bolts } from './Bolts';
 import { CameraRig } from './CameraRig';
 import { Shot } from './Shot';
@@ -19,6 +20,8 @@ import { trenchSceneStyles } from './TrenchScene.styles';
 import { createFlight } from './utils/flight';
 import { flight as course } from './utils/path';
 import { buildModule, trench } from './utils/trench';
+
+quietKnownNotices();
 
 export const TrenchScene = ({ quality, paused, journey }: TrenchSceneProps) => {
   const [palette] = useState(readPalette);
@@ -63,10 +66,8 @@ export const TrenchScene = ({ quality, paused, journey }: TrenchSceneProps) => {
       <color attach="background" args={[palette.void]} />
       <fog attach="fog" args={[palette.void, 12, 165]} />
       <CameraRig journey={journey} flightRef={flightRef} paused={paused} brisk={slow} />
-      <Sky
-        stars={high ? 700 : 350}
-        colors={{ star: colors.star, warm: colors.hot, haze: colors.edge }}
-      />
+      {/* The same object on every render: the sky and the shot rebuild themselves for a new one. */}
+      <Sky stars={high ? 700 : 350} colors={colors} />
       <Trench modules={modules} flightRef={flightRef} slots={high ? 4 : 3} colors={colors} />
       <Streaks flightRef={flightRef} count={high ? 160 : 90} color={colors.hot} />
       <Turrets colors={colors} />
@@ -76,11 +77,7 @@ export const TrenchScene = ({ quality, paused, journey }: TrenchSceneProps) => {
         firing={!software}
       />
       <Target journey={journey} colors={colors} />
-      <Shot
-        journey={journey}
-        flightRef={flightRef}
-        colors={{ bolt: colors.lock, blast: colors.lock }}
-      />
+      <Shot journey={journey} flightRef={flightRef} colors={colors} />
       {high && <TrenchEffects flightRef={flightRef} />}
       {high && (
         <FrameGuard
