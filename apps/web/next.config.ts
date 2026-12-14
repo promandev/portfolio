@@ -24,7 +24,9 @@ const contentSecurityPolicy = [
   `script-src 'self' 'unsafe-inline'${development ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
-  "font-src 'self'",
+  // Browser extensions add fonts of their own to the page as data: addresses. Such a font carries
+  // its bytes with it, so allowing it opens no connection to anywhere.
+  "font-src 'self' data:",
   "connect-src 'self'",
   "worker-src 'self' blob:",
   "object-src 'none'",
