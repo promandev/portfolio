@@ -24,7 +24,7 @@ import { targetDepth, trench } from './utils/trench';
 type ShotProps = {
   journey: Journey;
   flightRef: RefObject<FlightState>;
-  colors: { bolt: string; blast: string };
+  colors: { lock: string };
 };
 
 // The shot flies for `travel` seconds; the hit then flashes and its rings spread until `done`.
@@ -73,13 +73,13 @@ export const Shot = ({ journey, flightRef, colors }: ShotProps) => {
   );
   const materials = useMemo(
     () => ({
-      bolt: new MeshBasicMaterial({ color: colors.bolt, fog: false }),
-      flash: Object.assign(glowDisc(colors.blast, 0), { depthTest: false }),
+      bolt: new MeshBasicMaterial({ color: colors.lock, fog: false }),
+      flash: Object.assign(glowDisc(colors.lock, 0), { depthTest: false }),
       waves: Array.from(
         { length: rings },
         () =>
           new LineBasicMaterial({
-            color: colors.bolt,
+            color: colors.lock,
             transparent: true,
             blending: AdditiveBlending,
             depthWrite: false,
