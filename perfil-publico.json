@@ -254,8 +254,8 @@
           "bullets": [
             {
               "id": "aliseda-1",
-              "text": "Built the new real-estate portal and management dashboard used by both internal staff and end clients, turning complex business rules into maintainable frontend logic.",
-              "text_es": "Desarrollé el nuevo portal inmobiliario y el panel de gestión que usan tanto el personal interno como los clientes finales, trasladando reglas de negocio complejas a lógica frontend mantenible.",
+              "text": "Took part in building the new real-estate portal and management dashboard used by both internal staff and end clients, turning complex business rules into maintainable frontend logic.",
+              "text_es": "Participé en el desarrollo del nuevo portal inmobiliario y el panel de gestión que usan tanto el personal interno como los clientes finales, trasladando reglas de negocio complejas a lógica frontend mantenible.",
               "tags": [
                 "react",
                 "dashboard",
@@ -264,14 +264,51 @@
             },
             {
               "id": "aliseda-2",
-              "text": "Worked on a **microfrontend** architecture for the PWA: each module was an independent frontend, consumed as a package by a host application.",
-              "text_es": "Trabajé en una arquitectura de **microfrontends** para la PWA: cada módulo era un frontal independiente que se consumía como package desde un frontal principal.",
+              "text": "Worked on a **microfrontend** architecture for the PWA (React, TypeScript, Vite): each module was an independent frontend, consumed as a package by a host application, on a shared framework with Azure AD sign-in.",
+              "text_es": "Trabajé en una arquitectura de **microfrontends** para la PWA (React, TypeScript, Vite): cada módulo era un frontal independiente que se consumía como package desde un frontal principal, sobre un framework compartido con inicio de sesión en Azure AD.",
               "tags": [
                 "microfrontends",
                 "pwa",
                 "architecture",
                 "modular",
-                "react"
+                "react",
+                "typescript",
+                "vite",
+                "msal"
+              ]
+            },
+            {
+              "id": "aliseda-3",
+              "text": "Developed features in the **asset price-management module** (Redux Toolkit, Carbon Design System): rental and sale data with price history, floor areas, comparables, manual asset registration and role-based field validation.",
+              "text_es": "Desarrollé funcionalidades en el **módulo de gestión de precios de activos** (Redux Toolkit, Carbon Design System): datos de alquiler y venta con histórico de precios, superficies, comparables, alta manual de activos y validación de campos según el rol.",
+              "tags": [
+                "react",
+                "typescript",
+                "redux",
+                "carbon",
+                "business-logic",
+                "dashboard",
+                "real-estate"
+              ]
+            },
+            {
+              "id": "aliseda-4",
+              "text": "Extended the image management of assets and comparables (upload form, filtering and ordering) on state shared through React Context.",
+              "text_es": "Amplié la gestión de imágenes de activos y comparables (formulario de carga, filtrado y ordenación) sobre un estado compartido con React Context.",
+              "tags": [
+                "react",
+                "context-api",
+                "state-management"
+              ]
+            },
+            {
+              "id": "aliseda-5",
+              "text": "Contributed to other modules of the platform: filters, selection and detail modal in messaging, the start of the invoicing view, user-role administration, and loading and read-only states.",
+              "text_es": "Colaboré en otros módulos de la plataforma: filtros, selección y modal de detalle en mensajería, el arranque de la vista de facturación, administración de roles de usuario y estados de carga y de solo lectura.",
+              "tags": [
+                "react",
+                "microfrontends",
+                "collaboration"
               ]
             }
           ]
@@ -280,7 +317,7 @@
           "id": "axpo",
           "client": "AXPO",
           "role": "Frontend Lead",
-          "years": "2023 -- 2024",
+          "years": "2023",
           "bullets": [
             {
               "id": "axpo-1",
@@ -294,13 +331,78 @@
               ]
             },
             {
-              "id": "axpo-2",
-              "text": "Built an in-app **canvas editor** so users could draw single-line electrical diagrams inside the application.",
-              "text_es": "Desarrollé un **editor sobre canvas** integrado en la aplicación para que los usuarios dibujaran esquemas eléctricos unifilares.",
+              "id": "axpo-6",
+              "text": "Built most of the **electricity-market operations platform** running at the client (React, TypeScript, Redux): positions dashboard, intraday-market offers and strategies, forecasts and availabilities, maintenance plans, and invoicing and settlements.",
+              "text_es": "Desarrollé la mayor parte de la **plataforma de operación en el mercado eléctrico** en producción en el cliente (React, TypeScript, Redux): dashboard de posiciones, ofertas y estrategias del mercado intradiario, previsiones y disponibilidades, planes de mantenimiento, y facturación y liquidaciones.",
               "tags": [
-                "canvas",
+                "react",
+                "typescript",
+                "redux",
+                "energy",
+                "dashboard",
+                "data-heavy",
+                "websockets"
+              ]
+            },
+            {
+              "id": "axpo-7",
+              "text": "Created **spreadsheet-style data entry** with Handsontable for forecasts and availabilities, with Excel templates for import and export, validations and Plotly charts.",
+              "text_es": "Creé la **edición de datos tipo hoja de cálculo** con Handsontable para previsiones y disponibilidades, con plantillas Excel para importar y exportar, validaciones y gráficas con Plotly.",
+              "tags": [
+                "handsontable",
+                "plotly",
+                "excel",
+                "data-entry",
+                "data-visualization"
+              ]
+            },
+            {
+              "id": "axpo-2",
+              "text": "Built the first version of an in-app **single-line electrical diagram editor** with React Flow: drag-and-drop components, reconnectable links, view and edit modes, and saving and restoring diagrams.",
+              "text_es": "Desarrollé la primera versión de un **editor de esquemas eléctricos unifilares** integrado en la aplicación, con React Flow: componentes arrastrables, conexiones reeditables, modos de vista y edición, y guardado y recuperación de los esquemas.",
+              "tags": [
+                "react-flow",
+                "diagram-editor",
                 "custom-ui",
                 "react"
+              ]
+            },
+            {
+              "id": "axpo-3",
+              "text": "Moved the frontend to a **modular architecture**: a host PWA and feature modules on a shared framework and component library, packaged with Rollup.",
+              "text_es": "Llevé el frontend a una **arquitectura modular**: una PWA principal y módulos funcionales sobre un framework y una librería de componentes compartidos, empaquetados con Rollup.",
+              "tags": [
+                "architecture",
+                "modular",
+                "microfrontends",
+                "pwa",
+                "rollup",
+                "react",
+                "typescript"
+              ]
+            },
+            {
+              "id": "axpo-4",
+              "text": "Implemented **ADFS single sign-on** alongside user/password login, and built the dashboard filters on a Redux Toolkit and Axios data layer, with map views on Google Maps.",
+              "text_es": "Implementé el **inicio de sesión único con ADFS** junto al acceso con usuario y contraseña, y desarrollé los filtros del dashboard sobre una capa de datos con Redux Toolkit y Axios, con vistas de mapa en Google Maps.",
+              "tags": [
+                "adfs",
+                "authentication",
+                "redux",
+                "google-maps",
+                "api",
+                "react"
+              ]
+            },
+            {
+              "id": "axpo-5",
+              "text": "Wrote unit tests with **Jest and React Testing Library** for both the production platform and the new host app (components, API services and store), and set up the Docker build of the new app.",
+              "text_es": "Escribí tests unitarios con **Jest y React Testing Library** tanto en la plataforma en producción como en la nueva aplicación principal (componentes, servicios de API y store), y preparé el build con Docker de la nueva.",
+              "tags": [
+                "testing",
+                "jest",
+                "rtl",
+                "docker"
               ]
             }
           ]
@@ -320,6 +422,52 @@
                 "react",
                 "internal-tools"
               ]
+            },
+            {
+              "id": "inday-2",
+              "text": "Set up the application from the first commit: **React** with Context API and Material UI, **Azure AD sign-in (MSAL)** with silent token renewal, deployed on Azure Static Web Apps.",
+              "text_es": "Monté la aplicación desde el primer commit: **React** con Context API y Material UI, **inicio de sesión con Azure AD (MSAL)** con renovación silenciosa del token y despliegue en Azure Static Web Apps.",
+              "tags": [
+                "react",
+                "context-api",
+                "mui",
+                "msal",
+                "authentication",
+                "azure",
+                "greenfield"
+              ]
+            },
+            {
+              "id": "inday-3",
+              "text": "Developed clock-in and workday logging, incidence reports, holiday calendars and the management of customers, projects and employee assignments, with reusable table and alert components.",
+              "text_es": "Desarrollé el fichaje y registro de jornada, las incidencias, los calendarios de festivos y la gestión de clientes, proyectos y asignaciones de empleados, con componentes reutilizables de tablas y alertas.",
+              "tags": [
+                "react",
+                "internal-tools",
+                "reusable-components",
+                "crud"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "contigosenior",
+          "client": "Nationale-Nederlanden · Contigo Senior",
+          "role": "Frontend Developer",
+          "role_es": "Desarrollador Frontend",
+          "years": "2022",
+          "bullets": [
+            {
+              "id": "contigosenior-1",
+              "text": "Built the first version of the home screen of a portal for senior customers in **React 18 and TypeScript** (user details, alerts, upcoming appointments and open accident claims), following the brand's design, with a custom Webpack build.",
+              "text_es": "Desarrollé la primera versión de la pantalla de inicio de un portal para clientes sénior en **React 18 y TypeScript** (datos del usuario, alertas, próximas citas y partes de accidente abiertos), siguiendo el diseño de la marca, con un build propio en Webpack.",
+              "tags": [
+                "react",
+                "typescript",
+                "webpack",
+                "insurance",
+                "prototype"
+              ]
             }
           ]
         },
@@ -329,7 +477,7 @@
           "client_es": "Universidad Europea · app Study On",
           "role": "React Native Developer",
           "role_es": "Desarrollador React Native",
-          "years": "2021 -- 2023",
+          "years": "2021 -- 2024",
           "bullets": [
             {
               "id": "studyon-1",
@@ -342,19 +490,44 @@
                 "google-play",
                 "legacy"
               ]
+            },
+            {
+              "id": "studyon-2",
+              "text": "Developed features across the app (React Navigation, Context API): calendar, events and news, profile and student support, and adapted the main screens to different device sizes.",
+              "text_es": "Desarrollé funcionalidades en toda la app (React Navigation, Context API): calendario, eventos y noticias, perfil y atención al estudiante, y adapté las pantallas principales a distintos tamaños de dispositivo.",
+              "tags": [
+                "react-native",
+                "mobile",
+                "react-navigation",
+                "context-api",
+                "responsive"
+              ]
+            },
+            {
+              "id": "studyon-3",
+              "text": "Adapted the app for the university's **Portuguese schools** (Spanish, English and Portuguese with i18next) and prepared the pre-production and production builds for new store releases.",
+              "text_es": "Adapté la app a las **escuelas portuguesas** de la universidad (español, inglés y portugués con i18next) y preparé las builds de preproducción y producción de las nuevas versiones en las tiendas.",
+              "tags": [
+                "react-native",
+                "i18n",
+                "i18next",
+                "multi-brand",
+                "releases",
+                "app-store",
+                "google-play"
+              ]
             }
           ]
         }
       ],
       "crossProjectNote": {
         "id": "sade-note",
-        "text": "Across projects: PWAs and microfrontends, Redux / MobX / Context API, Storybook component library, unit testing with Jest and React Testing Library, SOLID principles, Scrum.",
-        "text_es": "En varios proyectos: PWAs y microfrontends, Redux / MobX / Context API, librería de componentes con Storybook, tests unitarios con Jest y React Testing Library, principios SOLID, Scrum.",
+        "text": "Across projects: PWAs and microfrontends, Redux / Context API, the start of a design system with Storybook, unit testing with Jest and React Testing Library, SOLID principles, Scrum.",
+        "text_es": "En varios proyectos: PWAs y microfrontends, Redux / Context API, el arranque de un design system con Storybook, tests unitarios con Jest y React Testing Library, principios SOLID, Scrum.",
         "tags": [
           "pwa",
           "microfrontends",
           "redux",
-          "mobx",
           "storybook",
           "jest",
           "rtl",
@@ -380,12 +553,25 @@
           "bullets": [
             {
               "id": "annefrank-1",
-              "text": "React frontend for a platform that links people, images, videos and writings related to Anne Frank through AI-detected relationships, for a Dutch client.",
-              "text_es": "Frontend en React de una plataforma que conecta personas, imágenes, vídeos y escritos relacionados con Anne Frank mediante relaciones detectadas por IA, para un cliente neerlandés.",
+              "text": "Took part in building the React frontend (TypeScript, MobX) of a platform that links people, images, videos and writings related to Anne Frank through AI-detected relationships, for a Dutch client.",
+              "text_es": "Participé en el desarrollo del frontend en React (TypeScript, MobX) de una plataforma que conecta personas, imágenes, vídeos y escritos relacionados con Anne Frank mediante relaciones detectadas por IA, para un cliente neerlandés.",
               "tags": [
                 "react",
+                "typescript",
+                "mobx",
                 "ai",
                 "international-client"
+              ]
+            },
+            {
+              "id": "annefrank-3",
+              "text": "Wrote the setup guide to run the React SPA (**TypeScript, MobX**) and its Dockerised ASP.NET Core backend locally.",
+              "text_es": "Escribí la guía de puesta en marcha en local de la SPA en React (**TypeScript, MobX**) y de su backend ASP.NET Core en Docker.",
+              "tags": [
+                "typescript",
+                "mobx",
+                "docker",
+                "documentation"
               ]
             },
             {
@@ -486,7 +672,9 @@
         "Node.js",
         "Koa",
         "Vite",
-        "next-intl"
+        "next-intl",
+        "React Navigation",
+        "i18next"
       ]
     },
     {
@@ -507,7 +695,8 @@
         "BullMQ",
         "SQL",
         "React Hook Form",
-        "Zod"
+        "Zod",
+        "Redux Toolkit"
       ]
     },
     {
@@ -518,7 +707,8 @@
         "Mapbox GL",
         "deck.gl",
         "Turf.js",
-        "H3"
+        "H3",
+        "Google Maps API"
       ]
     },
     {
@@ -533,7 +723,12 @@
         "Radix UI",
         "Framer Motion",
         "responsive design",
-        "accessibility"
+        "accessibility",
+        "Material UI",
+        "Carbon Design System",
+        "React Flow",
+        "Handsontable",
+        "Plotly"
       ],
       "itemLabels_es": {
         "responsive design": "diseño responsive",
@@ -550,7 +745,9 @@
         "microfrontends",
         "PWA",
         "clean / hexagonal architecture",
-        "caching and revalidation strategies"
+        "caching and revalidation strategies",
+        "Azure AD (MSAL)",
+        "ADFS single sign-on"
       ],
       "itemLabels_es": {
         "Headless CMS (Drupal)": "CMS headless (Drupal)",
@@ -586,7 +783,9 @@
         "pnpm workspaces",
         "ESLint",
         "Prettier",
-        "Husky"
+        "Husky",
+        "Rollup",
+        "Webpack"
       ]
     }
   ],
@@ -623,12 +822,5 @@
       "name_es": "Francés",
       "level": "A2"
     }
-  ],
-  "previousExperience": {
-    "id": "previous-experience",
-    "label": "Earlier Experience",
-    "label_es": "Experiencia anterior",
-    "text": "2008 -- 2019: customer service, back office and team leadership roles in Spain and the UK, including nearly 2 years working in English in Sheffield (customer service and kitchen team lead).",
-    "text_es": "2008 -- 2019: puestos de atención al cliente, back office y liderazgo de equipos en España y Reino Unido, incluidos casi 2 años trabajando en inglés en Sheffield (atención al cliente y jefe de equipo de cocina)."
-  }
+  ]
 }

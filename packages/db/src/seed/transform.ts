@@ -47,12 +47,12 @@ const toProfile = (source: Profile): ContentRows['profile'] => ({
   activeVariant: 'default',
   yearsOfExperience: yearsClaimedIn(source.summaryVariants.default),
   previousExperienceLabel: localized(
-    source.previousExperience.label,
-    source.previousExperience.label_es,
+    source.previousExperience?.label ?? '',
+    source.previousExperience?.label_es,
   ),
   previousExperienceText: localized(
-    source.previousExperience.text,
-    source.previousExperience.text_es,
+    source.previousExperience?.text ?? '',
+    source.previousExperience?.text_es,
   ),
 });
 

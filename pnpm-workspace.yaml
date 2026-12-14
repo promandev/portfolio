@@ -67,6 +67,7 @@ catalog:
   vite: 8.4.2
   vitest: 5.1.2
   zod: 4.6.7
+  '@vercel/analytics': 2.0.1
 
 # drizzle-kit still loads an esbuild with a known flaw in its development server.
 overrides:
