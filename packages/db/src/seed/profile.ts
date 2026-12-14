@@ -69,12 +69,15 @@ export const profileSchema = z.object({
       level_es: text.optional(),
     }),
   ),
-  previousExperience: z.object({
-    label: text,
-    label_es: text.optional(),
-    text,
-    text_es: text.optional(),
-  }),
+  // Without it the site leaves the whole block out.
+  previousExperience: z
+    .object({
+      label: text,
+      label_es: text.optional(),
+      text,
+      text_es: text.optional(),
+    })
+    .optional(),
 });
 
 export type Profile = z.infer<typeof profileSchema>;
