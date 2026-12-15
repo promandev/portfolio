@@ -7,9 +7,12 @@ export type Drawn = { faces: BufferGeometry; edges: BufferGeometry; lights: Buff
 
 const tinted = (values: readonly number[], color: Color) => {
   const out = new Float32Array(values.length * 3);
-  values.forEach((value, index) => {
-    out.set([color.r * value, color.g * value, color.b * value], index * 3);
-  });
+  for (let index = 0; index < values.length; index += 1) {
+    const value = values[index] ?? 0;
+    out[index * 3] = color.r * value;
+    out[index * 3 + 1] = color.g * value;
+    out[index * 3 + 2] = color.b * value;
+  }
   return out;
 };
 

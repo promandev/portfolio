@@ -6,15 +6,16 @@ import {
   Scanline,
   Vignette,
 } from '@react-three/postprocessing';
-import { useMemo, type RefObject } from 'react';
+import type { EffectComposer as Composer } from 'postprocessing';
+import { useMemo, type Ref, type RefObject } from 'react';
 import { Vector2 } from 'three';
 import type { FlightState } from './utils/flight';
 
-type TrenchEffectsProps = { flightRef: RefObject<FlightState> };
+type TrenchEffectsProps = { flightRef: RefObject<FlightState>; composer?: Ref<Composer> };
 
 // Glow on the lit edges, a faint scan of a sight, darker corners, and colour fringes that only
 // appear at speed or in the shake of a hit.
-export const TrenchEffects = ({ flightRef }: TrenchEffectsProps) => {
+export const TrenchEffects = ({ flightRef, composer }: TrenchEffectsProps) => {
   const fringe = useMemo(() => new Vector2(0, 0), []);
 
   useFrame(() => {
@@ -24,7 +25,7 @@ export const TrenchEffects = ({ flightRef }: TrenchEffectsProps) => {
   });
 
   return (
-    <EffectComposer multisampling={4}>
+    <EffectComposer ref={composer} multisampling={4}>
       <Bloom intensity={0.95} luminanceThreshold={0.16} luminanceSmoothing={0.25} mipmapBlur />
       <ChromaticAberration offset={fringe} radialModulation={false} modulationOffset={0} />
       <Vignette offset={0.3} darkness={0.65} />

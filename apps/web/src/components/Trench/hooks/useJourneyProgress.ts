@@ -68,7 +68,9 @@ const horizon = () => {
 // the keyboard or the anchors: the page scrolls as it always did.
 export const useJourneyProgress = (journey: Journey) => {
   useEffect(() => {
-    let run = stretches();
+    // The first measure comes with the first notice of the resize observer, once the page has been laid
+    // out: asking for it here would make the browser do that while the page is still being hydrated.
+    let run: ReturnType<typeof stretches> = { anchors: [0], weights: [] };
     let frame = 0;
 
     const update = () => {
@@ -92,7 +94,6 @@ export const useJourneyProgress = (journey: Journey) => {
     observer.observe(document.body);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', measure);
-    measure();
 
     return () => {
       observer.disconnect();

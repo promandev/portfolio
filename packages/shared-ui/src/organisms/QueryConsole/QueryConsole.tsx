@@ -1,19 +1,12 @@
 'use client';
 
-import { useRef, useSyncExternalStore } from 'react';
+import { useRef } from 'react';
+import { usePageReading } from '../../utils/usePageReading';
 import { VisuallyHidden } from '../../atoms/VisuallyHidden';
 import { ConsolePanel } from './ConsolePanel';
 import { queryConsoleStyles } from './QueryConsole.styles';
 import type { QueryConsoleProps } from './QueryConsole.types';
 
-const subscribeScroll = (notify: () => void) => {
-  window.addEventListener('scroll', notify, { passive: true });
-  window.addEventListener('resize', notify);
-  return () => {
-    window.removeEventListener('scroll', notify);
-    window.removeEventListener('resize', notify);
-  };
-};
 // True on the first view of a page that has somewhere else to go.
 const onFirstView = () =>
   window.scrollY <= window.innerHeight * 0.5 &&
@@ -22,7 +15,7 @@ const onFirstView = () =>
 // A terminal in the corner: a toggle, and the panel where questions and answers pile up.
 export const QueryConsole = (props: QueryConsoleProps) => {
   const toggle = useRef<HTMLButtonElement>(null);
-  const firstView = useSyncExternalStore(subscribeScroll, onFirstView, () => false);
+  const firstView = usePageReading(onFirstView);
   const styles = queryConsoleStyles();
   const { open, onOpen, onClose, toggleLabel } = props;
 
