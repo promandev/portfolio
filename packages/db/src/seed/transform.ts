@@ -46,14 +46,6 @@ const toProfile = (source: Profile): ContentRows['profile'] => ({
   available: true,
   activeVariant: 'default',
   yearsOfExperience: yearsClaimedIn(source.summaryVariants.default),
-  previousExperienceLabel: localized(
-    source.previousExperience?.label ?? '',
-    source.previousExperience?.label_es,
-  ),
-  previousExperienceText: localized(
-    source.previousExperience?.text ?? '',
-    source.previousExperience?.text_es,
-  ),
 });
 
 type SourceProject = Omit<typeof projects.$inferInsert, 'stack' | 'position'> & {

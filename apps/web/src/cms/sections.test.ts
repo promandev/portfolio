@@ -45,28 +45,6 @@ describe('the forms of the panel', () => {
     expect(messages({ ...project, role: { es: '', en: 'Lead' } })).toEqual(['role.es: required']);
   });
 
-  it('let the earlier experience be emptied, but not show without a title', () => {
-    const profile = {
-      name: 'Ada',
-      location: pair('Madrid'),
-      linkedinUrl: 'https://example.com/in',
-      githubUrl: 'https://example.com/git',
-      yearsOfExperience: '5',
-      available: true,
-      activeVariant: 'default',
-      previousExperienceLabel: empty,
-      previousExperienceText: empty,
-    };
-    const issues = (input: unknown) =>
-      schemas.profile.safeParse(input).error?.issues.map(({ path }) => path.join('.')) ?? [];
-
-    expect(issues(profile)).toEqual([]);
-    expect(issues({ ...profile, previousExperienceText: pair('Before') })).toEqual([
-      'previousExperienceLabel.es',
-      'previousExperienceLabel.en',
-    ]);
-  });
-
   it('only accept links to web pages', () => {
     for (const address of ['javascript:alert(1)', 'data:text/html,x', 'example.com']) {
       expect(messages({ ...project, demoUrl: address })).toEqual(['demoUrl: url']);

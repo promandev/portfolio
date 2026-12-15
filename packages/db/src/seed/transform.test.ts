@@ -38,7 +38,6 @@ describe('toContentRows', () => {
       ...rows.skills.map(({ label }) => label),
       ...rows.education.map(({ title }) => title),
       ...rows.languages.flatMap(({ name, level }) => [name, level]),
-      rows.profile.previousExperienceText,
     ].flatMap((value) => (value ? [value.es, value.en].filter(Boolean) : []));
 
     expect(written.filter((value) => !textsOfProfile.has(value))).toEqual([]);

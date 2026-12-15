@@ -9,6 +9,5 @@ export const serviceRecordStyles = tv({
     studyTitle: 'leading-snug font-semibold text-ink',
     languages: 'mt-5 flex flex-col gap-3 pb-4',
     language: 'font-display text-lg font-bold tracking-wider text-ink uppercase',
-    previous: 'mt-5 pb-4',
   },
 });

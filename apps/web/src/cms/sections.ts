@@ -1,7 +1,6 @@
 import { stackLayers } from '@portfolio/db/types';
 import { z } from 'zod';
 import {
-  bothOrNeither,
   localized,
   optionalLocalized,
   optionalUrl,
@@ -16,28 +15,15 @@ export const variantKeys = ['default', 'fullstack', 'leadership', 'ic'] as const
 
 // One schema per kind of content, shared by the form and the server.
 export const schemas = {
-  profile: z
-    .object({
-      name: text(),
-      location: localized(),
-      linkedinUrl: url,
-      githubUrl: url,
-      yearsOfExperience: wholeNumber(80),
-      available: z.boolean(),
-      activeVariant: z.enum(variantKeys),
-      // Without a text the site leaves the whole block out.
-      previousExperienceLabel: bothOrNeither(),
-      previousExperienceText: bothOrNeither(2000),
-    })
-    .superRefine(({ previousExperienceLabel: label, previousExperienceText: body }, context) => {
-      // A block that shows needs its title.
-      for (const language of ['es', 'en'] as const) {
-        if (body[language] && !label[language]) {
-          const path = ['previousExperienceLabel', language];
-          context.addIssue({ code: 'custom', message: 'required', path });
-        }
-      }
-    }),
+  profile: z.object({
+    name: text(),
+    location: localized(),
+    linkedinUrl: url,
+    githubUrl: url,
+    yearsOfExperience: wholeNumber(80),
+    available: z.boolean(),
+    activeVariant: z.enum(variantKeys),
+  }),
   headlines: z.object({ headline: localized(300), summary: localized(2000) }),
   employers: z.object({
     company: text(),

@@ -13,8 +13,6 @@ export const profile = pgTable('profile', {
   available: boolean('available').notNull().default(true),
   activeVariant: text('active_variant').notNull(),
   yearsOfExperience: integer('years_of_experience').notNull(),
-  previousExperienceLabel: localized('previous_experience_label').notNull(),
-  previousExperienceText: localized('previous_experience_text').notNull(),
 });
 
 export const headlineVariants = pgTable('headline_variants', {

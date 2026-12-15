@@ -9,11 +9,10 @@ export const ServiceRecord = async () => {
   const locale = await getLocale();
   const sections = await getTranslations('Sections');
   const t = await getTranslations('Projects');
-  const { profile, employers, education, languages } = await getSiteContent();
+  const { employers, education, languages } = await getSiteContent();
   const styles = serviceRecordStyles();
   const titleId = `${sectionIds.serviceRecord}-title`;
   const present = t('present');
-  const previous = profile.previousExperienceText[locale];
 
   return (
     <div id={sectionIds.serviceRecord} className={styles.section()}>
@@ -70,14 +69,6 @@ export const ServiceRecord = async () => {
                 </li>
               ))}
             </ul>
-          </HudFrame>
-        )}
-        {previous && (
-          <HudFrame aria-labelledby="previous-title">
-            <Legend scramble id="previous-title">
-              {profile.previousExperienceLabel[locale]}
-            </Legend>
-            <Text className={styles.previous()}>{previous}</Text>
           </HudFrame>
         )}
       </div>

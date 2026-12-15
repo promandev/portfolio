@@ -9,6 +9,8 @@ const increasing = (anchors: readonly number[]) =>
 
 // Each stretch can weigh more than another: a stretch of weight 3 covers three times as much of
 // the run as one of weight 1 over the same scroll. Without weights every stretch weighs the same.
+// A stretch with no scroll of its own (a section shorter than the screen, whose flights overlap)
+// weighs nothing: its share would be crossed in a single pixel and the camera would jump ahead.
 export const progressAt = (
   scroll: number,
   anchors: readonly number[],
@@ -18,7 +20,8 @@ export const progressAt = (
   const last = points.length - 1;
   if (last < 1) return 0;
 
-  const weightOf = (stretch: number) => Math.max(0, weights[stretch] ?? 1);
+  const weightOf = (stretch: number) =>
+    (points[stretch + 1] ?? 0) > (points[stretch] ?? 0) ? Math.max(0, weights[stretch] ?? 1) : 0;
   let total = 0;
   for (let stretch = 0; stretch < last; stretch += 1) total += weightOf(stretch);
   if (total === 0) return 0;
