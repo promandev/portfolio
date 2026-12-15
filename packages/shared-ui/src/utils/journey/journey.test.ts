@@ -104,4 +104,15 @@ describe('progressAt with weights', () => {
     expect(progressAt(1000, anchors, [1])).toBeCloseTo(1 / 3);
     expect(progressAt(1000, anchors, [0, 0, 0])).toBe(0);
   });
+
+  it('does not jump when a section between two flights is shorter than the screen', () => {
+    const overlapping = [0, 1000, 1800, 1600, 2400];
+    const weights = [1, 3, 1, 3];
+    const before = progressAt(1799, overlapping, weights);
+    const after = progressAt(1801, overlapping, weights);
+
+    expect(after - before).toBeLessThan(0.01);
+    expect(progressAt(1800, overlapping, weights)).toBeCloseTo(4 / 7);
+    expect(progressAt(2400, overlapping, weights)).toBe(1);
+  });
 });
