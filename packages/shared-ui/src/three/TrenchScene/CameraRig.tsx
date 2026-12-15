@@ -27,13 +27,16 @@ const pace = {
 export const CameraRig = ({ journey, flightRef, paused, brisk }: CameraRigProps) => {
   const size = useThree((state) => state.size);
   const invalidate = useThree((state) => state.invalidate);
+  const frameloop = useThree((state) => state.frameloop);
   const smooth = useRef(journey.getProgress());
   const sway = useRef(0);
 
   useEffect(() => journey.subscribe(invalidate), [journey, invalidate]);
+  // The first frame, and the one after a pause, are asked for here: a scene that waits for its
+  // shaders or for the tab does not draw until the loop is on again.
   useEffect(() => {
-    if (!paused) invalidate();
-  }, [paused, invalidate]);
+    if (!paused && frameloop === 'demand') invalidate();
+  }, [paused, frameloop, invalidate]);
 
   useFrame((state, delta) => {
     const camera = state.camera as PerspectiveCamera;

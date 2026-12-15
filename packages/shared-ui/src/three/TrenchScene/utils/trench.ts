@@ -97,13 +97,16 @@ const bay = ({ shape, random, keep }: Build, side: number, far: number, near: nu
   }
 };
 
-const walls = (build: Build) => {
+// Each of the three parts below is a generator that gives the thread back after every bay, slab or
+// block: building a module takes long enough to freeze the page, so the scene builds it in turns.
+const walls = function* (build: Build) {
   for (const side of [-1, 1]) {
     let near = 0;
     while (near > -trench.module + 0.01) {
       const far = Math.max(-trench.module, near - between(build.random, 3, 6.5));
       bay(build, side, far, near);
       near = far;
+      yield;
     }
   }
 
@@ -128,7 +131,7 @@ const walls = (build: Build) => {
 
 // The floor: slabs with seams across, two strips down the middle, blocks along the foot of the
 // walls and two rows of runway lights that pull the eye to the far end.
-const floor = ({ shape, random, keep }: Build) => {
+const floor = function* ({ shape, random, keep }: Build) {
   const { halfWidth: wall, module } = trench;
   let near = 0;
   while (near > -module + 0.01) {
@@ -152,6 +155,7 @@ const floor = ({ shape, random, keep }: Build) => {
       box(shape, [-width, 0, far + 0.4], [width, 0.08, near - 0.4], 0.5);
     }
     near = far;
+    yield;
   }
 
   for (const side of [-1, 1]) {
@@ -169,12 +173,13 @@ const floor = ({ shape, random, keep }: Build) => {
         0.6,
       );
     }
+    yield;
   }
 };
 
 // The surface of the station on both sides of the trench: a bright lip along the edge, and blocks
 // and towers that stand against the stars.
-const surface = ({ shape, random, keep }: Build) => {
+const surface = function* ({ shape, random, keep }: Build) {
   const { halfWidth: wall, depth, module } = trench;
   for (const side of [-1, 1]) {
     box(shape, [side * (wall - 0.35), depth, -module], [side * (wall + 1.6), depth + 0.45, 0], 1);
@@ -196,24 +201,35 @@ const surface = ({ shape, random, keep }: Build) => {
         );
       }
       near = far;
+      yield;
     }
   }
 };
 
 export type TrenchModule = { shape: Shape };
 
-// One module of the trench, from z = 0 back to z = -module. The same variant and detail always
-// build the same module.
-export const buildModule = (variant: number, detail: Detail = 'high'): TrenchModule => {
+// One module of the trench, from z = 0 back to z = -module, built a step at a time: every `next()` of
+// the steps adds a little more to the module, which is whole once they are done. The same variant
+// and detail always build the same module.
+export const startModule = (variant: number, detail: Detail = 'high') => {
   const build: Build = {
     shape: createShape(),
     random: seededRandom(trench.seed + variant * 7919),
     keep: detail === 'high' ? 1 : 0.45,
   };
-  walls(build);
-  floor(build);
-  surface(build);
-  return { shape: build.shape };
+  const steps = (function* () {
+    yield* walls(build);
+    yield* floor(build);
+    yield* surface(build);
+  })();
+
+  return { steps, module: { shape: build.shape } satisfies TrenchModule };
+};
+
+export const buildModule = (variant: number, detail: Detail = 'high'): TrenchModule => {
+  const { steps, module } = startModule(variant, detail);
+  while (!steps.next().done) continue;
+  return module;
 };
 
 // Which variant stands at a given place down the run: mixed, so the repeat has no rhythm.
