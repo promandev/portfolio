@@ -33,8 +33,6 @@ export const forms: Record<SectionKey, Form> = {
       { kind: 'number', name: 'yearsOfExperience' },
       { kind: 'checkbox', name: 'available' },
       { kind: 'select', name: 'activeVariant', options: 'variants' },
-      { kind: 'localized', name: 'previousExperienceLabel' },
-      { kind: 'localizedArea', name: 'previousExperienceText' },
     ],
     empty: () => ({}),
   },

@@ -29,6 +29,13 @@
       "when": 1797286394149,
       "tag": "0003_service_record_content",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797323228066,
+      "tag": "0004_drop_previous_experience",
+      "breakpoints": true
     }
   ]
 }

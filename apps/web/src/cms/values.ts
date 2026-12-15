@@ -16,7 +16,7 @@ export const text = (max = 200) =>
 export const localized = (max = 200) => z.object({ es: text(max), en: text(max) });
 
 // It may be empty in both languages; written in one, the other is asked for.
-export const bothOrNeither = (max = 200) =>
+const bothOrNeither = (max = 200) =>
   z.object({ es: optionalText(max), en: optionalText(max) }).superRefine(({ es, en }, context) => {
     if (es && !en) context.addIssue({ code: 'custom', message: 'required', path: ['en'] });
     if (en && !es) context.addIssue({ code: 'custom', message: 'required', path: ['es'] });
