@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useRef } from 'react';
+import { usePageReading } from '../../utils/usePageReading';
 import { trenchScopeStyles } from './TrenchScope.styles';
 import type { TrenchScopeProps } from './TrenchScope.types';
 import { markerAt, pointsOf, rangeLeft, scope, trench } from './utils/corridor';
@@ -17,14 +18,6 @@ const place = (node: HTMLSpanElement | null, share: number) => {
   if (node) node.style.left = `${(share * 100).toFixed(2)}%`;
 };
 
-const subscribeScroll = (notify: () => void) => {
-  window.addEventListener('scroll', notify, { passive: true });
-  window.addEventListener('resize', notify);
-  return () => {
-    window.removeEventListener('scroll', notify);
-    window.removeEventListener('resize', notify);
-  };
-};
 // The first view needs no way back to the top; the instrument comes in once it is left behind.
 const pastFirstView = () => window.scrollY > window.innerHeight * 0.5;
 // The scope is a flight instrument: it lights up while the page moves and goes dark this long after
@@ -45,7 +38,7 @@ export const TrenchScope = ({
   backToTopLabel,
   topTarget,
 }: TrenchScopeProps) => {
-  const shown = useSyncExternalStore(subscribeScroll, pastFirstView, () => false);
+  const shown = usePageReading(pastFirstView);
   const left = useRef<HTMLSpanElement>(null);
   const right = useRef<HTMLSpanElement>(null);
   const sight = useRef<SVGGElement>(null);
